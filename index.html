@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KuraBee（くらべえ）｜公式価格と成約実績だけを比べる場所</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #f7f5f0; color: #222; line-height: 1.7; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 48px; }
+  header { text-align: center; }
+  header .logo { width: min(340px, 78vw); height: auto; }
+  header p { margin: 6px 0 0; font-size: 14px; color: #555; }
+  .badge { display: inline-block; background: #b3541e; color: #fff; font-size: 12px; border-radius: 4px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  form.search { display: flex; gap: 8px; margin: 26px auto 10px; max-width: 620px; }
+  form.search input { flex: 1; font-size: 17px; padding: 12px 16px; border: 1px solid #c9c2b2; border-radius: 24px; background: #fff; outline: none; }
+  form.search input:focus { border-color: #1a5fb4; box-shadow: 0 0 0 3px rgba(26,95,180,.15); }
+  form.search button { font-size: 16px; padding: 12px 22px; border: 0; border-radius: 24px; background: #1a5fb4; color: #fff; cursor: pointer; }
+  .chips { text-align: center; margin: 8px 0 4px; }
+  .chips button { font-size: 13px; margin: 3px; padding: 5px 12px; border: 1px solid #ddd6c8; border-radius: 16px; background: #fff; color: #444; cursor: pointer; }
+  .chips button.on { background: #20303c; color: #fff; border-color: #20303c; }
+  .chips .lbl { font-size: 12px; color: #888; margin-right: 2px; }
+  #status { text-align: center; font-size: 13px; color: #777; min-height: 1.6em; margin-top: 10px; }
+  .ad { border: 1px solid #e3d9b8; background: #fffdf2; border-radius: 8px; padding: 10px 14px; margin: 14px 0; font-size: 14px; }
+  .ad .adlbl { font-size: 11px; color: #a08c3a; border: 1px solid #d8c97a; border-radius: 3px; padding: 0 5px; margin-right: 8px; }
+  .row { background: #fff; border: 1px solid #ddd6c8; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .row .name { font-size: 16px; font-weight: bold; }
+  .row .name a { color: #1a5fb4; text-decoration: none; }
+  .row .name a:hover { text-decoration: underline; }
+  .row .price { font-size: 18px; font-weight: bold; margin-left: 10px; }
+  .row .meta { font-size: 13px; color: #666; margin-top: 2px; }
+  .row .note { font-size: 13px; color: #555; margin-top: 4px; }
+  .kind { display: inline-block; font-size: 11px; background: #eef3fa; color: #1a5fb4; border-radius: 3px; padding: 0 6px; margin-right: 6px; vertical-align: 2px; }
+  h2.sec { font-size: 15px; color: #555; margin: 26px 0 4px; }
+  footer { border-top: 1px solid #ddd6c8; margin-top: 40px; padding-top: 16px; font-size: 13px; color: #555; text-align: center; }
+</style>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fffdf2">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img class="logo" src="kurabee-logo-tp2.png" alt="KuraBee（くらべえ）">
+    <p>公式価格と成約実績だけを比べる場所<span class="badge">実験中</span></p>
+  </header>
+
+  <form class="search" id="sform">
+    <input id="q" type="search" placeholder="品目名で探す（例：RTX 4070、Muse Power）" autocomplete="off">
+    <button type="submit">検索</button>
+  </form>
+  <div class="chips" id="popchips">
+    <span class="lbl">よく探される:</span>
+    <button data-q="RTX 4070 Ti SUPER">RTX 4070 Ti SUPER</button>
+    <button data-q="Muse Power">Muse Power</button>
+    <button data-q="落札">落札・成約</button>
+  </div>
+  <div class="chips" id="catchips">
+    <button data-cat="" class="on">すべて</button>
+    <button data-cat="AIサブスク価格">AIサブスク価格</button>
+    <button data-cat="GPU価格">GPU価格</button>
+    <button data-cat="PC価格">PC価格</button>
+    <button data-cat="Muse関連の数字">Muse関連の数字</button>
+  </div>
+
+  <div id="status"></div>
+  <div id="adslot"></div>
+  <div id="adslot2"></div>
+  <h2 class="sec" id="sectitle">新着・更新</h2>
+  <div id="results"></div>
+
+  <footer>
+    公式価格と成約実績だけを載せます。言い値・推定は載せません。掲載料や順位の販売はしません。<br>
+    全ての情報に出典と確認日が付き、期限を過ぎた情報は自動で外れます。<br>
+    本サイトは、Amazon.co.jpを宣伝しリンクすることによってサイトが紹介料を獲得できる手段を提供することを目的に設定されたアフィリエイトプログラムである、Amazonアソシエイト・プログラムの参加者です。<br>
+    運営：狼Muse編集部（実験プロジェクト）
+  </footer>
+</div>
+
+<script>
+var DATA = null, curCat = '';
+var HEADLINES = null;
+var HOUSE_ADS = [
+  {
+    wolf: true,
+    text: '狼Museニュース｜Museの使い方・検証・新着情報を毎日更新（狼Muse編集部）',
+    url: 'https://ookami-muse-news.pages.dev/'
+  },
+  {
+    text: 'ホームページ制作｜AI制作で1週間以内に納品します（ココナラで受付中）',
+    url: 'https://coconala.com/services/4567018'
+  },
+  {
+    text: 'Kindle出版サポート｜原稿から出版まで伴走します（ココナラで受付中）',
+    url: 'https://coconala.com/services/4567055'
+  },
+  {
+    text: '市場調査・競合リサーチ｜数字で根拠のある調査レポート（ココナラで受付中）',
+    url: 'https://coconala.com/services/4567043'
+  },
+  {
+    text: '記事作成の月額パック｜ブログ・note記事の継続サポート（ココナラで受付中）',
+    url: 'https://coconala.com/services/4567065'
+  },
+  {
+    text: 'AI検索対策（AIO）診断｜AIに引用されるサイトか診断します（ココナラで受付中）',
+    url: 'https://coconala.com/services/4569934'
+  },
+  {
+    text: 'Kindle表紙デザイン｜目を引く表紙を制作します（ココナラで受付中）',
+    url: 'https://coconala.com/services/4577405'
+  },
+  {
+    text: '翻訳サービス｜日英翻訳を承ります（ココナラで受付中）',
+    url: 'https://coconala.com/services/4577395'
+  },
+  {
+    text: 'タロット占い｜あなたの悩みにカードで答えます（ココナラで受付中）',
+    url: 'https://coconala.com/services/4577248'
+  },
+  {
+    text: '複合鑑定｜複数の占術を組み合わせた総合鑑定（ココナラで受付中）',
+    url: 'https://coconala.com/services/4577298'
+  }
+];
+function norm(s) {
+  return (s || '').toLowerCase().replace(/[\s\-・_\/、,]/g, '');
+}
+function yen(n) {
+  return n == null ? '' : '¥' + n.toLocaleString('ja-JP');
+}
+function esc(s) {
+  return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function freshLabel(dateStr) {
+  var d = new Date(dateStr + 'T00:00:00'), now = new Date();
+  now.setHours(0, 0, 0, 0);
+  var days = Math.round((now - d) / 86400000);
+  if (days <= 0) return '今日確認';
+  if (days === 1) return '昨日確認';
+  return days + '日前に確認';
+}
+function rowHtml(r) {
+  var name = r.url ? '<a href="' + esc(r.url) + '">' + esc(r.item) + '</a>' : esc(r.item);
+  var price = '';
+  if (r.total != null) {
+    price = '<span class="price">総額 ' + yen(r.total) + '</span>';
+  } else if (r.price != null) {
+    price = '<span class="price">' + yen(r.price) + '</span>';
+  }
+  var breakdown = '';
+  if (r.total != null && r.price != null) {
+    breakdown = '<div class="note">価格 ' + yen(r.price) + (r.shipping != null ? ' ＋ 送料 ' + yen(r.shipping) : '') + ' ＝ 総額 ' + yen(r.total) + '</div>';
+  }
+  return '<div class="row"><div><span class="kind">' + esc(r.kind) + '</span>' +
+    '<span class="name">' + name + '</span>' + price + '</div>' + breakdown +
+    '<div class="meta">' + esc(r.cat) + ' ／ 確認日 ' + esc(r.date) + '（' + freshLabel(r.date) + '） ／ 出典：' + esc(r.source) + '</div>' +
+    (r.note ? '<div class="note">' + esc(r.note) + '</div>' : '') + '</div>';
+}
+function render(list, title) {
+  document.getElementById('sectitle').textContent = title;
+  document.getElementById('results').innerHTML =
+    list.length ? list.map(rowHtml).join('') : '<div class="row">見つかりませんでした。言葉を短くして試してみてください。</div>';
+}
+function showAd(show) {
+  if (!show) { document.getElementById('adslot').innerHTML = ''; return; }
+  var ad = HOUSE_ADS[Math.floor(Math.random() * HOUSE_ADS.length)];
+  var text = ad.text, url = ad.url;
+  if (ad.wolf && HEADLINES && HEADLINES.length) {
+    var h = HEADLINES[Math.floor(Math.random() * HEADLINES.length)];
+    text = '狼Museニュース｜' + h.title;
+    url = h.url;
+  }
+  document.getElementById('adslot').innerHTML =
+    '<div class="ad"><span class="adlbl">広告</span><a href="' + esc(url) + '">' + esc(text) + '</a></div>';
+}
+var PRODUCT_CATS = ['GPU価格', 'PC価格', '電源ユニット'];
+function showAmazonAd(list, searching) {
+  var slot = document.getElementById('adslot2');
+  if (!searching || !list.length || PRODUCT_CATS.indexOf(list[0].cat) < 0) {
+    slot.innerHTML = '';
+    return;
+  }
+  var name = list[0].item.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim();
+  var url = 'https://www.amazon.co.jp/s?k=' + encodeURIComponent(name) + '&tag=ookamimuse-22';
+  slot.innerHTML = '<div class="ad"><span class="adlbl">広告</span><a href="' + esc(url) + '">' +
+    esc(name) + ' をAmazonで探す</a></div>';
+}
+function apply() {
+  if (!DATA) return;
+  var q = document.getElementById('q').value;
+  var tokens = q.split(/\s+/).filter(Boolean).map(norm);
+  var list = DATA.filter(function(r) {
+    if (curCat && r.cat !== curCat) return false;
+    var hay = norm(r.item + r.cat + r.kind + r.note);
+    return tokens.every(function(t) { return hay.indexOf(t) >= 0; });
+  });
+  var searching = tokens.length > 0 || curCat !== '';
+  showAd(searching);
+  showAmazonAd(list, searching);
+  document.getElementById('status').textContent = searching ? list.length + '件' : '';
+  render(searching ? list : DATA.slice(0, 8), searching ? '検索結果' : '新着・更新');
+}
+function ensureData(cb) {
+  if (!HEADLINES) {
+    fetch('headlines.json').then(function(r) { return r.json(); }).then(function(j) { HEADLINES = j; }).catch(function() { HEADLINES = []; });
+  }
+  if (DATA) { cb(); return; }
+  document.getElementById('status').textContent = '読み込み中…';
+  fetch('search-index.json').then(function(r) { return r.json(); }).then(function(j) {
+    DATA = j; document.getElementById('status').textContent = ''; cb();
+  }).catch(function() {
+    document.getElementById('status').textContent = '読み込みに失敗しました。再読込してください。';
+  });
+}
+document.getElementById('sform').addEventListener('submit', function(e) { e.preventDefault(); ensureData(apply); });
+document.getElementById('q').addEventListener('input', function() { ensureData(apply); });
+document.getElementById('q').addEventListener('focus', function() { ensureData(apply); });
+document.getElementById('popchips').addEventListener('click', function(e) {
+  var b = e.target.closest('button'); if (!b) return;
+  document.getElementById('q').value = b.getAttribute('data-q');
+  ensureData(apply);
+});
+document.getElementById('catchips').addEventListener('click', function(e) {
+  var b = e.target.closest('button'); if (!b) return;
+  curCat = b.getAttribute('data-cat');
+  var bs = document.querySelectorAll('#catchips button');
+  for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i] === b);
+  ensureData(apply);
+});
+ensureData(apply);
+</script>
+</body>
+</html>

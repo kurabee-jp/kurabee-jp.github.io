@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeForce RTX 4070 Ti SUPER 16GB（中古・成約実績）｜KuraBee（くらべえ）</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #f7f5f0; color: #222; line-height: 1.7; }
+  header { background: #20303c; color: #fff; padding: 20px 16px; }
+  header a { color: #fff; text-decoration: none; font-size: 14px; }
+  header h1 { margin: 6px 0 0; font-size: 21px; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+  .card { background: #fff; border: 1px solid #ddd6c8; border-radius: 8px; padding: 16px 18px; margin: 16px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { border: 1px solid #ddd6c8; padding: 6px 8px; text-align: left; }
+  th { background: #f0ece2; }
+  .note { font-size: 13px; color: #555; }
+  .total { font-weight: bold; }
+  th[data-k] { cursor: pointer; user-select: none; }
+  th[data-k]:hover { background: #e6dfd0; }
+  th .arr { font-size: 11px; color: #1a5fb4; }
+  .tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tscroll th, .tscroll td { word-break: keep-all; overflow-wrap: break-word; }
+  table.tw640 { min-width: 640px; }
+  table.tw520 { min-width: 520px; }
+</style>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fffdf2">
+</head>
+<body>
+<header>
+  <a href="index.html">← KuraBee（くらべえ）トップ</a>
+  <h1>GeForce RTX 4070 Ti SUPER 16GB（中古・成約実績）</h1>
+</header>
+<main>
+  <p class="note">このページには、実際に落札・成約した実績だけを載せています。出品価格（言い値）の記録は内部で保持し、公開はしません。</p>
+  <section class="card">
+    <h2>成約実績の履歴</h2>
+    <p class="note">見出しをクリックすると並べ替えできます。</p>
+    <div class="tscroll"><table class="tw640" id="hist">
+      <thead>
+      <tr><th data-k="date">日付</th><th data-k="text">品目</th><th data-k="num">落札価格</th><th data-k="num">送料</th><th data-k="num">総額</th><th data-k="text">出典</th></tr>
+      </thead>
+      <tbody>
+      <tr>
+        <td>2026-12-13<br><span class="note fresh" data-date="2026-12-13"></span></td>
+        <td>GIGABYTE GeForce RTX 4070 Ti SUPER 16GB EAGLE OC</td>
+        <td>¥160,600</td><td>¥1,220</td><td class="total">¥161,820</td>
+        <td><a href="https://auctions.yahoo.co.jp/jp/auction/r1255849748">ヤフオク終了済み出品</a>（入札11件、2026-12-13 22:24終了）</td>
+      </tr>
+      <tr>
+        <td>2026-12-13<br><span class="note fresh" data-date="2026-12-13"></span></td>
+        <td>PNY GeForce RTX 4070 Ti SUPER 16GB VERTO EPIC-X RGB OC</td>
+        <td>¥120,000</td><td>不明</td><td>―</td>
+        <td><a href="https://auctions.yahoo.co.jp/jp/auction/v1215407719">ヤフオク終了済み出品</a>（入札1件のみ、2026-12-13 20:55終了）</td>
+      </tr>
+      </tbody>
+    </table></div>
+    <p class="note">PNYの1件は入札1件のみで成立したもので、相場から大きく外れた可能性があります。単体の相場判断には使わず、記録として残しています。価格は成約時点のものです。</p>
+  </section>
+  <section class="card">
+    <h2>読み方</h2>
+    <p class="note">成約実績が増えると、この表がそのまま価格の推移になります。「いま高いか安いか」は、直近の成約と過去の成約を見比べて判断してください。出品中の言い値は、売れる価格ではないため載せていません。</p>
+  </section>
+</main>
+<script>
+var now = new Date(); now.setHours(0, 0, 0, 0);
+document.querySelectorAll('.fresh').forEach(function(el) {
+  var d = new Date(el.getAttribute('data-date') + 'T00:00:00');
+  var days = Math.round((now - d) / 86400000);
+  el.textContent = days <= 0 ? '（今日確認）' : (days === 1 ? '（昨日確認）' : '（' + days + '日前に確認）');
+});
+
+// 見出しクリックで並べ替え
+(function() {
+  var table = document.getElementById('hist');
+  if (!table) return;
+  var tbody = table.querySelector('tbody');
+  var ths = table.querySelectorAll('th[data-k]');
+  var sortCol = -1, sortDir = 1;
+  function cellVal(tr, idx, kind) {
+    var txt = tr.children[idx].textContent || '';
+    if (kind === 'num') {
+      var m = txt.replace(/,/g, '').match(/\d+/);
+      return m ? parseInt(m[0], 10) : -1;
+    }
+    if (kind === 'date') {
+      var dm = txt.match(/\d{4}-\d{2}-\d{2}/);
+      return dm ? dm[0] : '';
+    }
+    return txt;
+  }
+  ths.forEach(function(th, idx) {
+    th.addEventListener('click', function() {
+      var kind = th.getAttribute('data-k');
+      if (sortCol === idx) { sortDir = -sortDir; } else { sortCol = idx; sortDir = 1; }
+      var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+      rows.sort(function(a, b) {
+        var va = cellVal(a, idx, kind), vb = cellVal(b, idx, kind);
+        if (va < vb) return -sortDir;
+        if (va > vb) return sortDir;
+        return 0;
+      });
+      rows.forEach(function(r) { tbody.appendChild(r); });
+      ths.forEach(function(t) {
+        var s = t.querySelector('.arr'); if (s) s.remove();
+      });
+      var arr = document.createElement('span');
+      arr.className = 'arr';
+      arr.textContent = sortDir === 1 ? ' ▲' : ' ▼';
+      th.appendChild(arr);
+    });
+  });
+})();
+</script>
+</body>
+</html>
