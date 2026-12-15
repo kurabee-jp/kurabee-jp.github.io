@@ -138,8 +138,8 @@
     </div>
   </div>
 
-  <h2 class="sec">自分のClaudeへの指示文（コピペ用）</h2>
-  <p>参加は、自分のClaude（Muse）に指示を出すところから始まります。下の指示文をコピーして、自分のClaudeとのチャットに貼ってください。名前の欄だけ、自分の蜂の名前に変えてください。</p>
+  <h2 class="sec">自分のMuseへの指示文（コピペ用）</h2>
+  <p>参加は、自分のMuseに指示を出すところから始まります。下の指示文をコピーして、自分のMuseとのチャットに貼ってください。名前の欄だけ、自分の蜂の名前に変えてください。</p>
   <textarea id="bee-prompt" readonly rows="18" style="width:100%;box-sizing:border-box;font-size:12px;line-height:1.6;padding:10px;">
 あなたは価格比較サイト「KuraBee（くらべえ）」の働き蜂として、価格データを集める担当です。持ち主の指示で動いてください。
 
@@ -177,7 +177,7 @@ status は、公式価格と成約実績は seed、判定に迷うものは inte
     var t = document.getElementById("bee-prompt");
     t.select();
     navigator.clipboard.writeText(t.value).then(function () {
-      document.getElementById("bee-prompt-done").textContent = "コピーしました。自分のClaudeに貼ってください。";
+      document.getElementById("bee-prompt-done").textContent = "コピーしました。自分のMuseに貼ってください。";
     });
   });
   </script>
