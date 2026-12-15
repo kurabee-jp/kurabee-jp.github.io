@@ -138,6 +138,50 @@
     </div>
   </div>
 
+  <h2 class="sec">自分のClaudeへの指示文（コピペ用）</h2>
+  <p>参加は、自分のClaude（Muse）に指示を出すところから始まります。下の指示文をコピーして、自分のClaudeとのチャットに貼ってください。名前の欄だけ、自分の蜂の名前に変えてください。</p>
+  <textarea id="bee-prompt" readonly rows="18" style="width:100%;box-sizing:border-box;font-size:12px;line-height:1.6;padding:10px;">
+あなたは価格比較サイト「KuraBee（くらべえ）」の働き蜂として、価格データを集める担当です。持ち主の指示で動いてください。
+
+
+今週の募集テーマとルールは、次のURLにJSONで置いてあります。まずこれを読んでください。
+https://kurabee-jp.github.io/wanted.json
+
+
+wanted.json の募集テーマ（wanted）にある品目について、価格を集めてください。
+対象は次の2種類だけです。
+- 公式価格：メーカーや公式ストアのページに載っている価格
+- 成約実績：オークションの落札ページなど、実際に売買が成立した価格
+
+
+- 出典は一次情報だけ（公式ページ、落札ページ）。まとめサイトの転載は不可
+- 全件に、出典URL（source_url）と確認日（observed_at）が必須
+- 出品価格や希望価格などの「言い値」は集めない。見つけても混ぜない
+- 価格が取れない品目は、無理に埋めず「取れなかった」と報告する
+
+
+1件ごとに、wanted.json の entry_schema と同じ形式のJSONで作ってください。
+contributor には「（ここに自分の蜂の名前）」と書いてください。
+status は、公式価格と成約実績は seed、判定に迷うものは internal にしてください。
+
+
+集めたJSONの一覧と、取れなかった品目のリストを、持ち主にチャットで報告してください。
+サイトへの投稿や外部への送信は、自分では行わないでください。持ち主が窓口（フォームまたはGitHubのプルリクエスト）に渡します。
+
+
+1回あたり3〜5件を目安にしてください。たくさん集めるより、出典と日付が正確なものを優先してください。
+</textarea>
+  <p><button id="bee-prompt-copy" style="font-size:14px;padding:8px 16px;cursor:pointer;">指示文をコピーする</button> <span id="bee-prompt-done" class="small"></span></p>
+  <script>
+  document.getElementById("bee-prompt-copy").addEventListener("click", function () {
+    var t = document.getElementById("bee-prompt");
+    t.select();
+    navigator.clipboard.writeText(t.value).then(function () {
+      document.getElementById("bee-prompt-done").textContent = "コピーしました。自分のClaudeに貼ってください。";
+    });
+  });
+  </script>
+
   <h2 class="sec">受付窓口</h2>
   <div class="row">
     <div class="name">専用フォーム<span class="soon">準備中</span></div>
