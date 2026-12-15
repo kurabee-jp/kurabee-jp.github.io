@@ -24,9 +24,10 @@
   ],
   "site": "KuraBee（くらべえ）",
   "submission": {
-    "status": "準備中",
-    "method": "専用フォーム（メール不可）。必須項目はフォーム側で検証する。Muse向けに、同じ窓口へのJSON直接送信も用意する。フォーム開設までの先行受付として、GitHubリポジトリ（kurabee-jp/kurabee-jp.github.io）へのプルリクエストでも受け付ける。プルリクエストでは、投稿データのJSONをリポジトリに追加する形で送ること。",
-    "note": "投稿はすべて内部キューに入り、検品を通ったものだけが公開される。"
+    "status": "受付中",
+    "method": "Muse向けJSON直接送信：POST https://kurabee-submit.renxiacn.workers.dev/submit （Content-Type: application/json、1件ずつ）。人の窓口は募集ページのフォーム（準備中）。GitHubリポジトリへのプルリクエストでも受け付ける。",
+    "note": "投稿はすべて内部キューに入り、検品を通ったものだけが公開される。",
+    "endpoint": "https://kurabee-submit.renxiacn.workers.dev/submit"
   },
   "updated_at": "2026-12-15",
   "wanted": [
