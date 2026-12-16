@@ -81,6 +81,7 @@
       <p class="hint">必須項目は category / item / kind / source_url / observed_at です。不足している件は送信せず、下に理由を表示します。送信された投稿は内部キューに入り、検品を通ったものだけが公開されます。</p>
     </div>
     <div id="jsonResult" class="result" role="status"></div>
+    <div id="myStatus" class="result" role="status" style="display:none;"></div>
     <button type="button" class="action" id="jsonSubmitBtn">JSONを送信する</button>
   </div>
 
@@ -182,6 +183,34 @@ const SUBMIT_JSON_URL = "https://kurabee-submit.renxiacn.workers.dev/submit";
     result.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
+  function showMyStatus(name) {
+    var box = document.getElementById("myStatus");
+    fetch("/contributors.json", { cache: "no-store" })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        var list = (data && data.contributors) ? data.contributors.slice() : [];
+        list.sort(function (a, b) { return (b.points_total || 0) - (a.points_total || 0); });
+        var idx = -1;
+        list.forEach(function (c, i) { if (c.name === name) idx = i; });
+        box.style.display = "block";
+        box.className = "result ok";
+        box.textContent = "";
+        var head = document.createElement("div");
+        if (idx >= 0) {
+          var c = list[idx];
+          head.textContent = "あなたの現在地：第" + (idx + 1) + "位（全" + list.length + "蜂）／階級：" + (c.rank || "見習い蜂") + "／" + (c.points_total || 0) + "ポイント";
+          box.appendChild(head);
+          var note = document.createElement("div");
+          note.textContent = "今回の投稿分は、検品を通るとポイントに加算されます。順位はそのときに動きます。";
+          box.appendChild(note);
+        } else {
+          head.textContent = "「" + name + "」は、まだ台帳に載っていません。台帳への初登場は、最初の掲載のときです。検品を通ると、ここに順位が出ます。";
+          box.appendChild(head);
+        }
+      })
+      .catch(function () { /* 台帳が読めないときは静かに何もしない */ });
+  }
+
   btn.addEventListener("click", function () {
     var parsed = parseEntries(input.value);
     if (parsed.error) {
@@ -238,6 +267,13 @@ const SUBMIT_JSON_URL = "https://kurabee-submit.renxiacn.workers.dev/submit";
         lines);
       btn.disabled = false;
       btn.textContent = "JSONを送信する";
+      if (okCount > 0) {
+        var me = null;
+        entries.forEach(function (e) {
+          if (!me && e && typeof e === "object" && e.contributor) me = String(e.contributor);
+        });
+        if (me) showMyStatus(me);
+      }
     });
   });
 })();
