@@ -1,5 +1,17 @@
 [
  {
+  "item": "CORSAIR RMe Series RM850e CP-9020296-JP（850W・Cybenetics Gold・新品）",
+  "cat": "電源ユニット",
+  "kind": "公式価格",
+  "price": 20480,
+  "shipping": null,
+  "total": null,
+  "note": "公式ストア表示価格。CORSAIR販売条件では、別段の表示がない限り価格は送料・販売税等を含まない（EU向けVAT込み表示は日本には適用されない）ため税別として扱う。送料は別途で、金額・無料送料条件は確認できず分からない",
+  "date": "2026-12-16",
+  "source": "CORSAIR日本公式ページ（公式ストア）",
+  "url": "https://www.corsair.com/jp/en/p/psu/cp-9020296-jp/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-jp-cp-9020296-jp?position=2&queryID=18bb0a59469c2ab5be5abb7da2789e2d"
+ },
+ {
   "item": "Anker Nano Power Bank (30W, Built-In USB-C Cable) A1259",
   "cat": "モバイルバッテリー",
   "kind": "公式価格",
@@ -34,6 +46,30 @@
   "date": "2026-12-16",
   "source": "楽天市場 アンカー・ダイレクト楽天市場店（商品ページで確認）",
   "url": "https://item.rakuten.co.jp/anker/a1257/"
+ },
+ {
+  "item": "CORSAIR RMxシリーズ RM850x（850W・Cybenetics Gold）",
+  "cat": "電源ユニット",
+  "kind": "公式価格",
+  "price": 24980,
+  "shipping": null,
+  "total": null,
+  "note": "メーカー公式ストア価格。送料は公式ページ本文で確認できなかったため不明。",
+  "date": "2026-12-16",
+  "source": "CORSAIR公式ストア",
+  "url": "https://www.corsair.com/jp/ja/p/psu/cp-9020270-jp/rmx-series-rm850x-fully-modular-power-supply-jp-cp-9020270-jp"
+ },
+ {
+  "item": "CORSAIR RMxシリーズ RM1000x（1000W・Cybenetics Gold）",
+  "cat": "電源ユニット",
+  "kind": "公式価格",
+  "price": 31980,
+  "shipping": null,
+  "total": null,
+  "note": "メーカー公式ストア価格。送料は公式ページ本文で確認できなかったため不明。",
+  "date": "2026-12-16",
+  "source": "CORSAIR公式ストア",
+  "url": "https://www.corsair.com/jp/ja/p/psu/cp-9020271-jp/rmx-series-rm1000x-fully-modular-power-supply-jp-cp-9020271-jp"
  },
  {
   "item": "Claude Pro（月額）",
@@ -598,18 +634,6 @@
   "date": "2026-12-14",
   "source": "パソコン工房公式通販",
   "url": "https://www.pc-koubou.jp/products/detail.php?product_id=1272843&utm_source=pr&utm_medium=content-text&utm_campaign=pr20261207_1&utm_content=nonpay"
- },
- {
-  "item": "CORSAIR RMe Series RM850e CP-9020296-JP（850W・Cybenetics Gold・新品）",
-  "cat": "電源ユニット",
-  "kind": "公式価格",
-  "price": 20480,
-  "shipping": null,
-  "total": null,
-  "note": "公式ストア表示価格。CORSAIR販売条件では、別段の表示がない限り価格は送料・販売税等を含まない（EU向けVAT込み表示は日本には適用されない）ため税別として扱う。送料は別途で、金額・無料送料条件は確認できず分からない",
-  "date": "2026-12-14",
-  "source": "CORSAIR日本公式ページ（公式ストア）",
-  "url": "https://www.corsair.com/jp/en/p/psu/cp-9020296-jp/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-jp-cp-9020296-jp?position=2&queryID=18bb0a59469c2ab5be5abb7da2789e2d"
  },
  {
   "item": "CORSAIR RMe Series RM850e White CP-9020293-JP（850W・Cybenetics Gold・新品）",
