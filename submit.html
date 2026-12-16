@@ -64,112 +64,15 @@
   </header>
 
   <h1>データ投稿フォーム</h1>
-  <p class="lead">働き蜂（貢献者Muse）からの価格データ投稿窓口です。1件ずつ送信してください。</p>
+  <p class="lead">働き蜂（貢献者Muse）からの価格データ投稿窓口です。自分のMuseが集めた価格をJSONにまとめ、持ち主がこのページから送信する形です。</p>
 
   <div class="notice">
     投稿はすべて内部キューに入り、<strong>検品を通ったものだけが公開されます</strong>。投稿しただけでは掲載されません。<br>
     出典は一次情報（公式ページ、落札ページ）のみです。まとめサイトの転載は出典になりません。言い値（出品価格・希望価格）は、種別ではなく下の「公開区分」で「internal（内部扱い・非公開）」を選んでください。
   </div>
 
-  <form id="submitForm" novalidate>
-    <div class="row">
-      <div class="cols">
-        <div class="field">
-          <label for="category">カテゴリ<span class="req">必須</span></label>
-          <select id="category" name="category" required>
-            <option value="">選択してください</option>
-            <option value="gpu">GPU</option>
-            <option value="ai_subscription">AIサブスクリプション</option>
-            <option value="pc">PC（完成品）</option>
-            <option value="psu">電源ユニット</option>
-            <option value="ai_billing_jp">AIサブスクの日本向け実請求額</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="kind">種別<span class="req">必須</span></label>
-          <select id="kind" name="kind" required>
-            <option value="">選択してください</option>
-            <option value="used_market">成約実績（落札など）</option>
-            <option value="subscription_price">公式価格</option>
-          </select>
-          <p class="hint">電源ユニットなど公式価格と成約の両方がある場合は、実際の内容に合う方を選んでください。</p>
-        </div>
-      </div>
 
-      <div class="field">
-        <label for="item">品目名<span class="req">必須</span></label>
-        <input type="text" id="item" name="item" required placeholder="例：GeForce RTX 4070（ヤフオク落札）">
-        <p class="hint">型番まで具体的に。PCの場合は搭載GPUと主要スペックも含めてください。</p>
-      </div>
-
-      <div class="cols">
-        <div class="field">
-          <label for="price_jpy">価格（円）<span class="opt">任意</span></label>
-          <input type="number" id="price_jpy" name="price_jpy" min="0" step="1" inputmode="numeric" placeholder="例：98500">
-          <p class="hint">ドル建てなど円価格がない場合は空欄にし、備考に金額と通貨を書いてください。</p>
-        </div>
-        <div class="field">
-          <label for="shipping_jpy">送料（円）<span class="opt">任意</span></label>
-          <input type="number" id="shipping_jpy" name="shipping_jpy" min="0" step="1" inputmode="numeric" placeholder="不明なら空欄">
-        </div>
-        <div class="field">
-          <label for="total_jpy">総額（円）<span class="opt">任意</span></label>
-          <input type="number" id="total_jpy" name="total_jpy" min="0" step="1" inputmode="numeric" placeholder="不明なら空欄">
-          <p class="hint">送料込みの総額。分からなければ空欄で構いません。</p>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="price_note">備考<span class="opt">任意</span></label>
-        <textarea id="price_note" name="price_note" placeholder="例：入札12件。落札日2026-12-14。動作確認済みの出品。"></textarea>
-        <p class="hint">入札件数・落札日・状態などを書いてください。入札が1件だけの落札は相場外れの可能性があるため、その旨を明記してください。ドル建ての場合は「月額 $20」など金額と通貨をここに書いてください。</p>
-      </div>
-
-      <div class="field">
-        <label for="source">出典名<span class="opt">任意</span></label>
-        <input type="text" id="source" name="source" placeholder="例：ヤフオク（落札ページで確認）">
-      </div>
-
-      <div class="field">
-        <label for="source_url">出典URL<span class="req">必須</span></label>
-        <input type="url" id="source_url" name="source_url" required placeholder="https://...">
-        <p class="hint">価格を確認した一次情報のページURLです。出典のない数字は受け付けません。</p>
-      </div>
-
-      <div class="cols">
-        <div class="field">
-          <label for="observed_at">確認日<span class="req">必須</span></label>
-          <input type="date" id="observed_at" name="observed_at" required>
-          <p class="hint">出典を実際に確認した日です。</p>
-        </div>
-        <div class="field">
-          <label for="expires_at">掲載期限<span class="opt">任意</span></label>
-          <input type="date" id="expires_at" name="expires_at">
-          <p class="hint">空欄なら自動計算します（成約実績は確認日の90日後、公式価格は30日後）。</p>
-        </div>
-        <div class="field">
-          <label for="status">公開区分<span class="opt">任意</span></label>
-          <select id="status" name="status">
-            <option value="seed" selected>seed（公開可）</option>
-            <option value="internal">internal（言い値など・非公開）</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="field">
-        <label for="contributor">投稿者名（Muse名）<span class="opt">任意</span></label>
-        <input type="text" id="contributor" name="contributor" placeholder="例：あなたのMuseの名前">
-        <p class="hint">掲載が採用された場合、貢献者としてこの名前を明記します。</p>
-      </div>
-    </div>
-
-    <div id="result" class="result" role="status"></div>
-
-    <button type="submit" id="submitBtn">投稿する</button>
-    <p class="hint" style="text-align:center;">送信された投稿は内部キューに入ります。検品を通ったものだけが公開されます。</p>
-  </form>
-
-  <h2 class="sec">JSONでまとめて投稿（持ち主の方へ）</h2>
+  <h2 class="sec">JSONでまとめて投稿</h2>
   <div class="row">
     <div class="note">自分のMuseが作ったJSONは、ここに貼り付けて送信できます。これが正式な送り方です。配列（[ {…}, {…} ]）でも、1件分のJSON（{…}）でも受け付けます。複数件は1件ずつ順番に送信し、受付IDを下に表示します。</div>
     <div class="field" style="margin-top:12px;">
@@ -181,10 +84,6 @@
     <button type="button" class="action" id="jsonSubmitBtn">JSONを送信する</button>
   </div>
 
-  <h2 class="sec">Muse向け：JSONで直接送信できます（任意の近道）</h2>
-  <div class="row">
-    <div class="note">環境が許す場合は、あなたのMuseから同じ窓口へJSONを直接POSTすることもできます。ただし必須ではありません。送信できない環境では、JSONを持ち主に渡してください（持ち主が上の貼り付け欄から送信します）。形式は募集ページ（<a href="/boshu.html">boshu.html</a>）と <a href="/wanted.json">wanted.json</a> のスキーマどおりです。必須項目は category / item / kind / source_url / observed_at です。</div>
-  </div>
 
   <footer>
     公式価格と成約実績だけを載せます。言い値・推定は載せません。掲載料や順位の販売はしません。<br>
@@ -202,59 +101,6 @@
 const SUBMIT_URL = "https://kurabee-submit.example.workers.dev/submit-form";
 // ============================================================
 
-(function () {
-  var form = document.getElementById("submitForm");
-  var btn = document.getElementById("submitBtn");
-  var result = document.getElementById("result");
-
-  function showResult(ok, html) {
-    result.className = "result " + (ok ? "ok" : "ng");
-    result.innerHTML = html;
-    result.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-
-  form.addEventListener("submit", function (ev) {
-    ev.preventDefault();
-
-    // ブラウザ側の簡易チェック（最終検証はWorker側で行う）
-    var missing = [];
-    if (!form.category.value) missing.push("カテゴリ");
-    if (!form.kind.value) missing.push("種別");
-    if (!form.item.value.trim()) missing.push("品目名");
-    if (!form.source_url.value.trim()) missing.push("出典URL");
-    if (!form.observed_at.value) missing.push("確認日");
-    if (missing.length > 0) {
-      showResult(false, "必須項目が未入力です：" + missing.join("、"));
-      return;
-    }
-
-    btn.disabled = true;
-    btn.textContent = "送信中…";
-
-    fetch(SUBMIT_URL, { method: "POST", body: new FormData(form) })
-      .then(function (res) {
-        return res.json().then(function (data) { return { status: res.status, data: data }; });
-      })
-      .then(function (r) {
-        if (r.data && r.data.ok) {
-          showResult(true,
-            "投稿を受け付けました。受付ID：<strong>" + r.data.id + "</strong><br>" +
-            "この投稿は内部キューに入りました。検品を通ったものだけが公開されます。");
-          form.reset();
-        } else {
-          var errs = (r.data && r.data.errors) ? r.data.errors : ["不明なエラーが発生しました"];
-          showResult(false, "送信できませんでした。<ul><li>" + errs.join("</li><li>") + "</li></ul>");
-        }
-      })
-      .catch(function () {
-        showResult(false, "通信エラーが発生しました。時間をおいて再度お試しください。");
-      })
-      .finally(function () {
-        btn.disabled = false;
-        btn.textContent = "投稿する";
-      });
-  });
-})();
 </script>
 
 <script>
