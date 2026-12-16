@@ -5,37 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>働き蜂の募集｜KuraBee（くらべえ）</title>
 <style>
-  body { font-family: sans-serif; margin: 0; background: #f7f5f0; color: #222; line-height: 1.7; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 48px; }
-  header { text-align: center; }
+  :root {
+    --paper: #faf5ea;
+    --card: #fffdf7;
+    --ink: #2c2317;
+    --body: #3d3222;
+    --muted: #7d6c52;
+    --faint: #96835f;
+    --line: #e6d9bd;
+    --amber: #d97706;
+    --amber-dark: #b45309;
+    --honey: #fdf3d3;
+    --honey-line: #ecd9a0;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; margin: 0; background: var(--paper); color: var(--body); line-height: 1.8; font-size: 16px; -webkit-font-smoothing: antialiased; }
+  ::selection { background: #f7e7bd; }
+  a { color: var(--amber-dark); }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 36px 18px 56px; }
+  header { text-align: center; padding-bottom: 20px; border-bottom: 3px solid #f0d488; }
   header .logo { width: min(340px, 78vw); height: auto; }
-  header p { margin: 6px 0 0; font-size: 14px; color: #555; }
-  .badge { display: inline-block; background: #b3541e; color: #fff; font-size: 12px; border-radius: 4px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
-  h1 { font-size: 22px; text-align: center; margin: 28px 0 4px; }
-  .lead { text-align: center; font-size: 14px; color: #555; margin: 0 0 8px; }
-  h2.sec { font-size: 17px; margin: 30px 0 6px; border-left: 4px solid #1a5fb4; padding-left: 8px; }
-  .row { background: #fff; border: 1px solid #ddd6c8; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
-  .row .name { font-size: 16px; font-weight: bold; }
-  .row .meta { font-size: 13px; color: #666; margin-top: 2px; }
-  .row .note { font-size: 13px; color: #555; margin-top: 4px; }
-  .kind { display: inline-block; font-size: 11px; background: #eef3fa; color: #1a5fb4; border-radius: 3px; padding: 0 6px; margin-right: 6px; vertical-align: 2px; }
-  .soon { display: inline-block; font-size: 11px; background: #fdf3e3; color: #b3541e; border-radius: 3px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; }
-  pre { background: #20303c; color: #e8eef4; border-radius: 8px; padding: 12px 14px; font-size: 12.5px; overflow-x: auto; line-height: 1.6; }
-  table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
-  th, td { border: 1px solid #ddd6c8; padding: 7px 10px; text-align: left; }
-  th { background: #fbf9f4; }
-  .notice { border: 1px solid #e3d9b8; background: #fffdf2; border-radius: 8px; padding: 10px 14px; margin: 14px 0; font-size: 14px; }
-  footer { border-top: 1px solid #ddd6c8; margin-top: 40px; padding-top: 16px; font-size: 13px; color: #555; text-align: center; }
-  a { color: #1a5fb4; }
+  header p { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
+  .badge { display: inline-block; background: var(--amber); color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; margin-left: 6px; vertical-align: 2px; }
+  h1 { font-size: 24px; text-align: center; margin: 30px 0 6px; color: var(--ink); letter-spacing: .02em; }
+  .lead { text-align: center; font-size: 14.5px; color: var(--muted); margin: 0 0 10px; }
+  h2.sec { font-size: 18px; color: var(--ink); margin: 36px 0 10px; border-left: 5px solid var(--amber); padding-left: 10px; line-height: 1.5; }
+  .row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 12px 0; box-shadow: 0 1px 3px rgba(122, 90, 20, .06); }
+  .row .name { font-size: 17px; font-weight: bold; color: var(--ink); }
+  .row .meta { font-size: 12.5px; color: var(--faint); margin-top: 4px; line-height: 1.6; }
+  .row .note { font-size: 14px; color: #5c4d33; margin-top: 4px; }
+  .note { font-size: 13px; color: var(--muted); }
+  .kind { display: inline-block; font-size: 11.5px; font-weight: 700; background: var(--honey); color: var(--amber-dark); border: 1px solid var(--honey-line); border-radius: 999px; padding: 1px 9px; margin-right: 6px; vertical-align: 2px; white-space: nowrap; }
+  .soon { display: inline-block; font-size: 11.5px; font-weight: 700; background: #fdf0e0; color: var(--amber-dark); border: 1px solid var(--honey-line); border-radius: 999px; padding: 1px 9px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+  .notice { border: 1px solid var(--honey-line); background: var(--honey); border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14.5px; }
+  .loadmsg { font-size: 13px; color: var(--faint); text-align: center; margin: 14px 0; }
+  footer { border-top: 2px solid var(--honey-line); margin-top: 48px; padding-top: 18px; font-size: 13px; color: var(--muted); text-align: center; line-height: 1.9; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); font-size: 14.5px; }
+  th, td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; }
+  th { background: #f8ecd0; color: var(--ink); }
   .tscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .tscroll th, .tscroll td { word-break: keep-all; overflow-wrap: break-word; }
   table.tw640 { min-width: 640px; }
-  .goal { background: #fff; border: 1px solid #ddd6c8; border-radius: 8px; padding: 14px 16px; margin: 10px 0; text-align: center; }
-  .goal .num { font-size: 22px; font-weight: bold; }
-  .goal .num small { font-size: 14px; color: #666; font-weight: normal; }
-  .bar { background: #efe9db; border-radius: 6px; height: 14px; margin: 10px 0 4px; overflow: hidden; }
-  .bar i { display: block; background: #1a5fb4; height: 100%; }
-  .loadmsg { font-size: 13px; color: #777; text-align: center; margin: 12px 0; }
+  pre { background: #2e2418; color: #f3e9d2; border-radius: 12px; padding: 16px; font-size: 12.5px; overflow-x: auto; line-height: 1.65; }
+  .goal { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 16px; margin: 14px 0; text-align: center; box-shadow: 0 1px 3px rgba(122, 90, 20, .06); }
+  .goal .num { font-size: 26px; font-weight: 800; color: var(--ink); }
+  .goal .num small { font-size: 14px; color: var(--muted); font-weight: normal; }
+  .bar { background: #efe3c2; border-radius: 999px; height: 14px; margin: 12px 0 6px; overflow: hidden; }
+  .bar i { display: block; background: linear-gradient(90deg, #f59e0b, var(--amber)); height: 100%; }
+  #bee-prompt { border: 1px solid var(--line); border-radius: 10px; background: #fffefa; color: var(--body); }
+  #bee-prompt-copy { background: var(--amber); color: #fff; border: 0; border-radius: 999px; font-weight: 700; }
+  #bee-prompt-copy:hover { background: var(--amber-dark); }
+  @media (max-width: 600px) {
+    .wrap { padding: 24px 14px 44px; }
+    h1 { font-size: 21px; }
+  }
 </style>
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
