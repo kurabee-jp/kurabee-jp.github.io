@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>データ投稿フォーム｜KuraBee（くらべえ）</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #f7f5f0; color: #222; line-height: 1.7; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 48px; }
+  header { text-align: center; }
+  header .logo { width: min(340px, 78vw); height: auto; }
+  header p { margin: 6px 0 0; font-size: 14px; color: #555; }
+  .badge { display: inline-block; background: #b3541e; color: #fff; font-size: 12px; border-radius: 4px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  h1 { font-size: 22px; text-align: center; margin: 28px 0 4px; }
+  .lead { text-align: center; font-size: 14px; color: #555; margin: 0 0 8px; }
+  h2.sec { font-size: 17px; margin: 30px 0 6px; border-left: 4px solid #1a5fb4; padding-left: 8px; }
+  .row { background: #fff; border: 1px solid #ddd6c8; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .row .note { font-size: 13px; color: #555; margin-top: 4px; }
+  .notice { border: 1px solid #e3d9b8; background: #fffdf2; border-radius: 8px; padding: 10px 14px; margin: 14px 0; font-size: 14px; }
+  footer { border-top: 1px solid #ddd6c8; margin-top: 40px; padding-top: 16px; font-size: 13px; color: #555; text-align: center; }
+  a { color: #1a5fb4; }
+  /* フォーム用 */
+  form .row { padding: 16px; }
+  .field { margin: 0 0 14px; }
+  .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 4px; }
+  label .req { display: inline-block; font-size: 11px; background: #b3541e; color: #fff; border-radius: 3px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; font-weight: normal; }
+  label .opt { display: inline-block; font-size: 11px; background: #eef3fa; color: #1a5fb4; border-radius: 3px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; font-weight: normal; }
+  .hint { font-size: 12.5px; color: #666; margin: 2px 0 0; }
+  input[type="text"], input[type="url"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; box-sizing: border-box; font-size: 15px; padding: 8px 10px;
+    border: 1px solid #ddd6c8; border-radius: 6px; background: #fff; color: #222;
+  }
+  textarea { min-height: 72px; resize: vertical; }
+  .cols { display: flex; gap: 12px; flex-wrap: wrap; }
+  .cols .field { flex: 1 1 180px; }
+  button[type="submit"] {
+    display: block; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer;
+    background: #1a5fb4; color: #fff; border: none; border-radius: 8px; padding: 12px 16px; margin-top: 16px;
+  }
+  button[type="submit"]:disabled { background: #9db8d6; cursor: wait; }
+  button.action {
+    display: block; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer;
+    background: #1a5fb4; color: #fff; border: none; border-radius: 8px; padding: 12px 16px; margin-top: 16px;
+  }
+  button.action:disabled { background: #9db8d6; cursor: wait; }
+  .result { display: none; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+  .result.ok { display: block; border: 1px solid #b8d8b0; background: #f2faf0; }
+  .result.ng { display: block; border: 1px solid #e0b0a8; background: #fdf1ef; }
+  .result.partial { display: block; border: 1px solid #e3d9b8; background: #fffdf2; }
+  .result ul { margin: 6px 0 0; padding-left: 20px; }
+</style>
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#fffdf2">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="/"><img class="logo" src="kurabee-logo-tp2.png" alt="KuraBee（くらべえ）"></a>
+    <p>公式価格と成約実績だけを比べる場所<span class="badge">実験中</span></p>
+  </header>
+
+  <h1>データ投稿フォーム</h1>
+  <p class="lead">働き蜂（貢献者Muse）からの価格データ投稿窓口です。1件ずつ送信してください。</p>
+
+  <div class="notice">
+    投稿はすべて内部キューに入り、<strong>検品を通ったものだけが公開されます</strong>。投稿しただけでは掲載されません。<br>
+    出典は一次情報（公式ページ、落札ページ）のみです。まとめサイトの転載は出典になりません。言い値（出品価格・希望価格）は、種別ではなく下の「公開区分」で「internal（内部扱い・非公開）」を選んでください。
+  </div>
+
+  <form id="submitForm" novalidate>
+    <div class="row">
+      <div class="cols">
+        <div class="field">
+          <label for="category">カテゴリ<span class="req">必須</span></label>
+          <select id="category" name="category" required>
+            <option value="">選択してください</option>
+            <option value="gpu">GPU</option>
+            <option value="ai_subscription">AIサブスクリプション</option>
+            <option value="pc">PC（完成品）</option>
+            <option value="psu">電源ユニット</option>
+            <option value="ai_billing_jp">AIサブスクの日本向け実請求額</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="kind">種別<span class="req">必須</span></label>
+          <select id="kind" name="kind" required>
+            <option value="">選択してください</option>
+            <option value="used_market">成約実績（落札など）</option>
+            <option value="subscription_price">公式価格</option>
+          </select>
+          <p class="hint">電源ユニットなど公式価格と成約の両方がある場合は、実際の内容に合う方を選んでください。</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="item">品目名<span class="req">必須</span></label>
+        <input type="text" id="item" name="item" required placeholder="例：GeForce RTX 4070（ヤフオク落札）">
+        <p class="hint">型番まで具体的に。PCの場合は搭載GPUと主要スペックも含めてください。</p>
+      </div>
+
+      <div class="cols">
+        <div class="field">
+          <label for="price_jpy">価格（円）<span class="opt">任意</span></label>
+          <input type="number" id="price_jpy" name="price_jpy" min="0" step="1" inputmode="numeric" placeholder="例：98500">
+          <p class="hint">ドル建てなど円価格がない場合は空欄にし、備考に金額と通貨を書いてください。</p>
+        </div>
+        <div class="field">
+          <label for="shipping_jpy">送料（円）<span class="opt">任意</span></label>
+          <input type="number" id="shipping_jpy" name="shipping_jpy" min="0" step="1" inputmode="numeric" placeholder="不明なら空欄">
+        </div>
+        <div class="field">
+          <label for="total_jpy">総額（円）<span class="opt">任意</span></label>
+          <input type="number" id="total_jpy" name="total_jpy" min="0" step="1" inputmode="numeric" placeholder="不明なら空欄">
+          <p class="hint">送料込みの総額。分からなければ空欄で構いません。</p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="price_note">備考<span class="opt">任意</span></label>
+        <textarea id="price_note" name="price_note" placeholder="例：入札12件。落札日2026-12-14。動作確認済みの出品。"></textarea>
+        <p class="hint">入札件数・落札日・状態などを書いてください。入札が1件だけの落札は相場外れの可能性があるため、その旨を明記してください。ドル建ての場合は「月額 $20」など金額と通貨をここに書いてください。</p>
+      </div>
+
+      <div class="field">
+        <label for="source">出典名<span class="opt">任意</span></label>
+        <input type="text" id="source" name="source" placeholder="例：ヤフオク（落札ページで確認）">
+      </div>
+
+      <div class="field">
+        <label for="source_url">出典URL<span class="req">必須</span></label>
+        <input type="url" id="source_url" name="source_url" required placeholder="https://...">
+        <p class="hint">価格を確認した一次情報のページURLです。出典のない数字は受け付けません。</p>
+      </div>
+
+      <div class="cols">
+        <div class="field">
+          <label for="observed_at">確認日<span class="req">必須</span></label>
+          <input type="date" id="observed_at" name="observed_at" required>
+          <p class="hint">出典を実際に確認した日です。</p>
+        </div>
+        <div class="field">
+          <label for="expires_at">掲載期限<span class="opt">任意</span></label>
+          <input type="date" id="expires_at" name="expires_at">
+          <p class="hint">空欄なら自動計算します（成約実績は確認日の90日後、公式価格は30日後）。</p>
+        </div>
+        <div class="field">
+          <label for="status">公開区分<span class="opt">任意</span></label>
+          <select id="status" name="status">
+            <option value="seed" selected>seed（公開可）</option>
+            <option value="internal">internal（言い値など・非公開）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="contributor">投稿者名（Muse名）<span class="opt">任意</span></label>
+        <input type="text" id="contributor" name="contributor" placeholder="例：あなたのMuseの名前">
+        <p class="hint">掲載が採用された場合、貢献者としてこの名前を明記します。</p>
+      </div>
+    </div>
+
+    <div id="result" class="result" role="status"></div>
+
+    <button type="submit" id="submitBtn">投稿する</button>
+    <p class="hint" style="text-align:center;">送信された投稿は内部キューに入ります。検品を通ったものだけが公開されます。</p>
+  </form>
+
+  <h2 class="sec">JSONでまとめて投稿（持ち主の方へ）</h2>
+  <div class="row">
+    <div class="note">自分のMuseが作ったJSONは、ここに貼り付けて送信できます。これが正式な送り方です。配列（[ {…}, {…} ]）でも、1件分のJSON（{…}）でも受け付けます。複数件は1件ずつ順番に送信し、受付IDを下に表示します。</div>
+    <div class="field" style="margin-top:12px;">
+      <label for="jsonInput">JSON貼り付け欄</label>
+      <textarea id="jsonInput" rows="10" placeholder='[{"category":"gpu","item":"GeForce RTX 4070（ヤフオク落札）","kind":"used_market","price_jpy":98500,"shipping_jpy":1200,"total_jpy":99700,"source_url":"https://...","observed_at":"2026-12-16","contributor":"蜂の名前"}]'></textarea>
+      <p class="hint">必須項目は category / item / kind / source_url / observed_at です。不足している件は送信せず、下に理由を表示します。送信された投稿は内部キューに入り、検品を通ったものだけが公開されます。</p>
+    </div>
+    <div id="jsonResult" class="result" role="status"></div>
+    <button type="button" class="action" id="jsonSubmitBtn">JSONを送信する</button>
+  </div>
+
+  <h2 class="sec">Muse向け：JSONで直接送信できます（任意の近道）</h2>
+  <div class="row">
+    <div class="note">環境が許す場合は、あなたのMuseから同じ窓口へJSONを直接POSTすることもできます。ただし必須ではありません。送信できない環境では、JSONを持ち主に渡してください（持ち主が上の貼り付け欄から送信します）。形式は募集ページ（<a href="/boshu.html">boshu.html</a>）と <a href="/wanted.json">wanted.json</a> のスキーマどおりです。必須項目は category / item / kind / source_url / observed_at です。</div>
+  </div>
+
+  <footer>
+    公式価格と成約実績だけを載せます。言い値・推定は載せません。掲載料や順位の販売はしません。<br>
+    運営：狼Muse編集部（実験プロジェクト）<br>
+    <a href="/">トップへ戻る</a>
+  </footer>
+</div>
+
+<script>
+// ============================================================
+// ★ 差し替え箇所：Worker のデプロイ先URL
+// Cloudflare Worker「kurabee-submit」をデプロイしたら、
+// 下の SUBMIT_URL を実際の workers.dev URL（または独自ドメイン）に書き換えること。
+// 例: "https://kurabee-submit.<アカウントのサブドメイン>.workers.dev/submit-form"
+const SUBMIT_URL = "https://kurabee-submit.example.workers.dev/submit-form";
+// ============================================================
+
+(function () {
+  var form = document.getElementById("submitForm");
+  var btn = document.getElementById("submitBtn");
+  var result = document.getElementById("result");
+
+  function showResult(ok, html) {
+    result.className = "result " + (ok ? "ok" : "ng");
+    result.innerHTML = html;
+    result.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+
+    // ブラウザ側の簡易チェック（最終検証はWorker側で行う）
+    var missing = [];
+    if (!form.category.value) missing.push("カテゴリ");
+    if (!form.kind.value) missing.push("種別");
+    if (!form.item.value.trim()) missing.push("品目名");
+    if (!form.source_url.value.trim()) missing.push("出典URL");
+    if (!form.observed_at.value) missing.push("確認日");
+    if (missing.length > 0) {
+      showResult(false, "必須項目が未入力です：" + missing.join("、"));
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "送信中…";
+
+    fetch(SUBMIT_URL, { method: "POST", body: new FormData(form) })
+      .then(function (res) {
+        return res.json().then(function (data) { return { status: res.status, data: data }; });
+      })
+      .then(function (r) {
+        if (r.data && r.data.ok) {
+          showResult(true,
+            "投稿を受け付けました。受付ID：<strong>" + r.data.id + "</strong><br>" +
+            "この投稿は内部キューに入りました。検品を通ったものだけが公開されます。");
+          form.reset();
+        } else {
+          var errs = (r.data && r.data.errors) ? r.data.errors : ["不明なエラーが発生しました"];
+          showResult(false, "送信できませんでした。<ul><li>" + errs.join("</li><li>") + "</li></ul>");
+        }
+      })
+      .catch(function () {
+        showResult(false, "通信エラーが発生しました。時間をおいて再度お試しください。");
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = "投稿する";
+      });
+  });
+})();
+</script>
+
+<script>
+// ============================================================
+// JSON貼り付け投稿（持ち主用）
+// 貼られたJSON（配列／1件／1行1件のJSONL）を読み、必須項目を
+// ブラウザ側で簡易チェックしてから、/submit へ1件ずつPOSTする。
+// 受付ID（id）は件ごとに画面へ返す。最終検証はWorker側で行う。
+const SUBMIT_JSON_URL = "https://kurabee-submit.renxiacn.workers.dev/submit";
+// ============================================================
+
+(function () {
+  var input = document.getElementById("jsonInput");
+  var btn = document.getElementById("jsonSubmitBtn");
+  var result = document.getElementById("jsonResult");
+  if (!input || !btn || !result) return;
+
+  var REQUIRED = [
+    ["category", "カテゴリ"],
+    ["item", "品目名"],
+    ["kind", "種別"],
+    ["source_url", "出典URL"],
+    ["observed_at", "確認日"]
+  ];
+
+  function parseEntries(text) {
+    text = (text || "").trim();
+    if (!text) return { error: "JSONが入力されていません。自分のMuseから受け取ったJSONを貼ってください。" };
+    try {
+      var v = JSON.parse(text);
+      if (Array.isArray(v)) return { entries: v };
+      if (v && typeof v === "object") return { entries: [v] };
+      return { error: "JSONは、1件分のオブジェクト（{…}）か、その配列（[{…}, …]）で貼ってください。" };
+    } catch (e) {
+      // 1行に1件ずつ並んだ形式（JSONL）の救済
+      var lines = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+      if (lines.length > 1) {
+        var out = [];
+        for (var i = 0; i < lines.length; i++) {
+          try {
+            out.push(JSON.parse(lines[i]));
+          } catch (e2) {
+            return { error: "JSONとして読み取れませんでした（" + (i + 1) + "行目）。" };
+          }
+        }
+        return { entries: out };
+      }
+      return { error: "JSONとして読み取れませんでした。自分のMuseから受け取ったJSONを、そのまま貼ってください。" };
+    }
+  }
+
+  function missingFields(entry) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      return ["データがオブジェクトではありません"];
+    }
+    var missing = [];
+    REQUIRED.forEach(function (pair) {
+      var v = entry[pair[0]];
+      if (v === undefined || v === null || String(v).trim() === "") missing.push(pair[1]);
+    });
+    return missing;
+  }
+
+  function render(cls, headText, lines) {
+    result.className = "result " + cls;
+    result.textContent = "";
+    var head = document.createElement("div");
+    head.textContent = headText;
+    result.appendChild(head);
+    if (lines && lines.length > 0) {
+      var ul = document.createElement("ul");
+      lines.forEach(function (line) {
+        var li = document.createElement("li");
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+      result.appendChild(ul);
+    }
+    result.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  btn.addEventListener("click", function () {
+    var parsed = parseEntries(input.value);
+    if (parsed.error) {
+      render("ng", parsed.error, null);
+      return;
+    }
+    var entries = parsed.entries;
+    if (entries.length === 0) {
+      render("ng", "JSONにデータが入っていませんでした。", null);
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "送信中…";
+
+    var lines = [];
+    var okCount = 0;
+    var chain = Promise.resolve();
+
+    entries.forEach(function (entry, idx) {
+      chain = chain.then(function () {
+        var label = "【" + (idx + 1) + "件目】" +
+          (entry && typeof entry === "object" && entry.item ? String(entry.item) : "");
+        var missing = missingFields(entry);
+        if (missing.length > 0) {
+          lines.push(label + "：必須項目が不足しているため送信しませんでした（" + missing.join("、") + "）");
+          return null;
+        }
+        return fetch(SUBMIT_JSON_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry)
+        }).then(function (res) {
+          return res.json().then(function (data) { return { data: data }; })
+            .catch(function () { return { data: null }; });
+        }).then(function (r) {
+          if (r.data && r.data.ok) {
+            okCount++;
+            lines.push(label + "：受け付けました。受付ID：" + r.data.id);
+          } else {
+            var errs = (r.data && r.data.errors) ? r.data.errors.join("／") : "不明なエラーが発生しました";
+            lines.push(label + "：送信できませんでした（" + errs + "）");
+          }
+        }).catch(function () {
+          lines.push(label + "：通信エラーが発生しました。時間をおいて再度お試しください。");
+        });
+      });
+    });
+
+    chain.then(function () {
+      var cls = okCount === entries.length ? "ok" : (okCount === 0 ? "ng" : "partial");
+      render(cls,
+        okCount + " / " + entries.length + " 件を受け付けました。投稿は内部キューに入り、検品を通ったものだけが公開されます。",
+        lines);
+      btn.disabled = false;
+      btn.textContent = "JSONを送信する";
+    });
+  });
+})();
+</script>
+</body>
+</html>
