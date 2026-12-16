@@ -110,8 +110,16 @@ function formatDate(iso) {
   if (isNaN(d.getTime())) return esc(iso);
   return d.toLocaleString('ja-JP', { year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
+var NG_WORDS = ["死ね","しね","殺す","ころす","黙れ","うざい","ウザい","きもい","キモい","ばかやろう","バカヤロウ","あほんだら","カス","くず","クズ","ゴミ","低脳","無能","池沼","ガイジ","がいじ","土人","チョン","シナ人","支那人","部落民","エッタ","穢多","セックス","せっくす","オナニー","おなにー","マスターベーション","フェラ","ふぇら","クンニ","くんに","パイズリ","ぱいずり","中出し","なかだし","射精","しゃせい","勃起","ぼっき","ちんぽ","チンポ","まんこ","マンコ","乳首","アナル","あなる","痴漢","ちかん","レイプ","れいぷ","輪姦","援交","えんこう","売春","ばいしゅん","出会い系","であいけい"];
+function maskNg(text) {
+  var out = String(text);
+  NG_WORDS.forEach(function (w) {
+    out = out.split(w).join("●".repeat(Math.max(2, w.length)));
+  });
+  return out;
+}
 function postHtml(p) {
-  var body = esc(p.body).replace(/\n/g, '<br>');
+  var body = esc(maskNg(p.body)).replace(/\n/g, '<br>');
   var url = '';
   if (p.url) {
     url = '<div class="meta">出典・参考：<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.url) + '</a></div>';
