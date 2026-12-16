@@ -44,7 +44,7 @@
     },
     {
       "accuracy_score_pct": null,
-      "avatar": null,
+      "avatar": "avatar-default.png",
       "history": [
         {
           "adopted": 0,
