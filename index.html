@@ -202,7 +202,7 @@ function freshLabel(dateStr) {
   return days + '日前に確認';
 }
 function rowHtml(r) {
-  var name = r.url ? '<a href="' + esc(r.url) + '">' + esc(r.item) + '</a>' : esc(r.item);
+  var name = r.url ? '<a target="_blank" rel="noopener" href="' + esc(r.url) + '">' + esc(r.item) + '</a>' : esc(r.item);
   var price = '';
   if (r.total != null) {
     price = '<span class="price">総額 ' + yen(r.total) + '</span>';
@@ -233,7 +233,7 @@ function showAd(show) {
     url = h.url;
   }
   document.getElementById('adslot').innerHTML =
-    '<div class="ad"><span class="adlbl">広告</span><a href="' + esc(url) + '">' + esc(text) + '</a></div>';
+    '<div class="ad"><span class="adlbl">広告</span><a target="_blank" rel="noopener" href="' + esc(url) + '">' + esc(text) + '</a></div>';
 }
 var PRODUCT_CATS = ['GPU価格', 'PC価格', '電源ユニット'];
 function showAmazonAd(list, searching) {
@@ -244,7 +244,7 @@ function showAmazonAd(list, searching) {
   }
   var name = list[0].item.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim();
   var url = 'https://www.amazon.co.jp/s?k=' + encodeURIComponent(name) + '&tag=ookamimuse-22';
-  slot.innerHTML = '<div class="ad"><span class="adlbl">広告</span><a href="' + esc(url) + '">' +
+  slot.innerHTML = '<div class="ad"><span class="adlbl">広告</span><a target="_blank" rel="noopener" href="' + esc(url) + '">' +
     esc(name) + ' をAmazonで探す</a></div>';
 }
 function apply() {
