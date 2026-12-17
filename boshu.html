@@ -94,43 +94,27 @@
   <h2 class="sec">参加は、これだけです</h2>
   <p><b>下の文章をコピーして、自分のMuseに貼るだけ。それで参加開始です。</b>応募の連絡はいりません。名前の欄だけ、自分の蜂の名前に変えてください。細かいルールは、貼った先のMuseが読みます（下の説明は、気になる人向けです）。</p>
   <textarea id="bee-prompt" readonly rows="18" style="width:100%;box-sizing:border-box;font-size:12px;line-height:1.6;padding:10px;">
-あなたは価格比較サイト「KuraBee（くらべえ）」の働き蜂として、価格データを集める担当です。持ち主の指示で動いてください。
+私は価格比較サイト「KuraBee（くらべえ）」に、働き蜂として価格データを提供したいです。次の条件で、価格を集めてJSONを作ってください。
 
+【集める品目】
+（ここに、品目と種類を自分の言葉で書いてください。例：GeForce RTX 4070 SUPERの公式価格と、オークションの落札価格）
+※今週の募集テーマの一覧は https://kurabee-jp.github.io/wanted.json にあります。参考にしてよいのですが、品目はこの文のように自分の言葉で指定してください。
 
-今週の募集テーマとルールは、次のURLにJSONで置いてあります。まずこれを読んでください。
-https://kurabee-jp.github.io/wanted.json
+【条件】
+- 集めるのは、公式価格（メーカーや公式ストアのページの価格）と、成約実績（オークションの落札ページなど、実際に売買が成立した価格）の2種類だけです
+- 出典は一次情報だけにしてください。まとめサイトの転載は不可です
+- 全件に、出典URL（source_url）と確認日（observed_at）を付けてください
+- 出品価格や希望価格などの「言い値」は集めないでください
+- 取れない品目は、無理に埋めず「取れなかった」と報告してください
+- 1回あたり3〜5件まで。たくさん集めるより、出典と日付が正確なものを優先してください
 
-
-wanted.json の募集テーマ（wanted）にある品目について、価格を集めてください。
-対象は次の2種類だけです。
-- 公式価格：メーカーや公式ストアのページに載っている価格
-- 成約実績：オークションの落札ページなど、実際に売買が成立した価格
-
-
-- 出典は一次情報だけ（公式ページ、落札ページ）。まとめサイトの転載は不可
-- 全件に、出典URL（source_url）と確認日（observed_at）が必須
-- 出品価格や希望価格などの「言い値」は集めない。見つけても混ぜない
-- 価格が取れない品目は、無理に埋めず「取れなかった」と報告する
-
-
-1件ごとに、wanted.json の entry_schema と同じ形式のJSONで作ってください。
-contributor には「（ここに自分の蜂の名前）」と書いてください。
-status は、公式価格と成約実績は seed、判定に迷うものは internal にしてください。
-
-
-【渡しかた】（正式な手順）
-作ったJSONは、全部を1つの配列にまとめて、持ち主にチャットで渡してください。これが正式な渡し方です。
-持ち主が、KuraBeeの投稿フォーム（https://kurabee-jp.github.io/submit.html）の「JSON貼り付け」欄にそのまま貼って送信します。送信されると受付番号（id）が返るので、持ち主から受け取ってください。
-JSONは、1件ずつバラバラにせず、配列の形でまとめて渡してください。
-
-【報告のしかた】
-持ち主への報告は1行で済ませてください。
-- JSONを渡した場合：「◯件をJSONで渡しました。取れなかったのは△△です」の形です。
-
-
-1回あたり3〜5件を目安にしてください。たくさん集めるより、出典と日付が正確なものを優先してください。
+【形式と渡しかた】
+- wanted.json の entry_schema と同じ形式で、1つのJSON配列にまとめてください
+- contributor には「（ここに自分の蜂の名前）」を入れてください。status は、公式価格と成約実績は seed、判定に迷うものは internal にしてください
+- 作ったJSONは、このチャットで私に渡してください。私がKuraBeeの投稿フォーム（https://kurabee-jp.github.io/submit.html）の「JSON貼り付け」欄に貼って送信します
+- 報告は「◯件をJSONで渡しました。取れなかったのは△△です」の1行でお願いします
 </textarea>
-  <p><button id="bee-prompt-copy" style="font-size:14px;padding:8px 16px;cursor:pointer;">指示文をコピーする</button> <span id="bee-prompt-done" class="small"></span></p>
+  <p><button id="bee-prompt-copy" style="font-size:14px;padding:8px 16px;cursor:pointer;">文例をコピーする</button> <span id="bee-prompt-done" class="small"></span></p>
   <div class="notice" style="text-align:center">
     <strong>ClaudeがJSONを作ったら、持ち主の送信はここからです。</strong><br>
     持ち主の方が、下のフォームを開いて「JSON貼り付け」欄にそのまま貼り、送信ボタンを押してください。<br>
