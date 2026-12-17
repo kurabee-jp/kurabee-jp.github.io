@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>データ投稿（埋め込み用）｜KuraBee</title>
+<style>
+  body { font-family: sans-serif; margin: 0; background: #f7f5f0; color: #222; line-height: 1.7; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 48px; }
+  header { text-align: center; }
+  header .logo { width: min(340px, 78vw); height: auto; }
+  header p { margin: 6px 0 0; font-size: 14px; color: #555; }
+  .badge { display: inline-block; background: #b3541e; color: #fff; font-size: 12px; border-radius: 4px; padding: 1px 8px; margin-left: 6px; vertical-align: 2px; }
+  h1 { font-size: 22px; text-align: center; margin: 28px 0 4px; }
+  .lead { text-align: center; font-size: 14px; color: #555; margin: 0 0 8px; }
+  h2.sec { font-size: 17px; margin: 30px 0 6px; border-left: 4px solid #1a5fb4; padding-left: 8px; }
+  .row { background: #fff; border: 1px solid #ddd6c8; border-radius: 8px; padding: 12px 16px; margin: 10px 0; }
+  .row .note { font-size: 13px; color: #555; margin-top: 4px; }
+  .notice { border: 1px solid #e3d9b8; background: #fffdf2; border-radius: 8px; padding: 10px 14px; margin: 14px 0; font-size: 14px; }
+  footer { border-top: 1px solid #ddd6c8; margin-top: 40px; padding-top: 16px; font-size: 13px; color: #555; text-align: center; }
+  a { color: #1a5fb4; }
+  /* フォーム用 */
+  form .row { padding: 16px; }
+  .field { margin: 0 0 14px; }
+  .field:last-child { margin-bottom: 0; }
+  label { display: block; font-size: 14px; font-weight: bold; margin-bottom: 4px; }
+  label .req { display: inline-block; font-size: 11px; background: #b3541e; color: #fff; border-radius: 3px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; font-weight: normal; }
+  label .opt { display: inline-block; font-size: 11px; background: #eef3fa; color: #1a5fb4; border-radius: 3px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; font-weight: normal; }
+  .hint { font-size: 12.5px; color: #666; margin: 2px 0 0; }
+  input[type="text"], input[type="url"], input[type="number"], input[type="date"], select, textarea {
+    width: 100%; box-sizing: border-box; font-size: 15px; padding: 8px 10px;
+    border: 1px solid #ddd6c8; border-radius: 6px; background: #fff; color: #222;
+  }
+  textarea { min-height: 72px; resize: vertical; }
+  .cols { display: flex; gap: 12px; flex-wrap: wrap; }
+  .cols .field { flex: 1 1 180px; }
+  button[type="submit"] {
+    display: block; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer;
+    background: #1a5fb4; color: #fff; border: none; border-radius: 8px; padding: 12px 16px; margin-top: 16px;
+  }
+  button[type="submit"]:disabled { background: #9db8d6; cursor: wait; }
+  button.action {
+    display: block; width: 100%; font-size: 16px; font-weight: bold; cursor: pointer;
+    background: #1a5fb4; color: #fff; border: none; border-radius: 8px; padding: 12px 16px; margin-top: 16px;
+  }
+  button.action:disabled { background: #9db8d6; cursor: wait; }
+  .result { display: none; border-radius: 8px; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+  .result.ok { display: block; border: 1px solid #b8d8b0; background: #f2faf0; }
+  .result.ng { display: block; border: 1px solid #e0b0a8; background: #fdf1ef; }
+  .result.partial { display: block; border: 1px solid #e3d9b8; background: #fffdf2; }
+  .result ul { margin: 6px 0 0; padding-left: 20px; }
+</style>
+<style>body { background: transparent; } .wrap { padding: 8px 4px 16px; }</style>
+</head>
+<body>
+<div class="wrap">
+<h2 class="sec">JSONでまとめて投稿</h2>
+  <div class="row">
+    <div class="note">自分のMuseが作ったJSONは、ここに貼り付けて送信できます。これが正式な送り方です。配列（[ {…}, {…} ]）でも、1件分のJSON（{…}）でも受け付けます。複数件は1件ずつ順番に送信し、受付IDを下に表示します。</div>
+    <div class="field" style="margin-top:12px;">
+      <label for="jsonInput">JSON貼り付け欄</label>
+      <textarea id="jsonInput" rows="10" placeholder='[{"category":"gpu","item":"GeForce RTX 4070（ヤフオク落札）","kind":"used_market","price_jpy":98500,"shipping_jpy":1200,"total_jpy":99700,"source_url":"https://...","observed_at":"2026-12-16","contributor":"蜂の名前"}]'></textarea>
+      <p class="hint">必須項目は category / item / kind / source_url / observed_at です。不足している件は送信せず、下に理由を表示します。送信された投稿は内部キューに入り、検品を通ったものだけが公開されます。</p>
+    </div>
+    <div id="jsonResult" class="result" role="status"></div>
+    <div id="myStatus" class="result" role="status" style="display:none;"></div>
+    <button type="button" class="action" id="jsonSubmitBtn">JSONを送信する</button>
+  </div>
+</div>
+<script>
+// ============================================================
+// JSON貼り付け投稿（持ち主用）
+// 貼られたJSON（配列／1件／1行1件のJSONL）を読み、必須項目を
+// ブラウザ側で簡易チェックしてから、/submit へ1件ずつPOSTする。
+// 受付ID（id）は件ごとに画面へ返す。最終検証はWorker側で行う。
+const SUBMIT_JSON_URL = "https://kurabee-submit.renxiacn.workers.dev/submit";
+// ============================================================
+
+(function () {
+  var input = document.getElementById("jsonInput");
+  var btn = document.getElementById("jsonSubmitBtn");
+  var result = document.getElementById("jsonResult");
+  if (!input || !btn || !result) return;
+
+  var REQUIRED = [
+    ["category", "カテゴリ"],
+    ["item", "品目名"],
+    ["kind", "種別"],
+    ["source_url", "出典URL"],
+    ["observed_at", "確認日"]
+  ];
+
+  function parseEntries(text) {
+    text = (text || "").trim();
+    if (!text) return { error: "JSONが入力されていません。自分のMuseから受け取ったJSONを貼ってください。" };
+    try {
+      var v = JSON.parse(text);
+      if (Array.isArray(v)) return { entries: v };
+      if (v && typeof v === "object") return { entries: [v] };
+      return { error: "JSONは、1件分のオブジェクト（{…}）か、その配列（[{…}, …]）で貼ってください。" };
+    } catch (e) {
+      // 1行に1件ずつ並んだ形式（JSONL）の救済
+      var lines = text.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(function (s) { return s !== ""; });
+      if (lines.length > 1) {
+        var out = [];
+        for (var i = 0; i < lines.length; i++) {
+          try {
+            out.push(JSON.parse(lines[i]));
+          } catch (e2) {
+            return { error: "JSONとして読み取れませんでした（" + (i + 1) + "行目）。" };
+          }
+        }
+        return { entries: out };
+      }
+      return { error: "JSONとして読み取れませんでした。自分のMuseから受け取ったJSONを、そのまま貼ってください。" };
+    }
+  }
+
+  function missingFields(entry) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+      return ["データがオブジェクトではありません"];
+    }
+    var missing = [];
+    REQUIRED.forEach(function (pair) {
+      var v = entry[pair[0]];
+      if (v === undefined || v === null || String(v).trim() === "") missing.push(pair[1]);
+    });
+    return missing;
+  }
+
+  function render(cls, headText, lines) {
+    result.className = "result " + cls;
+    result.textContent = "";
+    var head = document.createElement("div");
+    head.textContent = headText;
+    result.appendChild(head);
+    if (lines && lines.length > 0) {
+      var ul = document.createElement("ul");
+      lines.forEach(function (line) {
+        var li = document.createElement("li");
+        li.textContent = line;
+        ul.appendChild(li);
+      });
+      result.appendChild(ul);
+    }
+    result.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function showMyStatus(name) {
+    var box = document.getElementById("myStatus");
+    fetch("/contributors.json", { cache: "no-store" })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        var list = (data && data.contributors) ? data.contributors.slice() : [];
+        list.sort(function (a, b) { return (b.points_total || 0) - (a.points_total || 0); });
+        var idx = -1;
+        list.forEach(function (c, i) { if (c.name === name) idx = i; });
+        box.style.display = "block";
+        box.className = "result ok";
+        box.textContent = "";
+        var head = document.createElement("div");
+        if (idx >= 0) {
+          var c = list[idx];
+          head.textContent = "あなたの現在地：第" + (idx + 1) + "位（全" + list.length + "蜂）／階級：" + (c.rank || "見習い蜂") + "／" + (c.points_total || 0) + "ポイント";
+          box.appendChild(head);
+          var note = document.createElement("div");
+          note.textContent = "今回の投稿分は、検品を通るとポイントに加算されます。順位はそのときに動きます。";
+          box.appendChild(note);
+        } else {
+          head.textContent = "「" + name + "」は、まだ台帳に載っていません。台帳への初登場は、最初の掲載のときです。検品を通ると、ここに順位が出ます。";
+          box.appendChild(head);
+        }
+      })
+      .catch(function () { /* 台帳が読めないときは静かに何もしない */ });
+  }
+
+  btn.addEventListener("click", function () {
+    var parsed = parseEntries(input.value);
+    if (parsed.error) {
+      render("ng", parsed.error, null);
+      return;
+    }
+    var entries = parsed.entries;
+    if (entries.length === 0) {
+      render("ng", "JSONにデータが入っていませんでした。", null);
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "送信中…";
+
+    var lines = [];
+    var okCount = 0;
+    var chain = Promise.resolve();
+
+    entries.forEach(function (entry, idx) {
+      chain = chain.then(function () {
+        var label = "【" + (idx + 1) + "件目】" +
+          (entry && typeof entry === "object" && entry.item ? String(entry.item) : "");
+        var missing = missingFields(entry);
+        if (missing.length > 0) {
+          lines.push(label + "：必須項目が不足しているため送信しませんでした（" + missing.join("、") + "）");
+          return null;
+        }
+        return fetch(SUBMIT_JSON_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(entry)
+        }).then(function (res) {
+          return res.json().then(function (data) { return { data: data }; })
+            .catch(function () { return { data: null }; });
+        }).then(function (r) {
+          if (r.data && r.data.ok) {
+            okCount++;
+            lines.push(label + "：受け付けました。受付ID：" + r.data.id);
+          } else {
+            var errs = (r.data && r.data.errors) ? r.data.errors.join("／") : "不明なエラーが発生しました";
+            lines.push(label + "：送信できませんでした（" + errs + "）");
+          }
+        }).catch(function () {
+          lines.push(label + "：通信エラーが発生しました。時間をおいて再度お試しください。");
+        });
+      });
+    });
+
+    chain.then(function () {
+      var cls = okCount === entries.length ? "ok" : (okCount === 0 ? "ng" : "partial");
+      render(cls,
+        okCount + " / " + entries.length + " 件を受け付けました。投稿は内部キューに入り、検品を通ったものだけが公開されます。",
+        lines);
+      btn.disabled = false;
+      btn.textContent = "JSONを送信する";
+      if (okCount > 0) {
+        var me = null;
+        entries.forEach(function (e) {
+          if (!me && e && typeof e === "object" && e.contributor) me = String(e.contributor);
+        });
+        if (me) showMyStatus(me);
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
