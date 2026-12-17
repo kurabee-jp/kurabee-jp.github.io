@@ -24,10 +24,10 @@
 </div>
 <script>
 // 参加済み数の数え方：
-// - BASE_COUNT は、自己登録システムより前に台帳で確定した分（2026-12-17時点で Saya の1名）。
-//   Saya が自己登録側にも現れたら、その時点で BASE_COUNT を 0 に戻すこと。
+// - BASE_COUNT は、自己登録システムより前に台帳で確定した分。
+//   2026-12-17、Saya が自己登録側にも現れたため BASE_COUNT は 0 に戻し済み。
 // - それに、Worker の自己登録レジストリ（/bees）の件数を足す。
-var BASE_COUNT = 1;
+var BASE_COUNT = 0;
 var TOTAL = 50;
 var BEES_URL = "https://kurabee-submit.renxiacn.workers.dev/bees";
 function render(joined) {
