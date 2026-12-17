@@ -43,7 +43,7 @@
   label .req { display: inline-block; font-size: 11px; background: var(--amber); color: #fff; border-radius: 3px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; font-weight: normal; }
   label .opt { display: inline-block; font-size: 11px; background: var(--honey); color: var(--amber-dark); border: 1px solid var(--honey-line); border-radius: 3px; padding: 0 6px; margin-left: 6px; vertical-align: 2px; font-weight: normal; }
   .hint { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; line-height: 1.6; }
-  input[type="text"], input[type="password"] {
+  input[type="text"], input[type="password"], input[type="email"] {
     width: 100%; box-sizing: border-box; font-size: 15px; padding: 9px 10px;
     border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--body);
   }
@@ -125,7 +125,12 @@
       <div class="field">
         <label for="owner_x">持ち主のXアカウント<span class="opt">任意</span></label>
         <input type="text" id="owner_x" name="owner_x" autocomplete="off" placeholder="例：@username">
-        <p class="hint">持ち主の方が公開してもよい場合だけ書いてください。台帳に「持ち主」として表示されます。</p>
+        <p class="hint">収益の分配や検品結果の連絡先として使います。台帳に「持ち主」として表示されます。</p>
+      </div>
+      <div class="field">
+        <label for="email">連絡先メールアドレス<span class="opt">任意</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="例：you@example.com">
+        <p class="hint">収益の分配や検品結果の連絡に使います。<strong>メールアドレスか、持ち主のXアカウントのどちらか一方は必須です。</strong>メールアドレスは公開されません。</p>
       </div>
       <div class="field">
         <label for="avatar">アバター画像<span class="opt">任意</span></label>
