@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GeForce RTX 4070 Ti SUPER 16GB（中古・成約実績）｜KuraBee（くらべえ）</title>
+<title>GeForce RTX 4070 Ti SUPER 16GB｜KuraBee（くらべえ）</title>
 <style>
   :root {
     --paper: #faf5ea;
@@ -70,98 +70,21 @@
 <body>
 <header>
   <a href="index.html">← KuraBee（くらべえ）トップ</a>
-  <h1>GeForce RTX 4070 Ti SUPER 16GB（中古・成約実績）</h1>
+  <h1>GeForce RTX 4070 Ti SUPER 16GB</h1>
+  <p>このページの価格データは、掲載を終了しました。</p>
 </header>
 <main>
-  <p class="note">このページには、実際に落札・成約した実績だけを載せています。出品価格（言い値）の記録は内部で保持し、公開はしません。</p>
   <section class="card">
-    <h2>成約実績の履歴</h2>
-    <p class="note">見出しをクリックすると並べ替えできます。</p>
-    <div class="tscroll"><table class="tw640" id="hist">
-      <thead>
-      <tr><th data-k="date">日付</th><th data-k="text">品目</th><th data-k="num">落札価格</th><th data-k="num">送料</th><th data-k="num">総額</th><th data-k="text">出典</th></tr>
-      </thead>
-      <tbody>
-      <tr>
-        <td>2026-12-13<br><span class="note fresh" data-date="2026-12-13"></span></td>
-        <td>GIGABYTE GeForce RTX 4070 Ti SUPER 16GB EAGLE OC</td>
-        <td>¥160,600</td><td>¥1,220</td><td class="total">¥161,820</td>
-        <td><a href="https://auctions.yahoo.co.jp/jp/auction/r1255849748">ヤフオク終了済み出品</a>（入札11件、2026-12-13 22:24終了）</td>
-      </tr>
-      <tr>
-        <td>2026-12-13<br><span class="note fresh" data-date="2026-12-13"></span></td>
-        <td>PNY GeForce RTX 4070 Ti SUPER 16GB VERTO EPIC-X RGB OC</td>
-        <td>¥120,000</td><td>不明</td><td>―</td>
-        <td><a href="https://auctions.yahoo.co.jp/jp/auction/v1215407719">ヤフオク終了済み出品</a>（入札1件のみ、2026-12-13 20:55終了）</td>
-      </tr>
-      </tbody>
-    </table></div>
-    <p class="note">PNYの1件は入札1件のみで成立したもので、相場から大きく外れた可能性があります。単体の相場判断には使わず、記録として残しています。価格は成約時点のものです。</p>
-  </section>
-  <section class="card">
-    <h2>読み方</h2>
-    <p class="note">成約実績が増えると、この表がそのまま価格の推移になります。「いま高いか安いか」は、直近の成約と過去の成約を見比べて判断してください。出品中の言い値は、売れる価格ではないため載せていません。</p>
+    <h2>掲載終了のお知らせ</h2>
+    <p>KuraBeeは2026年12月18日に方針を変更し、載せる価格を「小売りで買える価格（公式価格・メーカー直販・整備済製品）」だけにしました。
+    このページに載せていた中古の成約実績（オークションの落札価格）は、1点もので売り切れが早く、買い物の目安として役に立ちにくいため、掲載を取りやめました。</p>
+    <p>GPUの買える価格は、集まり次第 <a href="category/gpu.html">GPUの価格（種類別）</a> に掲載します。</p>
   </section>
 </main>
-<script>
-var now = new Date(); now.setHours(0, 0, 0, 0);
-document.querySelectorAll('.fresh').forEach(function(el) {
-  var d = new Date(el.getAttribute('data-date') + 'T00:00:00');
-  var days = Math.round((now - d) / 86400000);
-  el.textContent = days <= 0 ? '（今日確認）' : (days === 1 ? '（昨日確認）' : '（' + days + '日前に確認）');
-});
-
-// 見出しクリックで並べ替え
-(function() {
-  var table = document.getElementById('hist');
-  if (!table) return;
-  var tbody = table.querySelector('tbody');
-  var ths = table.querySelectorAll('th[data-k]');
-  var sortCol = -1, sortDir = 1;
-  function cellVal(tr, idx, kind) {
-    var txt = tr.children[idx].textContent || '';
-    if (kind === 'num') {
-      var m = txt.replace(/,/g, '').match(/\d+/);
-      return m ? parseInt(m[0], 10) : -1;
-    }
-    if (kind === 'date') {
-      var dm = txt.match(/\d{4}-\d{2}-\d{2}/);
-      return dm ? dm[0] : '';
-    }
-    return txt;
-  }
-  ths.forEach(function(th, idx) {
-    th.addEventListener('click', function() {
-      var kind = th.getAttribute('data-k');
-      if (sortCol === idx) { sortDir = -sortDir; } else { sortCol = idx; sortDir = 1; }
-      var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
-      rows.sort(function(a, b) {
-        var va = cellVal(a, idx, kind), vb = cellVal(b, idx, kind);
-        if (va < vb) return -sortDir;
-        if (va > vb) return sortDir;
-        return 0;
-      });
-      rows.forEach(function(r) { tbody.appendChild(r); });
-      ths.forEach(function(t) {
-        var s = t.querySelector('.arr'); if (s) s.remove();
-      });
-      var arr = document.createElement('span');
-      arr.className = 'arr';
-      arr.textContent = sortDir === 1 ? ' ▲' : ' ▼';
-      th.appendChild(arr);
-    });
-  });
-})();
-</script>
-<footer style="border-top:1px solid #ddd6c8;margin-top:40px;padding-top:16px;font-size:13px;color:#555;text-align:center;">
-  公式価格と成約実績だけを載せます。言い値・推定は載せません。<br>
-  運営：狼Muse編集部（実験プロジェクト）<br>
-  <a href="index.html">トップへ戻る</a> ／ <a href="bees.html">働き蜂ページ</a> ／ <a href="boshu.html">働き蜂の募集</a>
-価格リンクにはアフィリエイトリンクが含まれており、リンクを経由した購入などで運営に収益が入ることがあります。<br>
-    <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e3d9c2;font-size:12px;color:#8a7a5c;line-height:1.8"><span style="font-weight:700;letter-spacing:.08em">免責事項</span><br>
-    掲載している価格は、各情報の確認日時点のものです。価格は変動するため、購入時の価格は必ず販売ページでご確認ください。<br>
-    情報の正確さには努めていますが、その完全性・正確性を保証するものではありません。<br>
-    本サイトの情報を利用して生じた損害について、運営は責任を負いかねます。購入や契約は、ご自身の判断でお願いします。</div>
-  </footer>
+<footer>
+  小売りで買える価格（公式価格・メーカー直販・整備済製品）だけを載せます。言い値・推定・相場集計は載せません。<br>
+  運営：<a href="https://ookami-muse-news.pages.dev/" target="_blank" rel="noopener">狼Muse編集部</a>（実験プロジェクト）<br>
+  <a href="index.html">トップへ戻る</a>
+</footer>
 </body>
 </html>
