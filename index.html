@@ -257,6 +257,22 @@ function showAmazonAd(list, searching) {
   slot.innerHTML = '<div class="ad"><span class="adlbl">広告</span><a target="_blank" rel="noopener" href="' + esc(url) + '">' +
     esc(name) + ' をAmazonで探す</a></div>';
 }
+var searchTrackTimer = null, pendingSearch = null;
+function flushSearchTrack() {
+  if (!pendingSearch) return;
+  var p = pendingSearch; pendingSearch = null;
+  if (typeof gtag === 'function') {
+    gtag('event', 'search', { search_term: p.term });
+    if (p.count === 0) gtag('event', 'search_no_result', { search_term: p.term });
+  }
+}
+function trackSearch(term, count) {
+  term = (term || '').trim();
+  if (searchTrackTimer) { clearTimeout(searchTrackTimer); searchTrackTimer = null; }
+  if (!term) { pendingSearch = null; return; }
+  pendingSearch = { term: term, count: count };
+  searchTrackTimer = setTimeout(flushSearchTrack, 800);
+}
 function apply() {
   if (!DATA) return;
   var q = document.getElementById('q').value;
@@ -271,6 +287,7 @@ function apply() {
   showAmazonAd(list, searching);
   document.getElementById('status').textContent = searching ? list.length + '件' : '';
   render(searching ? list : DATA.slice(0, 8), searching ? '検索結果' : '新着・更新');
+  trackSearch(q, list.length);
 }
 function ensureData(cb) {
   if (!HEADLINES) {
@@ -284,13 +301,13 @@ function ensureData(cb) {
     document.getElementById('status').textContent = '読み込みに失敗しました。再読込してください。';
   });
 }
-document.getElementById('sform').addEventListener('submit', function(e) { e.preventDefault(); ensureData(apply); });
+document.getElementById('sform').addEventListener('submit', function(e) { e.preventDefault(); ensureData(function() { apply(); flushSearchTrack(); }); });
 document.getElementById('q').addEventListener('input', function() { ensureData(apply); });
 document.getElementById('q').addEventListener('focus', function() { ensureData(apply); });
 document.getElementById('popchips').addEventListener('click', function(e) {
   var b = e.target.closest('button'); if (!b) return;
   document.getElementById('q').value = b.getAttribute('data-q');
-  ensureData(apply);
+  ensureData(function() { apply(); flushSearchTrack(); });
 });
 function fillCounts() {
   if (!DATA) return;
