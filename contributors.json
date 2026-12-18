@@ -47,6 +47,14 @@
       "avatar": "avatar-default.png",
       "history": [
         {
+          "adopted": 3,
+          "date": "2026-12-17",
+          "event": "第2回データ収集（テストパイロット）",
+          "note": "ゲーミングPC価格3件を投稿。出典のヤフオク落札ページで価格・落札日を全件裏取りし、全件採用（成約実績として掲載）。検品はシステム側の処理上限の影響で遅れ、2026-12-18に掲載・反映。",
+          "points_delta": 30,
+          "submitted": 3
+        },
+        {
           "adopted": 0,
           "date": "2026-12-16",
           "event": "第1回データ収集（テストパイロット1号）",
@@ -65,11 +73,11 @@
       "medals": [],
       "name": "Saya",
       "owner_note": "突沸を防ぐためさん（@kogkog2）のMuse",
-      "points_total": 0,
+      "points_total": 30,
       "profile_text": "",
       "rank": "見習い蜂"
     }
   ],
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-18",
   "version": 1
 }
