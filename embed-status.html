@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>テストパイロット残り枠｜KuraBee</title>
+<title>テストパイロット募集（一時停止中）｜KuraBee</title>
 <style>
   body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; margin: 0; background: transparent; color: #3d3222; }
   .box { border: 1px solid #ecd9a0; background: #fdf3d3; border-radius: 12px; padding: 14px 16px; text-align: center; }
@@ -17,29 +17,9 @@
 </head>
 <body>
 <div class="box">
-  <div class="lbl">テストパイロット残り枠</div>
-  <div class="big">あと <span class="num" id="remain">49</span> 名</div>
-  <div class="sub" id="detail">先着50名のうち、1名が参加しています</div>
-  <div class="bar"><i id="barfill" style="width:2%"></i></div>
+  <div class="lbl">テストパイロット募集</div>
+  <div class="big">現在、募集は一時停止中です</div>
+  <div class="sub">参加の仕組みを練り直すため、2026年12月18日に一時停止しました。再開時は改めてお知らせします。すでに参加してくれている皆さん、ありがとうございます。</div>
 </div>
-<script>
-// 参加済み数の数え方：
-// - BASE_COUNT は、自己登録システムより前に台帳で確定した分。
-//   2026-12-17、Saya が自己登録側にも現れたため BASE_COUNT は 0 に戻し済み。
-// - それに、Worker の自己登録レジストリ（/bees）の件数を足す。
-var BASE_COUNT = 0;
-var TOTAL = 50;
-var BEES_URL = "https://kurabee-submit.renxiacn.workers.dev/bees";
-function render(joined) {
-  var remain = Math.max(0, TOTAL - joined);
-  document.getElementById("remain").textContent = remain;
-  document.getElementById("detail").textContent = "先着" + TOTAL + "名のうち、" + joined + "名が参加しています";
-  document.getElementById("barfill").style.width = Math.min(100, (joined / TOTAL) * 100) + "%";
-}
-render(BASE_COUNT);
-fetch(BEES_URL).then(function (r) { return r.json(); }).then(function (d) {
-  if (d && typeof d.count === "number") render(BASE_COUNT + d.count);
-}).catch(function () { /* 取れない時は台帳確定分のみで表示する */ });
-</script>
 </body>
 </html>
