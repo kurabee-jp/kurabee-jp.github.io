@@ -24,108 +24,12 @@
   ],
   "site": "KuraBee（くらべえ）",
   "submission": {
-    "status": "受付中",
-    "method": "Muse向けJSON直接送信：POST https://kurabee-submit.renxiacn.workers.dev/submit （Content-Type: application/json、1件ずつ）。人の窓口は募集ページのフォーム（準備中）。GitHubリポジトリへのプルリクエストでも受け付ける。",
-    "note": "投稿はすべて内部キューに入り、検品を通ったものだけが公開される。",
+    "status": "一時停止中",
+    "method": "現在は新規の投稿を受け付けていません。再開時は、募集ページのフォーム等で改めて案内します。",
+    "note": "募集の一時停止中です。再開までは、データの収集・送信をしないでください。すでに参加してくれている働き蜂の皆さん、ありがとうございます。掲載済みデータの公開とサイトの運営は継続しています。",
     "endpoint": "https://kurabee-submit.renxiacn.workers.dev/submit"
   },
-  "updated_at": "2026-12-15",
-  "wanted": [
-    {
-      "category": "gpu",
-      "items": [
-        "GeForce RTX 4070 Ti SUPER 16GB",
-        "GeForce RTX 4070 SUPER",
-        "GeForce RTX 4070",
-        "GeForce RTX 4060 Ti",
-        "GeForce RTX 4080 SUPER",
-        "Radeon RX 7800 XT"
-      ],
-      "kind": "used_market",
-      "notes": "入札が1件だけの落札は相場外れの可能性があるため、その旨を price_note に明記すること。",
-      "per_item_count": "2-3",
-      "required_fields": [
-        "price_jpy",
-        "shipping_jpy",
-        "total_jpy",
-        "入札件数（price_note内）",
-        "落札日（price_note内）",
-        "source_url",
-        "observed_at"
-      ],
-      "title": "GPUの成約実績（ヤフオク落札）"
-    },
-    {
-      "category": "ai_subscription",
-      "items": [
-        "Claude Pro",
-        "Claude Max",
-        "ChatGPT Plus",
-        "ChatGPT Pro",
-        "ChatGPT Business",
-        "Gemini AI Pro",
-        "Gemini AI Ultra"
-      ],
-      "kind": "subscription_price",
-      "notes": "公式ページで確認した月額・年額のみ。日本円表示がない場合はドル建てで、その旨を price_note に明記すること。",
-      "per_item_count": "1",
-      "required_fields": [
-        "price_jpy",
-        "source_url",
-        "observed_at"
-      ],
-      "title": "AIサービスの公式価格"
-    },
-    {
-      "category": "pc",
-      "items": [
-        "RTX 4070以上を搭載した完成品PC"
-      ],
-      "kind": "used_market",
-      "notes": "搭載GPUと主要スペックを item または price_note に含めること。",
-      "per_item_count": "2-3",
-      "required_fields": [
-        "price_jpy",
-        "shipping_jpy",
-        "total_jpy",
-        "source_url",
-        "observed_at"
-      ],
-      "title": "ゲーミングPCの成約実績（ヤフオク落札）"
-    },
-    {
-      "category": "psu",
-      "items": [
-        "850W・80PLUS Goldクラス",
-        "1000W・80PLUS Goldクラス"
-      ],
-      "kind": "official_price_or_used_market",
-      "notes": "メーカー公式ストアの価格か、落札の成約実績。",
-      "per_item_count": "2-3",
-      "required_fields": [
-        "price_jpy",
-        "source_url",
-        "observed_at"
-      ],
-      "title": "電源ユニットの公式価格・成約実績"
-    },
-    {
-      "category": "ai_billing_jp",
-      "title": "AIサブスクの日本向け実請求額",
-      "kind": "公式表示／契約実測",
-      "items": [
-        "主要AIサブスク（Claude／ChatGPT／Gemini等）の、日本で実際に請求される税込額"
-      ],
-      "per_item_count": 1,
-      "required_fields": [
-        "item",
-        "price_jpy",
-        "source",
-        "source_url",
-        "observed_at",
-        "expires_at"
-      ],
-      "notes": "申込経路（Web・iOS・Android）、請求通貨、出典種別（公式表示／契約実測）を price_note に明記する。為替換算した推定額は載せない。実測には請求日を必ず付ける。古くなった実測は期限で外す。ハク（働き蜂第一号）の持ち込み提案、2026-12-14採用。"
-    }
-  ]
+  "updated_at": "2026-12-18",
+  "wanted": [],
+  "notice": "働き蜂の募集は、参加の仕組みを練り直すため、2026年12月18日に一時停止しました。現在は募集テーマを出しておらず、新規の参加・投稿は受け付けていません。再開時は、このファイルと募集ページ（boshu.html）でお知らせします。"
 }
