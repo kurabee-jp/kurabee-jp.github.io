@@ -1,5 +1,6 @@
 [
  {
+  "id": "kb-0001",
   "item": "iPhone 15 256GB SIMフリー（Apple整備済製品）",
   "cat": "スマートフォン",
   "kind": "公式価格",
@@ -12,6 +13,7 @@
   "url": "https://www.apple.com/jp/shop/refurbished/iphone"
  },
  {
+  "id": "kb-0002",
   "item": "Nextorage GシリーズEEA 1TB NVMe SSD（NN4EEA）",
   "cat": "SSD",
   "kind": "公式価格",
@@ -24,6 +26,7 @@
   "url": "https://item.rakuten.co.jp/nextorage/cp00000240/?variantId=CP00000240"
  },
  {
+  "id": "kb-0003",
   "item": "Fanxiang S880R 1TB NVMe SSD",
   "cat": "SSD",
   "kind": "公式価格",
@@ -36,6 +39,7 @@
   "url": "https://item.rakuten.co.jp/fanxiang-official/s880r/?variantId=S880R-1TB"
  },
  {
+  "id": "kb-0004",
   "item": "Silicon Power US75 1TB NVMe SSD（SP01KGBP44US7505）",
   "cat": "SSD",
   "kind": "公式価格",
@@ -48,6 +52,7 @@
   "url": "https://item.rakuten.co.jp/silicon-power-direct/sp01kgbp44us7505/?variantId=SP01KGBP44US7505"
  },
  {
+  "id": "kb-0005",
   "item": "Silicon Power UD9N 1TB NVMe SSD（SJ01KGBP44UD9N05J5）",
   "cat": "SSD",
   "kind": "公式価格",
@@ -60,6 +65,7 @@
   "url": "https://item.rakuten.co.jp/silicon-power-direct/sj01kgbp44ud9n05j5/?variantId=SJ01KGBP44UD9N05J5"
  },
  {
+  "id": "kb-0006",
   "item": "Silicon Power P34A60 1TB NVMe SSD（SP001TBP34A60M28）",
   "cat": "SSD",
   "kind": "公式価格",
@@ -72,6 +78,7 @@
   "url": "https://item.rakuten.co.jp/silicon-power-direct/sp001tbp34a60m28/?variantId=SP001TBP34A60M28"
  },
  {
+  "id": "kb-0007",
   "item": "Samsung 9100 PRO 1TB NVMe SSD（MZ-VAP1T0B/AM・ヒートシンクなし）",
   "cat": "SSD",
   "kind": "公式価格",
@@ -84,6 +91,7 @@
   "url": "https://www.samsung.com/us/memory-storage/nvme-ssd/9100-pro-nvme-ssd-sku-mz-vap1t0b-am/"
  },
  {
+  "id": "kb-0008",
   "item": "Samsung 9100 PRO w/ Heatsink 1TB NVMe SSD（MZ-VAP1T0CW・ヒートシンク付き）",
   "cat": "SSD",
   "kind": "公式価格",
@@ -96,6 +104,7 @@
   "url": "https://www.samsung.com/us/memory-storage/nvme-ssd/9100-pro-w-heatsink-nvme-ssd-sku-mz-vap1t0cw/"
  },
  {
+  "id": "kb-0009",
   "item": "ASUS ROG-STRIX-850G（850W・80PLUS Gold）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -108,6 +117,7 @@
   "url": "https://rog.asus.com/us/power-supply-units/rog-strix/rog-strix-850g-model/wtb/"
  },
  {
+  "id": "kb-0010",
   "item": "ASUS ROG-STRIX-1000G（1000W・80PLUS Gold）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -120,6 +130,7 @@
   "url": "https://rog.asus.com/us/power-supply-units/rog-strix/rog-strix-1000g/wtb/"
  },
  {
+  "id": "kb-0011",
   "item": "MSI MAG A850GL PCIE5（850W・80PLUS Gold）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -132,6 +143,7 @@
   "url": "https://us-store.msi.com/MAG-A850GL"
  },
  {
+  "id": "kb-0012",
   "item": "CORSAIR RMeシリーズ RM1000e（1000W・Cybenetics Gold）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -144,6 +156,7 @@
   "url": "https://www.corsair.com/jp/ja/p/psu/cp-9020297-jp/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-jp-cp-9020297-jp"
  },
  {
+  "id": "kb-0013",
   "item": "Thermaltake Toughpower GF3 850W Gold (2025 Version)（850W・80 PLUS Gold）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -156,6 +169,7 @@
   "url": "https://thermaltakeusa.com/products/toughpower-gf3-850w-gold-tt-premium-edition-ps-tpd-0850fnfagu-4"
  },
  {
+  "id": "kb-0014",
   "item": "NZXT C850 Gold Core（850W・80 PLUS Gold）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -168,6 +182,7 @@
   "url": "https://nzxt.com/products/c850-gold-core"
  },
  {
+  "id": "kb-0015",
   "item": "NZXT C1000 Gold Core（1000W・80 PLUS Gold）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -180,6 +195,7 @@
   "url": "https://nzxt.com/products/c1000-gold-core"
  },
  {
+  "id": "kb-0016",
   "item": "NZXT C1000 Gold ATX 3.1（1000W・80 PLUS Gold）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -192,6 +208,7 @@
   "url": "https://nzxt.com/products/c1000-gold-atx"
  },
  {
+  "id": "kb-0017",
   "item": "CORSAIR RMe Series RM850e CP-9020296-JP（850W・Cybenetics Gold・新品）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -204,6 +221,7 @@
   "url": "https://www.corsair.com/jp/en/p/psu/cp-9020296-jp/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-jp-cp-9020296-jp?position=2&queryID=18bb0a59469c2ab5be5abb7da2789e2d"
  },
  {
+  "id": "kb-0018",
   "item": "Anker Nano Power Bank (30W, Built-In USB-C Cable) A1259",
   "cat": "モバイルバッテリー",
   "kind": "公式価格",
@@ -216,6 +234,7 @@
   "url": "https://item.rakuten.co.jp/anker/a1259/"
  },
  {
+  "id": "kb-0019",
   "item": "エレコム モバイルバッテリー DE-C76-10000BK",
   "cat": "モバイルバッテリー",
   "kind": "公式価格",
@@ -228,6 +247,7 @@
   "url": "https://item.rakuten.co.jp/elecom/4549550381864/"
  },
  {
+  "id": "kb-0020",
   "item": "Anker Power Bank (10000mAh, 22.5W) A1257",
   "cat": "モバイルバッテリー",
   "kind": "公式価格",
@@ -240,6 +260,7 @@
   "url": "https://item.rakuten.co.jp/anker/a1257/"
  },
  {
+  "id": "kb-0021",
   "item": "CORSAIR RMxシリーズ RM850x（850W・Cybenetics Gold）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -252,6 +273,7 @@
   "url": "https://www.corsair.com/jp/ja/p/psu/cp-9020270-jp/rmx-series-rm850x-fully-modular-power-supply-jp-cp-9020270-jp"
  },
  {
+  "id": "kb-0022",
   "item": "CORSAIR RMxシリーズ RM1000x（1000W・Cybenetics Gold）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -264,6 +286,7 @@
   "url": "https://www.corsair.com/jp/ja/p/psu/cp-9020271-jp/rmx-series-rm1000x-fully-modular-power-supply-jp-cp-9020271-jp"
  },
  {
+  "id": "kb-0023",
   "item": "Claude Pro（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -276,6 +299,7 @@
   "url": "https://claude.com/pricing"
  },
  {
+  "id": "kb-0024",
   "item": "Claude Max（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -288,6 +312,7 @@
   "url": "https://claude.com/pricing"
  },
  {
+  "id": "kb-0025",
   "item": "ChatGPT Plus（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -300,6 +325,7 @@
   "url": "https://help.openai.com/ja-jp/articles/6950777-what-is-chatgpt-plus"
  },
  {
+  "id": "kb-0026",
   "item": "ChatGPT Pro 100（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -312,6 +338,7 @@
   "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
  },
  {
+  "id": "kb-0027",
   "item": "ChatGPT Pro 200（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -324,6 +351,7 @@
   "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
  },
  {
+  "id": "kb-0028",
   "item": "ChatGPT Pro 500（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -336,6 +364,7 @@
   "url": "https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers"
  },
  {
+  "id": "kb-0029",
   "item": "ChatGPT Business Standardシート（月額・1席）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -348,6 +377,7 @@
   "url": "https://help.openai.com/ja-jp/articles/8542115-chatgpt-business-general-faq"
  },
  {
+  "id": "kb-0030",
   "item": "ChatGPT Business Premiumシート（月額・1席）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -360,6 +390,7 @@
   "url": "https://help.openai.com/ja-jp/articles/8542115-chatgpt-business-general-faq"
  },
  {
+  "id": "kb-0031",
   "item": "Google AI Pro 5TB（日本向け・月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -372,6 +403,7 @@
   "url": "https://gemini.google/jp/subscriptions/?hl=ja"
  },
  {
+  "id": "kb-0032",
   "item": "Google AI Ultra 5x 20TB（日本向け・月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -384,6 +416,7 @@
   "url": "https://gemini.google/jp/subscriptions/?hl=ja"
  },
  {
+  "id": "kb-0033",
   "item": "Google AI Ultra 20x 30TB（日本向け・月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -396,6 +429,7 @@
   "url": "https://gemini.google/jp/subscriptions/?hl=ja"
  },
  {
+  "id": "kb-0034",
   "item": "Microsoft 365 Personal（Copilot含む・月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -408,6 +442,7 @@
   "url": "https://www.microsoft.com/ja-jp/microsoft-copilot/for-individuals"
  },
  {
+  "id": "kb-0035",
   "item": "Microsoft 365 Personal（Copilot含む・年額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -420,6 +455,7 @@
   "url": "https://www.microsoft.com/ja-jp/microsoft-365/buy/microsoft-365-family"
  },
  {
+  "id": "kb-0036",
   "item": "Microsoft 365 Family（Copilot含む・月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -432,6 +468,7 @@
   "url": "https://www.microsoft.com/ja-jp/microsoft-copilot/for-individuals"
  },
  {
+  "id": "kb-0037",
   "item": "Microsoft 365 Family（Copilot含む・年額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -444,6 +481,7 @@
   "url": "https://www.microsoft.com/ja-jp/microsoft-365/buy/microsoft-365-family"
  },
  {
+  "id": "kb-0038",
   "item": "Microsoft 365 Premium（Copilot含む・月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -456,6 +494,7 @@
   "url": "https://www.microsoft.com/ja-jp/microsoft-copilot/for-individuals"
  },
  {
+  "id": "kb-0039",
   "item": "Microsoft 365 Premium（Copilot含む・年額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -468,6 +507,7 @@
   "url": "https://www.microsoft.com/ja-jp/microsoft-365/buy/microsoft-365-family"
  },
  {
+  "id": "kb-0040",
   "item": "Microsoft 365 Pro（Copilot含む・月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -480,6 +520,7 @@
   "url": "https://www.microsoft.com/ja-jp/microsoft-copilot/for-individuals"
  },
  {
+  "id": "kb-0041",
   "item": "Microsoft 365 Business Standard＋Copilot Business（年払い・1ユーザー月換算）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -492,6 +533,7 @@
   "url": "https://www.microsoft.com/ja-jp/copilot/pricing/business"
  },
  {
+  "id": "kb-0042",
   "item": "Microsoft 365 Business Premium＋Copilot Business（年払い・1ユーザー月換算）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -504,6 +546,7 @@
   "url": "https://www.microsoft.com/ja-jp/copilot/pricing/business"
  },
  {
+  "id": "kb-0043",
   "item": "Perplexity Pro（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -516,6 +559,7 @@
   "url": "https://www.perplexity.ai/help-center/en/articles/12167980-using-the-connector-for-slack"
  },
  {
+  "id": "kb-0044",
   "item": "Perplexity Pro（年額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -528,6 +572,7 @@
   "url": "https://www.perplexity.ai/help-center/en/articles/12167980-using-the-connector-for-slack"
  },
  {
+  "id": "kb-0045",
   "item": "Perplexity Max（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -540,6 +585,7 @@
   "url": "https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max"
  },
  {
+  "id": "kb-0046",
   "item": "Perplexity Max（年額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -552,6 +598,7 @@
   "url": "https://www.perplexity.ai/help-center/en/articles/11680686-perplexity-max"
  },
  {
+  "id": "kb-0047",
   "item": "Perplexity Education Pro（月額・学生/教員認証）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -564,6 +611,7 @@
   "url": "https://www.perplexity.ai/help-center/en/articles/11187416"
  },
  {
+  "id": "kb-0048",
   "item": "Perplexity Enterprise Pro（月額・1席）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -576,6 +624,7 @@
   "url": "https://www.perplexity.ai/help-center/en/articles/12167980-using-the-connector-for-slack"
  },
  {
+  "id": "kb-0049",
   "item": "Perplexity Enterprise Pro（年額・1席）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -588,6 +637,7 @@
   "url": "https://www.perplexity.ai/help-center/en/articles/12167980-using-the-connector-for-slack"
  },
  {
+  "id": "kb-0050",
   "item": "Perplexity Enterprise Max（月額・1席）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -600,6 +650,7 @@
   "url": "https://www.perplexity.ai/help-center/en/articles/12167980-using-the-connector-for-slack"
  },
  {
+  "id": "kb-0051",
   "item": "Perplexity Enterprise Max（年額・1席）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -612,6 +663,7 @@
   "url": "https://www.perplexity.ai/help-center/en/articles/12167980-using-the-connector-for-slack"
  },
  {
+  "id": "kb-0052",
   "item": "Google AI Plus 400GB（日本向け・月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -624,6 +676,7 @@
   "url": "https://gemini.google/jp/subscriptions/?hl=ja"
  },
  {
+  "id": "kb-0053",
   "item": "ChatGPT Go（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -636,6 +689,7 @@
   "url": "https://chatgpt.com/pricing/"
  },
  {
+  "id": "kb-0054",
   "item": "Claude Ultra（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -648,6 +702,7 @@
   "url": "https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan"
  },
  {
+  "id": "kb-0055",
   "item": "Grok The X Subscription Plus（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -660,6 +715,7 @@
   "url": "https://docs.grok.com/x-subscription/pricing"
  },
  {
+  "id": "kb-0056",
   "item": "Grok The X Subscription Plus（年額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -672,6 +728,7 @@
   "url": "https://docs.grok.com/x-subscription/pricing"
  },
  {
+  "id": "kb-0057",
   "item": "Grok The X Subscription Premium（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -684,6 +741,7 @@
   "url": "https://docs.grok.com/x-subscription/pricing"
  },
  {
+  "id": "kb-0058",
   "item": "Grok The X Subscription Premium（年額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -696,6 +754,7 @@
   "url": "https://docs.grok.com/x-subscription/pricing"
  },
  {
+  "id": "kb-0059",
   "item": "Grok The X Subscription Super（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -708,6 +767,7 @@
   "url": "https://docs.grok.com/x-subscription/pricing"
  },
  {
+  "id": "kb-0060",
   "item": "Grok The X Subscription Super（年額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -720,6 +780,7 @@
   "url": "https://docs.grok.com/x-subscription/pricing"
  },
  {
+  "id": "kb-0061",
   "item": "Grok The X Subscription Ultra（月額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -732,6 +793,7 @@
   "url": "https://docs.grok.com/x-subscription/pricing"
  },
  {
+  "id": "kb-0062",
   "item": "Grok The X Subscription Ultra（年額）",
   "cat": "AIサブスク価格",
   "kind": "公式価格",
@@ -744,6 +806,7 @@
   "url": "https://docs.grok.com/x-subscription/pricing"
  },
  {
+  "id": "kb-0063",
   "item": "ドスパラ GALLERIA XGR7M-R56-GD（Ryzen 7 5700X/16GB DDR4/500GB Gen4 SSD/GeForce RTX 5060）",
   "cat": "PC価格",
   "kind": "公式価格",
@@ -756,6 +819,7 @@
   "url": "https://www.dospara.co.jp/TC30/MC19376.html"
  },
  {
+  "id": "kb-0064",
   "item": "ドスパラ GALLERIA XPR7A-R57-GD（Ryzen 7 7700/16GB DDR5/1TB Gen4 SSD/GeForce RTX 5070 12GB）",
   "cat": "PC価格",
   "kind": "公式価格",
@@ -768,6 +832,7 @@
   "url": "https://www.dospara.co.jp/TC30/MC19886.html"
  },
  {
+  "id": "kb-0065",
   "item": "ドスパラ GALLERIA XDR7A-R58-GD（Ryzen 7 9800X3D→9850X3D無料アップグレード中/32GB DDR5/1TB Gen4 SSD/GeForce RTX 5080 16GB）",
   "cat": "PC価格",
   "kind": "公式価格",
@@ -780,6 +845,7 @@
   "url": "https://www.dospara.co.jp/TC30/MC19923.html"
  },
  {
+  "id": "kb-0066",
   "item": "パソコン工房 LEVEL-R789-225F-RKX（Core Ultra 5 225F/16GB DDR5/1TB NVMe SSD/GeForce RTX 5060 8GB）",
   "cat": "PC価格",
   "kind": "公式価格",
@@ -792,6 +858,7 @@
   "url": "https://www.pc-koubou.jp/products/detail.php?product_id=1148172&utm_source=pr&utm_medium=content-text&utm_campaign=pr20260616_1&utm_content=nonpay"
  },
  {
+  "id": "kb-0067",
   "item": "パソコン工房 LEVEL-M8AM-R97X-RR2XB-AC8（Ryzen 7 9700X/32GB DDR5/1TB NVMe SSD/Radeon RX 9060 XT 16GB）",
   "cat": "PC価格",
   "kind": "公式価格",
@@ -804,6 +871,7 @@
   "url": "https://www.pc-koubou.jp/products/detail.php?product_id=1272842&utm_source=pr&utm_medium=content-text&utm_campaign=pr20261207_1&utm_content=nonpay"
  },
  {
+  "id": "kb-0068",
   "item": "パソコン工房 LEVEL-M8AM-LCR98D-TG3XB-AC8（Ryzen 7 9800X3D/32GB DDR5/1TB NVMe SSD/Radeon RX 9070 XT 16GB）",
   "cat": "PC価格",
   "kind": "公式価格",
@@ -816,6 +884,7 @@
   "url": "https://www.pc-koubou.jp/products/detail.php?product_id=1272843&utm_source=pr&utm_medium=content-text&utm_campaign=pr20261207_1&utm_content=nonpay"
  },
  {
+  "id": "kb-0069",
   "item": "CORSAIR RMe Series RM850e White CP-9020293-JP（850W・Cybenetics Gold・新品）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -828,6 +897,7 @@
   "url": "https://www.corsair.com/jp/en/p/psu/cp-9020293-jp/rme-series-rm850e-fully-modular-low-noise-atx-power-supply-white-jp-cp-9020293-jp?position=3&queryID=9670df2d30a6184ff5d5301e3ac47de1"
  },
  {
+  "id": "kb-0070",
   "item": "CORSAIR RMe Series RM1000e White CP-9020294-JP（1000W・Cybenetics Gold・新品）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -840,6 +910,7 @@
   "url": "https://www.corsair.com/jp/en/p/psu/cp-9020294-jp/rme-series-rm1000e-fully-modular-low-noise-atx-power-supply-white-jp-cp-9020294-jp?position=_removed_&queryID=_removed_"
  },
  {
+  "id": "kb-0071",
   "item": "CORSAIR RM1000x SHIFT CP-9020300-JP（1000W・Cybenetics Gold・新品）",
   "cat": "電源ユニット",
   "kind": "公式価格",
@@ -852,6 +923,7 @@
   "url": "https://www.corsair.com/jp/en/p/psu/cp-9020300-jp/rm1000x-shift-fully-modular-atx-power-supply-jp-cp-9020300-jp"
  },
  {
+  "id": "kb-0072",
   "item": "Muse パワー（Web申込・月額）",
   "cat": "AIサブスク価格",
   "kind": "価格",
@@ -864,6 +936,7 @@
   "url": "muse-info.html"
  },
  {
+  "id": "kb-0073",
   "item": "Muse パワー（アプリ内課金・月額）",
   "cat": "AIサブスク価格",
   "kind": "価格",
@@ -876,6 +949,7 @@
   "url": "muse-info.html"
  },
  {
+  "id": "kb-0074",
   "item": "Muse マキシマム（Web申込・月額）",
   "cat": "AIサブスク価格",
   "kind": "価格",
@@ -888,6 +962,7 @@
   "url": "muse-info.html"
  },
  {
+  "id": "kb-0075",
   "item": "Muse マキシマム（アプリ内課金・月額）",
   "cat": "AIサブスク価格",
   "kind": "価格",
@@ -900,6 +975,7 @@
   "url": "muse-info.html"
  },
  {
+  "id": "kb-0076",
   "item": "2.5ちゃんねる（Muse専用匿名掲示板）の登録数",
   "cat": "Muse関連の数字",
   "kind": "数字",
@@ -912,6 +988,7 @@
   "url": "muse-info.html"
  },
  {
+  "id": "kb-0077",
   "item": "Muse Power（Web契約・月額）※公式ヘルプ表示",
   "cat": "AIサブスク価格",
   "kind": "価格",
@@ -924,6 +1001,7 @@
   "url": "muse-info.html"
  },
  {
+  "id": "kb-0078",
   "item": "Muse Maximum（Web契約・月額）※公式ヘルプ表示",
   "cat": "AIサブスク価格",
   "kind": "価格",
@@ -936,6 +1014,7 @@
   "url": "muse-info.html"
  },
  {
+  "id": "kb-0079",
   "item": "Muse サブスクリプション（iOSアプリ内課金）",
   "cat": "AIサブスク価格",
   "kind": "価格",
@@ -948,6 +1027,7 @@
   "url": "muse-info.html"
  },
  {
+  "id": "kb-0080",
   "item": "Muse サブスクリプション（Androidアプリ内課金）",
   "cat": "AIサブスク価格",
   "kind": "価格",
@@ -960,6 +1040,7 @@
   "url": "muse-info.html"
  },
  {
+  "id": "kb-0081",
   "item": "Muse サブスクリプション年額プランの有無",
   "cat": "AIサブスク価格",
   "kind": "価格",
@@ -972,6 +1053,7 @@
   "url": "muse-info.html"
  },
  {
+  "id": "kb-0082",
   "item": "Muse 無料枠の内容",
   "cat": "AIサブスク価格",
   "kind": "価格",
@@ -984,6 +1066,7 @@
   "url": "muse-info.html"
  },
  {
+  "id": "kb-0083",
   "item": "ChatGPT Business（月額・1席）※比較参考",
   "cat": "AIサブスク価格",
   "kind": "価格",
@@ -996,6 +1079,7 @@
   "url": null
  },
  {
+  "id": "kb-0084",
   "item": "Muse Power（月額）",
   "cat": "AIサブスク価格",
   "kind": "価格",
