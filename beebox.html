@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>KuraBee | 働きバチの巣箱</title><style>
+:root{--paper:#f8f7f1;--white:#fffefa;--ink:#202b40;--muted:#585c68;--line:#deddd3;--gold:#ffd362;--amber:#845413;--blue:#2259be;--green:#335d4c;--radius:17px;font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.65}
+*,*::before,*::after{box-sizing:border-box} body{margin:0} button,input,select{font:inherit;color:inherit} button,a,summary,select{touch-action:manipulation} a{color:inherit} a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:3px} button{cursor:pointer} [hidden]{display:none!important} .skip,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)} .skip:focus{width:auto;height:auto;clip-path:none;padding:10px;background:white;z-index:4}
+.wrap,.bar,.nav{width:min(1100px,calc(100% - 48px));margin-inline:auto}.top{background:var(--white);border-bottom:1px solid var(--line)}.bar{min-height:76px;display:flex;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-size:25px;line-height:1;text-decoration:none;font-weight:900;letter-spacing:-.04em}.brand svg{width:38px;height:38px}.brand small{display:block;margin-top:6px;font-size:10px;letter-spacing:.08em}.blue{color:var(--blue)}.pilot,.eyebrow{font-size:.71rem;letter-spacing:.15em;font-weight:850}.pilot{border:1px solid #d9be72;border-radius:50px;padding:4px 9px;color:#624419;background:#fff7db;white-space:nowrap}.actor{margin-left:auto;font-size:.78rem;display:flex;align-items:center;gap:8px;font-weight:700}.actor select,.filter select{width:auto}.nav{display:flex;gap:22px}.nav a{padding:11px 5px 12px;text-decoration:none;font-weight:700;font-size:.91rem;color:var(--muted);border-bottom:3px solid transparent}.nav a[aria-current=page]{color:var(--ink);border-color:#d7921d}
+main{min-height:72vh}.screen{padding-block:27px 42px}.hero{border:1px solid #e9c97c;background:linear-gradient(105deg,#fff8dc 0%,#ffe9a3 96%);border-radius:24px;min-height:320px;display:grid;grid-template-columns:1.22fr 1fr;align-items:center;padding:30px 42px;overflow:hidden}.hero-copy{z-index:1}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#76501a}.eyebrow i{width:9px;height:9px;background:#d08616;border-radius:50%}.hero h1,.page-title h1{font-size:clamp(2.15rem,5vw,3.65rem);line-height:1.18;letter-spacing:.035em;margin:11px 0 14px}.hero p,.page-title p{margin:0 0 19px;color:#454c5b}.hero-art{width:100%;max-height:300px}.button{border:1px solid transparent;border-radius:10px;padding:10px 15px;display:inline-flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;font-weight:800;font-size:.88rem;min-height:44px;text-align:center}.primary{background:var(--ink);color:#fff}.primary:hover{background:#354461}.ghost{color:var(--ink);border-color:var(--line);background:var(--white)}.ghost:hover{background:#fff4cf;border-color:#d6b569}.button:disabled{background:#eae9e2;color:#5d5b55;cursor:not-allowed}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--radius);margin-top:16px;background:var(--white);overflow:hidden}.strip div{padding:13px 18px;display:flex;align-items:center;gap:12px}.strip div+div{border-left:1px solid var(--line)}.strip strong{font-size:1.4rem;white-space:nowrap;font-variant-numeric:tabular-nums}.strip span{font-size:.82rem;color:var(--muted);font-weight:700}.section-heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 12px}.section-heading h2,.side-note h2{font-size:1.42rem;margin:0}.section-heading p{color:var(--muted);font-size:.84rem;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.panel,.mission,.record{border:1px solid var(--line);background:var(--white);border-radius:var(--radius);padding:19px}.mission{border-top:3px solid #edbd49;display:flex;flex-direction:column;align-items:start}.mission h3{margin:9px 0 3px;font-size:1.06rem}.mission p{margin:1px 0 8px;color:var(--muted);font-size:.86rem}.mission .button{margin-top:auto}.mission .deadline{font-size:.78rem;color:var(--amber);font-weight:750;margin-bottom:12px}.pill{display:inline-block;border-radius:99px;padding:3px 9px;background:#efeee8;font-size:.75rem;font-weight:800;color:#434a58}.pill.pending{background:#fff0bf;color:#674811}.pill.returned{background:#fae4da;color:#873b26}.pill.accepted{background:#e4f0e6;color:#28533b}
+.dex{margin-top:18px}.dex summary{cursor:pointer;font-size:1.04rem;font-weight:850}.dex summary span{font-size:.82rem;color:var(--amber);margin-left:8px}.dex h3{font-size:.89rem;margin:15px 0 6px}.dex-grid{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}.cell{border:1px solid var(--line);padding:4px 9px;border-radius:8px;font-size:.76rem;color:#555962}.cell.lit{border-color:#d5a333;color:#674811;background:#fff0b3;font-weight:800}
+.page-title{margin:2px 0 21px}.page-title h1{font-size:clamp(2rem,4.6vw,3.2rem);margin-block:8px 10px}.page-title p{margin-bottom:0}.two-col{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(230px,1fr);align-items:start;gap:15px}.muted,small{color:var(--muted);font-size:.84rem}.side-note ul{padding-left:1.3em;margin:10px 0}.side-note li{margin:5px 0;font-size:.88rem}.side-note p{margin:10px 0 0}.form{padding:22px}.required-note{margin-top:0}fieldset{border:0;border-top:1px solid var(--line);padding:14px 0;margin:0 0 8px;min-width:0}legend{padding-right:8px;font-weight:850}legend span{margin-right:6px;color:#8b5611;font-size:.82rem}.fields{display:grid;grid-template-columns:1fr 1fr;gap:11px}.fields .full{grid-column:1/-1}.form label{display:block;font-size:.87rem;font-weight:750}.form label input,.form label select{margin-top:4px}input,select{border:1px solid #bcbfc4;padding:8px 10px;border-radius:8px;background:#fff;color:var(--ink);width:100%;min-width:0;min-height:43px;font-size:.92rem}.total{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#fff6da;border:1px solid #eddb9f;border-radius:10px;padding:10px 13px;margin-top:12px;font-weight:800;font-size:.88rem}.total small{display:block;font-weight:500}.total output{font-size:1.25rem;white-space:nowrap}.actions{display:flex;gap:7px;flex-wrap:wrap}.notice,.success,.error{border-radius:9px;padding:8px 11px;font-size:.86rem;margin:0 0 9px}.notice{background:#fff1be}.success{background:#e7f3e9;color:#234b35}.error{background:#fae6df;color:#822c25}
+.profile-banner{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;background:#fff0be;border-color:#ead089}.identity,.rank-entry{display:flex;align-items:center;gap:11px}.avatar{width:43px;height:43px;flex:none;border-radius:14px;display:grid;place-items:center;font-weight:900;color:#142333}.avatar.gold{background:#ffd76f}.avatar.mint{background:#b9e0cd}.avatar.lavender{background:#dbd8fa}.identity h2{margin:0;font-size:1.25rem}.profile-banner p{margin:4px 0}.profile-banner progress{display:block;width:100%;accent-color:#946019}.stats{margin-top:12px}.profile-badges{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.profile-badges .pill{padding:5px 10px}.filter{white-space:nowrap;font-size:.84rem}.history{display:grid;gap:8px}.record{display:grid;grid-template-columns:1fr auto;gap:6px 14px}.record h3,.record p{margin:0}.record h3{font-size:1rem;overflow-wrap:anywhere}.record .record-meta,.record-meta a{font-size:.8rem;color:var(--muted);overflow-wrap:anywhere}.record .reason{font-size:.83rem;color:#873b26}.record .record-right{text-align:right}.record .button{margin-top:5px}.tabs{display:flex;gap:6px}.tabs button{border:1px solid var(--line);border-radius:9px;padding:8px 17px;background:var(--white);min-height:44px;font-weight:800}.tabs button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.ranking ol{margin:0;padding:0;list-style:none}.rank-entry{border-top:1px solid var(--line);padding:11px 0}.rank-entry.me{background:#fff8df;border-radius:9px;padding-inline:6px}.rank-entry .num{font-weight:900;min-width:25px;text-align:center;color:var(--amber)}.rank-entry small{display:block}.rank-entry strong:last-child{margin-left:auto;white-space:nowrap}.points{margin:8px 0}.points div{display:flex;justify-content:space-between;gap:8px;font-size:.88rem;border-bottom:1px solid var(--line);padding:5px 0}.points dd{margin:0;color:var(--amber);font-weight:850}.footer{border-top:1px solid var(--line);color:var(--muted);display:flex;gap:14px;align-items:baseline;padding-block:15px 24px;font-size:.76rem}.footer strong{font-size:1rem;color:var(--ink)}
+@media(max-width:750px){.wrap,.bar,.nav{width:calc(100% - 28px)}.bar{min-height:67px;gap:9px}.brand{font-size:21px;gap:6px}.brand svg{width:32px;height:32px}.actor{gap:4px}.actor span{display:none}.nav{gap:0;justify-content:space-between}.nav a{font-size:.79rem;padding-inline:3px}.screen{padding-top:17px}.hero{padding:23px 20px;min-height:260px;grid-template-columns:1fr .38fr;position:relative}.hero-art{width:220px;position:absolute;right:-79px;bottom:-21px;opacity:.53}.hero-copy{grid-column:1/-1}.hero h1{font-size:clamp(1.83rem,7.5vw,2.74rem)}.hero p{max-width:80%;font-size:.87rem}.wide{display:none}.strip div{display:block;padding:8px}.strip span{display:block;font-size:.72rem}.strip strong{font-size:1.12rem}.cards,.two-col{grid-template-columns:1fr}.section-heading{align-items:start;flex-wrap:wrap}.form,.panel{padding:14px}.profile-banner{gap:12px}.footer{align-items:start}}
+@media(max-width:420px){.pilot{font-size:.58rem;padding:3px 5px}.actor select{font-size:.77rem;padding:5px;min-height:36px}.fields{grid-template-columns:1fr}.profile-banner{grid-template-columns:1fr}.record{grid-template-columns:minmax(0,1fr)}.record .record-right{text-align:left}.footer{display:block}}
+@media(max-width:365px){.bar .pilot{display:none}}
+</style></head>
+<body>
+<a href="#main" class="skip">本文へ</a>
+<div style="text-align:center;font-size:.78rem;font-weight:700;padding:6px 12px;background:#fff7db;color:#624419;border-bottom:1px solid #e9dfc0">試運転用（試作）｜正式公開前の確認用ページです</div>
+
+<header class="top"><div class="bar"><a class="brand" href="#missions" aria-label="KuraBee ミッション"><svg aria-hidden="true" viewBox="0 0 38 38"><path fill="#ffd65f" d="M19 1 35 10v18l-16 9L3 28V10z"/><path fill="none" stroke="#202d42" stroke-width="2.1" stroke-linecap="round" d="M11 21h16m-14-4h12m-9-4c-3-6-9-2-5 3m11-3c3-6 9-2 5 3m-12 9 4 3 4-3"/></svg><span>Kura<span class="blue">Bee</span><small>働きバチの巣箱</small></span></a><span class="pilot">LOCAL PILOT</span><label class="actor"><span>試用する参加者</span><select id="actor" aria-label="試用する参加者"></select></label></div>
+<nav class="nav" aria-label="働きバチメニュー"><a href="#missions">ミッション</a><a href="#submit">価格を提出</a><a href="#profile">マイページ</a><a href="#ranking">ランキング</a></nav></header>
+<main id="main" class="wrap">
+<section id="missions" class="screen" aria-labelledby="missions-heading">
+<div class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> KURABEE FIELD DESK / 01</span><h1 id="missions-heading" tabindex="-1">確かめた価格を、<br>ひとつずつ。</h1><p>確認できる出典と一緒に、買える価格を巣箱へ。<br class="wide">あなたの一件が、次に探す人の目印になります。</p><a href="#submit" class="button primary">価格を提出する <span aria-hidden="true">↗</span></a></div>
+<svg class="hero-art" aria-hidden="true" viewBox="0 0 440 320"><defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#f6be3e"/></pattern></defs><circle cx="255" cy="154" r="127" fill="#ffdf81"/><path d="M285 39l67 38v76l-67 38-67-38V77z" fill="url(#dots)" stroke="#e7ad3e"/><path d="M135 100l47 27v54l-47 27-47-27v-54zM347 172l45 26v52l-45 26-45-26v-52z" fill="#fff2c3" stroke="#e4ac38"/><path d="M151 225c-112 6-134 34-73 44 42 7 67-19 36-25-54-10-43 57 30 49 89-10 123-48 148-75" fill="none" stroke="#855b22" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/><g transform="translate(210 126) rotate(-14)"><path d="M4 27C-28 13-32-25-13-29S13-8 20 16C28-10 48-27 63-15S57 24 27 31" fill="#fffaf0" stroke="#24324b" stroke-width="4"/><ellipse cx="19" cy="47" rx="47" ry="33" fill="#ffc64e" stroke="#24324b" stroke-width="4"/><path d="M-9 21Q-25 44-12 71M8 16Q-7 48 6 79" fill="none" stroke="#24324b" stroke-width="8"/><path d="M48 29q1-15 12-16m-20 12q-3-12 4-18" stroke="#24324b" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="44" cy="47" r="3" fill="#24324b"/><circle cx="58" cy="44" r="3" fill="#24324b"/><path d="M47 54q5 5 9-2" fill="none" stroke="#24324b" stroke-width="2" stroke-linecap="round"/></g><path d="M322 217l10 10 23-25" stroke="#57694b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M366 72v24m-12-12h24M158 58v18m-9-9h18" stroke="#a86f15" stroke-width="2" stroke-linecap="round"/></svg>
+</div>
+<div class="strip"><div><strong id="open-count">—</strong><span>受付中のミッション</span></div><div><strong id="dex-progress">—</strong><span>図鑑の掲載カテゴリ</span></div><div><strong id="my-pending">—</strong><span>あなたの検品待ち</span></div></div>
+<div class="section-heading"><div><span class="eyebrow">FIELD MISSIONS</span><h2>いま欲しいデータ</h2></div><p>採用されたときにだけボーナス。</p></div>
+<div id="missions-grid" class="cards"></div>
+<details class="panel dex" open><summary>カテゴリ図鑑 <span id="dex-summary"></span></summary><p class="muted">色の付いたマスは掲載済み。まだ見つかっていないマスも含めて46種です。</p><div id="dex"></div></details>
+</section>
+<section id="submit" class="screen" hidden aria-labelledby="submit-heading"><div class="page-title"><span class="eyebrow">SUBMIT / 02</span><h1 id="submit-heading" tabindex="-1">価格を提出</h1><p>送信先はこのブラウザの検品待ちリストです。公開側には反映されません。</p></div>
+<div class="two-col"><form id="submission" class="panel form" autocomplete="off">
+<p id="mission-context" class="notice" hidden></p><p id="edit-context" class="notice" hidden></p><p class="muted required-note">＊は必須です。試作では架空の型番・URL・価格だけを使ってください。</p>
+<fieldset><legend><span>01</span> 商品と出典</legend><div class="fields">
+<label>型番 ＊<input name="sku" required maxlength="100" placeholder="例：KB-DEMO-01"></label>
+<label>カテゴリ ＊<select name="category" required></select></label>
+<label class="full">出典URL ＊<input name="source" type="url" required maxlength="2000" placeholder="https://example.invalid/demo"></label>
+<label>確認日 ＊<input name="date" type="date" required></label>
+<label>提出区分 ＊<select name="kind" required><option value="new">新規の小売価格</option><option value="recheck">掲載済み価格の再確認</option><option value="market">相場資料（参考専用）</option></select></label>
+<label id="availability-field" class="full">確認時点で注文できるか ＊<select name="availability" required><option value="">選択してください</option><option value="yes">注文できることを確認</option><option value="unknown">未確認（公開対象外）</option><option value="no">注文不可（公開対象外）</option></select></label>
+</div></fieldset>
+<fieldset><legend><span>02</span> 価格と送料</legend><div class="fields">
+<label>価格 ＊<input name="price" type="number" required min="0" max="999999999" step="0.01" inputmode="decimal"></label>
+<label>通貨・単位 ＊<select name="unit" required><option value="D">D（ダミー単位）</option></select></label>
+<label id="billing-field">支払い単位 ＊<select name="billing" required><option value="once">買い切り</option><option value="monthly">月額</option><option value="yearly">年額</option></select></label>
+<label>税込区分 ＊<select name="tax" required><option value="">選択してください</option><option value="inclusive">税込</option><option value="exclusive">税別（比較用総額なし）</option><option value="unknown">未確認（比較用総額なし）</option></select></label>
+<label>送料 ＊<select name="shippingMode" required><option value="unknown">未確認</option><option value="zero">0 D（送料無料を確認）</option><option value="amount">金額を入力</option></select></label>
+<label id="shipping-field" class="full" hidden>送料の金額（D）＊<input name="shipping" type="number" min="0.01" max="999999999" step="0.01" inputmode="decimal" disabled></label>
+</div><div class="total"><span>送料込・税込の総額<small id="total-note"></small></span><output id="total" aria-live="polite">—</output></div></fieldset>
+<fieldset><legend><span>03</span> 公式画像 <small>任意</small></legend><label>画像URL<input name="image" type="url" maxlength="2000" placeholder="https://example.invalid/image.webp"></label></fieldset>
+<div id="form-message" role="status"></div>
+<div class="actions"><button type="submit" class="button primary">検品待ちに送る <span aria-hidden="true">→</span></button><button type="button" id="fill" class="button ghost">ダミー例を入れる</button><button type="button" id="clear-link" class="button ghost" hidden>紐づけを外す</button></div></form>
+<aside class="panel side-note"><span class="eyebrow">CHECKLIST</span><h2>送る前に</h2><ul><li>同じ型番・仕様ですか</li><li>価格が見えるページですか</li><li>購入可否は確認できましたか</li><li>送料不明を無料にしていませんか</li></ul><p class="muted">相場資料は小売価格と分け、参考用にだけ保管します。差し戻しには理由を残します。</p></aside></div></section>
+<section id="profile" class="screen" hidden aria-labelledby="profile-heading"><div class="page-title"><span class="eyebrow">MY HIVE / 03</span><h1 id="profile-heading" tabindex="-1">マイページ</h1><p>点数だけでなく、何が採用され、次に何を直せばよいか。</p></div><div id="profile-top"></div>
+<div class="section-heading"><div><span class="eyebrow">SUBMISSION LOG</span><h2>提出履歴</h2></div><label class="filter">絞り込み <select id="history-filter"><option value="all">すべて</option><option value="pending">検品待ち</option><option value="accepted">採用</option><option value="returned">差し戻し</option></select></label></div><div id="history" class="history"></div></section>
+<section id="ranking" class="screen" hidden aria-labelledby="ranking-heading"><div class="page-title"><span class="eyebrow">LEADERBOARD / 04</span><h1 id="ranking-heading" tabindex="-1">ランキング</h1><p>検品を通った貢献の記録。ポイントに換金・還元はありません。</p></div><div class="two-col"><div class="panel ranking"><div class="tabs" aria-label="集計期間"><button type="button" data-period="monthly" aria-pressed="true">月間</button><button type="button" data-period="all" aria-pressed="false">通算</button></div><p id="rank-period" class="muted"></p><ol id="rank-list"></ol></div>
+<aside class="panel side-note"><span class="eyebrow">POINT RULES</span><h2>加点のルール</h2><dl class="points"><div><dt>新規小売価格の採用</dt><dd>+10</dd></div><div><dt>再確認の採用</dt><dd>+3</dd></div><div><dt>参考相場の検品通過</dt><dd>+2</dd></div><div><dt>対象ミッションの初回達成</dt><dd>+2</dd></div></dl><p class="muted">提出時は0pt。差し戻し・重複に減点はありません。ミッションは1件につき採用済みの記録1件にのみ加点します。</p></aside></div></section>
+</main>
+<footer class="wrap footer"><strong>Kura<span class="blue">Bee</span></strong><span>パイロット用のダミー画面｜保存はこのブラウザ内のみ｜外部送信・公開なし</span></footer>
+<div id="announcer" class="sr" role="status" aria-live="polite"></div>
+<noscript><p class="wrap">試作を使うにはブラウザのJavaScriptを有効にしてください。</p></noscript>
+<script>
+'use strict';
+// 編集用：カテゴリ、参加者、ミッション、採用・差し戻しの見本。
+const groups = {
+  'PCパーツ': ['GPU（グラフィックボード）','CPU','マザーボード','メモリ','SSD・HDD','電源ユニット','PCケース','CPUクーラー','ケースファン','ベアボーンキット'],
+  'PC本体': ['ノートPC','デスクトップPC・BTO','ミニPC'],
+  '周辺機器': ['モニター','キーボード','マウス','ウェブカメラ','ヘッドセット','ヘッドホン・イヤホン','スピーカー','ドッキングステーション・USBハブ','外付けSSD・HDD','外付け光学ドライブ','メモリーカード・カードリーダー','USBメモリ','NAS','Wi-Fiルーター','スイッチングハブ・KVMスイッチ','UPS（無停電電源装置）'],
+  '制作・配信': ['液タブ・ペンタブ','キャプチャボード','マイク','オーディオインターフェース','カメラ・レンズ','三脚・ジンバル','照明'],
+  'モバイル・電源': ['スマートフォン','タブレット','スマートウォッチ','モバイルバッテリー','充電器・ケーブル','ポータブル電源'],
+  'ソフト': ['AIサブスク','OS・ソフトウェア','セキュリティソフト','制作・配信ソフト']
+};
+const participants = [
+  {id:'azuki',name:'あずきバチ',color:'gold'},
+  {id:'mint',name:'ミントバチ',color:'mint'},
+  {id:'sumi',name:'すみれバチ',color:'lavender'}
+];
+const categories = Object.values(groups).flat();
+const dateJP = (d = new Date()) => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const today = dateJP();
+const shifted = (days) => new Date(Date.parse(today+'T00:00:00Z') + days*86400000).toISOString().slice(0,10);
+const priorMonth = new Date(Date.parse(today.slice(0,7)+'-01T00:00:00Z')-86400000).toISOString().slice(0,10);
+const missions = [
+  {id:'gpu-first',cat:'GPU（グラフィックボード）',kind:'new',title:'GPU図鑑に最初の一枠',goal:'型番・在庫・税込価格が分かる直販品。送料込み総額が確認できる1件を採用。',due:shifted(7)},
+  {id:'ssd-recheck',cat:'SSD・HDD',kind:'recheck',title:'SSDの価格を見直す',goal:'掲載済みの型番を同じ売り場で再確認。送料込み総額を確認できる1件を採用。',due:shifted(4)},
+  {id:'mic-first',cat:'マイク',kind:'new',title:'配信マイクを一つ探す',goal:'付属品ではなくマイク本体。送料込み総額を確認できる直販品1件を採用。',due:shifted(10)}
+];
+const scores = {new:10,recheck:3,market:2};
+const tiers = [{name:'見習いバチ',min:0},{name:'花畑の働きバチ',min:10},{name:'巣箱の案内バチ',min:25},{name:'価格の守りバチ',min:60}];
+const stages = {pending:'検品待ち',accepted:'採用',returned:'差し戻し'};
+const kinds = {new:'新規価格',recheck:'再確認',market:'参考相場'};
+const bills = {once:'',monthly:'／月',yearly:'／年'};
+const money = n => new Intl.NumberFormat('ja-JP',{maximumFractionDigits:2}).format(n)+' D';
+const base = (id,owner,category,kind,status,price,extra={}) => ({
+  id,owner,category,kind,status,price,unit:'D',sku:'KB-DEMO-'+id.toUpperCase(),
+  source:'https://example.invalid/offer/'+id,date:today,submitted:today,tax:'inclusive',
+  availability:kind==='market'?'na':'yes',billing:'once',shippingMode:'zero',shipping:0,
+  total:kind==='market'?null:price,image:null,acceptedOn:status==='accepted'?today:null,
+  bonus:0,first:false,missionId:null,...extra
+});
+const seed = [
+  base('s01','azuki','メモリ','new','accepted',84,{first:true}),
+  base('s02','azuki','モニター','new','accepted',210,{first:true}),
+  base('s03','azuki','メモリ','recheck','accepted',81,{sku:'KB-DEMO-S01'}),
+  base('s04','azuki','電源ユニット','new','accepted',72,{first:true,acceptedOn:priorMonth,date:priorMonth,submitted:priorMonth}),
+  base('s05','azuki','CPU','new','returned',110,{reason:'価格の掲載ページではなく、シリーズの一覧ページでした。対象型番の価格が読めるURLに差し替えてください。'}),
+  base('s06','azuki','ケースファン','new','pending',16,{shippingMode:'unknown',shipping:null,total:null}),
+  base('s07','mint','SSD・HDD','new','accepted',118,{first:true,date:shifted(-5),submitted:shifted(-5)}),
+  base('s08','mint','SSD・HDD','recheck','accepted',109,{sku:'KB-DEMO-S07',source:'https://example.invalid/offer/s07',date:shifted(-2),submitted:shifted(-2)}),
+  base('s09','mint','GPU（グラフィックボード）','market','accepted',510,{shippingMode:'unknown',shipping:null}),
+  base('s10','sumi','キーボード','new','accepted',43,{first:true}),
+  base('s11','sumi','AIサブスク','new','accepted',12,{first:true,billing:'monthly',shippingMode:'unknown',shipping:null,total:null}),
+  base('s12','sumi','マイク','market','accepted',34,{acceptedOn:priorMonth,date:priorMonth,submitted:priorMonth,shippingMode:'unknown',shipping:null})
+];
+
+const KEY = 'kurabee-worker-pilot-v1';
+const $ = selector => document.querySelector(selector);
+const make = (name, className, value) => {
+  const el = document.createElement(name);
+  if(className) el.className = className;
+  if(value !== undefined) el.textContent = value;
+  return el;
+};
+function initial() { return {actor:'azuki',entries:[]}; }
+function read() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY));
+    if (!saved || !Array.isArray(saved.entries) || !participants.some(p=>p.id===saved.actor)) return initial();
+    return saved;
+  } catch { return initial(); }
+}
+let model = read();
+function save(next) {
+  try { localStorage.setItem(KEY, JSON.stringify(next)); model=next; return true; }
+  catch { return false; }
+}
+const rows = () => [...model.entries,...seed.filter(row => !model.entries.some(entry=>entry.id===row.id))];
+const mine = () => rows().filter(r=>r.owner===model.actor);
+const accepted = () => rows().filter(r=>r.status==='accepted');
+const published = () => accepted().filter(r=>r.kind!=='market' && r.availability==='yes');
+const points = r => r.status==='accepted' ? scores[r.kind]+(r.bonus||0) : 0;
+const level = pt => tiers.filter(t=>t.min<=pt).at(-1);
+const fmt = d => (d||'').replaceAll('-','/');
+const timeOpen = m => m.due>=dateJP();
+const missionDone = m => accepted().some(r=>r.missionId===m.id && r.bonus>0);
+const pageNames = ['missions','submit','profile','ranking'];
+let selectedMission=null, editing=null, period='monthly';
+const f = $('#submission'), inputs=f.elements;
+const showToast = (message, type='success', history=false) => {
+  const el = make('p',type,message);
+  if(history){ const a=make('a','','提出履歴を見る');a.href='#profile';el.append(' ',a); }
+  $('#form-message').replaceChildren(el);
+};
+function avatar(p) {
+  const el=make('span','avatar '+p.color,p.name.slice(0,1));
+  el.setAttribute('aria-hidden','true');return el;
+}
+function route(focus=false) {
+  const found=location.hash.slice(1);
+  const active=pageNames.includes(found)?found:'missions';
+  pageNames.forEach(name=>{
+    document.getElementById(name).hidden=name!==active;
+    const a=$('.nav [href="#'+name+'"]');
+    if(name===active)a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  if(focus){ const h=$('#'+active+' h1');h.focus({preventScroll:true});window.scrollTo(0,0); }
+}
+function go(name) {
+  if(location.hash==='#'+name) route(true); else location.hash=name;
+}
+window.addEventListener('hashchange',()=>route(true));
+
+function renderMission() {
+  const active=missions.filter(m=>timeOpen(m)&&!missionDone(m));
+  const lit=new Set(published().map(r=>r.category));
+  $('#open-count').textContent=active.length+'件';
+  $('#dex-progress').textContent=lit.size+' / '+categories.length;
+  $('#my-pending').textContent=mine().filter(r=>r.status==='pending').length+'件';
+  $('#dex-summary').textContent=lit.size+' / '+categories.length+' 掲載済み';
+  $('#missions-grid').replaceChildren(...missions.map(m=>{
+    const complete=missionDone(m), open=timeOpen(m)&&!complete;
+    const el=make('article','mission');
+    const btn=make('button','button ghost',open?'このミッションで提出 ↗':complete?'達成済み':'受付終了');
+    btn.type='button';btn.disabled=!open;btn.addEventListener('click',()=>{
+      selectedMission=m;editing=null;resetForm();inputs.category.value=m.cat;inputs.kind.value=m.kind;updateFields();go('submit');
+    });
+    el.append(make('span','pill '+(open?'pending':complete?'accepted':''),open?m.cat+' · 条件達成 +2pt':m.cat),
+      make('h3','',m.title),make('p','',m.goal),make('p','deadline','締切 '+fmt(m.due)+'（日本時間）'),btn);
+    return el;
+  }));
+  $('#dex').replaceChildren(...Object.entries(groups).map(([name,list])=>{
+    const group=make('section');const ul=make('ul','dex-grid');
+    list.forEach(cat=>{
+      const ready=lit.has(cat);const li=make('li',ready?'cell lit':'cell',(ready?'✓ ': '')+cat);
+      li.setAttribute('aria-label',cat+'：'+(ready?'掲載済み':'未掲載'));ul.append(li);
+    });
+    group.append(make('h3','',name),ul);return group;
+  }));
+}
+function renderProfile(){
+  const p=participants.find(p=>p.id===model.actor), records=mine();
+  const pt=records.reduce((sum,r)=>sum+points(r),0);
+  const lv=level(pt),next=tiers.find(t=>t.min>pt);
+  const banner=make('div','panel profile-banner'),id=make('div','identity'),name=make('div');
+  name.append(make('h2','',p.name),make('span','pill',lv.name));id.append(avatar(p),name);
+  const progress=make('div');const meter=make('progress');
+  meter.setAttribute('aria-label','次の称号までの進捗');meter.max=next?next.min-lv.min:1;meter.value=next?pt-lv.min:1;
+  progress.append(make('p','muted',next?'次の称号「'+next.name+'」まで '+(next.min-pt)+'pt':'現在の最高称号に到達'),meter);
+  banner.append(id,progress);
+  const stats=make('div','strip stats');
+  [[pt+' pt','通算ポイント'],[records.length+'件','提出'],[records.filter(r=>r.status==='accepted').length+'件','採用（参考含む）']].forEach(([value,label])=>{
+    const cell=make('div');cell.append(make('strong','',value),make('span','',label));stats.append(cell);
+  });
+  const badges=make('div','profile-badges');
+  badges.append(make('span','pill '+(pt?'accepted':''),(pt?'✓ ':'')+'初採用'+(pt?'':'（未獲得）')));
+  const first=records.some(r=>r.status==='accepted'&&r.first);
+  badges.append(make('span','pill '+(first?'accepted':''),(first?'✓ ':'')+'カテゴリ初掲載'+(first?'':'（未獲得）')));
+  $('#profile-top').replaceChildren(banner,stats,badges);
+  const filter=$('#history-filter').value;
+  const filtered=records.filter(r=>filter==='all'||r.status===filter).sort((a,b)=>b.submitted.localeCompare(a.submitted));
+  $('#history').replaceChildren(...(filtered.length?filtered.map(r=>{
+    const card=make('article','record'),left=make('div'),right=make('div','record-right');
+    const cost= r.total===null ? '記録額 '+money(r.price)+(bills[r.billing]||'')+' ／ 総額なし' : '送料込 '+money(r.total);
+    left.append(make('h3','',r.sku),make('p','record-meta',r.category+' · '+kinds[r.kind]+' · '+cost),
+      make('p','record-meta','確認 '+fmt(r.date)+' ｜ 出典 '+r.source));
+    if(r.reason)left.append(make('p','reason','差し戻し理由：'+r.reason));
+    if(r.revisions)left.append(make('p','record-meta','再提出 '+r.revisions+'回'));
+    if(r.missionId){ const m=missions.find(m=>m.id===r.missionId);if(m)left.append(make('p','record-meta','ミッション：'+m.title)); }
+    right.append(make('span','pill '+r.status,stages[r.status]+(points(r)?' · +'+points(r)+'pt':'')));
+    if(r.status==='returned'){
+      const btn=make('button','button ghost','修正して再提出');btn.type='button';btn.addEventListener('click',()=>editRow(r));
+      right.append(make('br'),btn);
+    }
+    card.append(left,right);return card;
+  }):[make('p','panel muted','該当する提出はありません。')]));
+}
+function renderRanking(){
+  const month=dateJP().slice(0,7);
+  const sum=(id,monthly)=>accepted().filter(r=>r.owner===id&&(!monthly||r.acceptedOn?.startsWith(month))).reduce((s,r)=>s+points(r),0);
+  const data=participants.map(p=>({...p,pt:sum(p.id,period==='monthly'),all:sum(p.id,false)})).sort((a,b)=>b.pt-a.pt);
+  $('#rank-period').textContent=period==='monthly'?month.replace('-','年')+'月 · 採用日基準（日本時間）':'すべての採用記録';
+  document.querySelectorAll('[data-period]').forEach(btn=>btn.setAttribute('aria-pressed',btn.dataset.period===period?'true':'false'));
+  let rank=0;
+  $('#rank-list').replaceChildren(...data.map((p,i)=>{
+    if(!i||p.pt!==data[i-1].pt)rank=i+1;
+    const li=make('li','rank-entry'+(p.id===model.actor?' me':''));
+    const label=make('div');label.append(make('b','',p.name+(p.id===model.actor?'（あなた）':'')),make('small','',level(p.all).name));
+    li.append(make('span','num',rank+'位'),avatar(p),label,make('strong','',p.pt+' pt'));return li;
+  }));
+}
+function render(){ renderMission();renderProfile();renderRanking(); }
+
+function updateFields(){
+  const market=inputs.kind.value==='market';
+  const recurring=!market&&inputs.billing.value!=='once';
+  $('#availability-field').hidden=market;
+  inputs.availability.disabled=market;
+  $('#billing-field').hidden=market;
+  inputs.billing.disabled=market;
+  inputs.shippingMode.disabled=recurring;
+  inputs.shippingMode.closest('label').hidden=recurring;
+  const amount=!recurring&&inputs.shippingMode.value==='amount';
+  $('#shipping-field').hidden=!amount;inputs.shipping.disabled=!amount;inputs.shipping.required=amount;
+  $('#mission-context').hidden=!selectedMission;
+  if(selectedMission)$('#mission-context').textContent='ミッション：'+selectedMission.title+'（締切 '+fmt(selectedMission.due)+'）';
+  $('#edit-context').hidden=!editing;
+  if(editing)$('#edit-context').textContent='差し戻しの修正：'+editing.reason;
+  $('#clear-link').hidden=!selectedMission&&!editing;
+  $('#clear-link').textContent=editing?'修正をやめる':'ミッションを外す';
+  const total=priceTotal();
+  $('#total').textContent=total===null?'—':money(total);
+  $('#total-note').textContent=market?'相場資料は比較用総額の対象外です。':
+    recurring?'月額・年額は小売の送料込総額とは別に記録します。':
+    inputs.tax.value!=='inclusive'?'税込価格が確認できるときだけ表示します。':
+    inputs.shippingMode.value==='unknown'?'送料が未確認のため、総額は作りません。':
+    total===null?'価格・送料を確認してください。':'入力した税込価格と送料から計算しています。';
+}
+function priceTotal(){
+  const price=inputs.price.valueAsNumber, mode=inputs.shippingMode.value;
+  if(inputs.kind.value==='market'||inputs.billing.value!=='once'||inputs.tax.value!=='inclusive'||!inputs.price.validity.valid||!Number.isFinite(price))return null;
+  if(mode==='unknown')return null;
+  if(mode==='zero')return price;
+  const shipping=inputs.shipping.valueAsNumber;
+  return inputs.shipping.validity.valid&&Number.isFinite(shipping)?(Math.round(price*100)+Math.round(shipping*100))/100:null;
+}
+function resetForm(){
+  f.reset(); inputs.date.max=dateJP(); inputs.date.value=dateJP();$('#form-message').replaceChildren();updateFields();
+}
+function editRow(r){
+  editing=r;selectedMission=missions.find(m=>m.id===r.missionId&&timeOpen(m)&&!missionDone(m))||null;
+  resetForm();
+  for(const field of ['sku','category','source','date','kind','billing','tax','price','shippingMode','shipping','image']){
+    if(r[field]!==null&&r[field]!==undefined) inputs[field].value=r[field];
+  }
+  if(r.availability!=='na')inputs.availability.value=r.availability;
+  updateFields();go('submit');
+}
+const parseWeb = value => {
+  try {
+    const url=new URL(value.trim());
+    if(!['https:','http:'].includes(url.protocol)||url.username||url.password)return null;
+    url.hash='';return url.href;
+  } catch{return null;}
+};
+const groupInput = (label,list) => {
+  const group=make('optgroup');group.label=label;
+  list.forEach(cat=>{ const opt=make('option','',cat);opt.value=cat;group.append(opt); });
+  return group;
+};
+const blank=make('option','','選択してください');blank.value='';
+inputs.category.append(blank,...Object.entries(groups).map(([group,list])=>groupInput(group,list)));
+participants.forEach(p=>{ const option=make('option','',p.name);option.value=p.id;$('#actor').append(option); });
+$('#actor').value=model.actor;
+$('#actor').addEventListener('change',e=>{
+  const actor=e.target.value;
+  if(!save({...model,actor})){
+    model={...model,actor};$('#announcer').textContent='このブラウザでは参加者の選択を保存できません。';
+  }
+  selectedMission=null;editing=null;resetForm();$('#history-filter').value='all';render();
+});
+$('#history-filter').addEventListener('change',renderProfile);
+document.querySelectorAll('[data-period]').forEach(btn=>btn.addEventListener('click',()=>{
+  period=btn.dataset.period;renderRanking();
+}));
+f.addEventListener('input',updateFields);
+$('#fill').addEventListener('click',()=>{
+  const cat=selectedMission?.cat||'メモリ';
+  const kind=selectedMission?.kind||'new';
+  const label=selectedMission?.id.toUpperCase()||'RAM';
+  inputs.sku.value=kind==='recheck'?'KB-DEMO-S07':'KB-SAMPLE-'+label;
+  inputs.category.value=cat;
+  inputs.source.value=kind==='recheck'?'https://example.invalid/offer/s07':'https://example.invalid/offer/'+label.toLowerCase();
+  inputs.date.value=dateJP();inputs.kind.value=kind;inputs.availability.value='yes';inputs.billing.value='once';
+  inputs.price.value='128';inputs.tax.value='inclusive';inputs.shippingMode.value='zero';inputs.shipping.value='';inputs.image.value='';
+  $('#form-message').replaceChildren();updateFields();
+});
+$('#clear-link').addEventListener('click',()=>{
+  if(editing){editing=null;selectedMission=null;resetForm();return;}
+  selectedMission=null;updateFields();inputs.category.focus();
+});
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  const sku=inputs.sku.value.trim(), category=inputs.category.value, kind=inputs.kind.value;
+  const source=parseWeb(inputs.source.value), image=inputs.image.value?parseWeb(inputs.image.value):null;
+  const date=inputs.date.value, price=inputs.price.valueAsNumber;
+  if(!sku){showToast('型番を入力してください。','error');inputs.sku.focus();return;}
+  if(!source){showToast('出典URLは http:// または https:// で入力してください。','error');inputs.source.focus();return;}
+  if(inputs.image.value&&!image){showToast('画像URLは http:// または https:// で入力してください。','error');inputs.image.focus();return;}
+  if(!categories.includes(category)||!date||date>dateJP()||!Number.isFinite(price)){showToast('カテゴリ・確認日・価格を確認してください。','error');return;}
+  if(selectedMission&&(!timeOpen(selectedMission)||missionDone(selectedMission)||category!==selectedMission.cat||kind!==selectedMission.kind)){
+    showToast('ミッションの対象カテゴリ・提出区分・期限を確認してください。通常の提出にするなら、ミッションを外せます。','error');return;
+  }
+  const existing=rows().find(r=>r.id!==editing?.id&&
+    r.sku.normalize('NFKC').toLowerCase()===sku.normalize('NFKC').toLowerCase()&&r.source===source&&r.date===date&&
+    (r.kind==='market')===(kind==='market'));
+  if(existing){showToast('同じ型番・出典・確認日の記録があります。重複は検品に加えません。同じ記録を直す場合は履歴を確認してください。','error');return;}
+  const availability=kind==='market'?'na':inputs.availability.value;
+  const billing=kind==='market'?'once':inputs.billing.value;
+  const shippingMode=billing==='once'?inputs.shippingMode.value:'na';
+  const shipping=shippingMode==='zero'?0:shippingMode==='amount'?inputs.shipping.valueAsNumber:null;
+  const next={
+    id:editing?.id || (globalThis.crypto?.randomUUID?.() || 'pilot-'+Date.now()+'-'+Math.random().toString(36).slice(2)),
+    owner:model.actor,sku,category,source,date,kind,price,unit:'D',tax:inputs.tax.value,billing,availability,shippingMode,shipping,total:priceTotal(),image,
+    status:'pending',submitted:dateJP(),acceptedOn:null,first:false,bonus:0,missionId:selectedMission?.id||null,
+    revisions:editing?(editing.revisions||0)+1:0
+  };
+  if(!save({...model,entries:[next,...model.entries.filter(r=>r.id!==next.id)]})){
+    showToast('ブラウザに保存できませんでした。保存制限を確認してください。入力内容は残しています。','error');return;
+  }
+  const notPublic=availability==='unknown'||availability==='no', linked=Boolean(selectedMission);
+  selectedMission=null;editing=null;resetForm();$('#history-filter').value='all';render();
+  showToast('「'+sku+'」を検品待ちに保存しました。'+(kind==='market'?'参考相場として扱い、小売価格に混ぜません。':notPublic?'注文可否が確認済みではないため、公開対象外です。':linked?'ミッション加点は条件を満たして採用された後です。':'提出時点では加点されません。'),'success',true);
+});
+resetForm();render();route();
+</script>
+</body></html>
