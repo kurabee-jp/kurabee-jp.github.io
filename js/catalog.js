@@ -74,6 +74,7 @@ const legacyCatMap = {
   '電源ユニット': 'psu',
   'モバイルバッテリー': 'battery',
   'AIサブスク価格': 'ai',
-  'PC価格': 'desktoppc'
+  'PC価格': 'desktoppc',
+  'メモリ': 'memory'
 };
 
