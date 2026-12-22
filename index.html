@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; script-src 'self' file: https://www.googletagmanager.com; img-src 'self' file: data: http: https:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com; form-action 'none'; base-uri 'none'; object-src 'none'">
     <meta name="referrer" content="no-referrer">
-    <title>KuraBee｜商品比較の試験版</title>
+    <title>KuraBee｜小売りで買える価格だけを比べる場所</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -76,7 +76,7 @@
     <header class="top">
       <nav class="box nav" aria-label="主要メニュー">
         <button class="brand" data-act="reset" aria-label="KuraBee トップ">Kura<b>B<span>ee</span></b></button>
-        <button class="trial" data-act="about" aria-label="試験版について">試験版</button>
+        <button class="trial" data-act="about" aria-label="このサイトについて">このサイトについて</button>
         <div class="spacer"></div>
         <button class="navlink desktop active" id="navhome" data-act="home"><svg class="i"><use href="#search"/></svg>商品を探す</button>
         <button class="navlink" data-act="compare"><svg class="i"><use href="#compare"/></svg><span>比較<span class="desktop">リスト</span></span><span class="count" id="count">0</span></button>
@@ -104,7 +104,7 @@
         <section class="inventory" id="inventory">
           <div class="bar">
             <div class="flex titleline"><h2 id="listtitle">価格リスト</h2><span class="tally" id="tally" aria-live="polite"></span></div>
-            <button class="disclaimer" data-act="about"><svg class="i"><use href="#info"/></svg>本番データで表示中（試験版）</button>
+            <button class="disclaimer" data-act="about"><svg class="i"><use href="#info"/></svg>掲載データについて</button>
             <div class="flex tools"><button class="btn" data-act="filters" id="filterbtn"><svg class="i"><use href="#filter"/></svg>絞り込み</button>
             <div class="pick"><svg class="i sortico"><use href="#sort"/></svg><select id="sortby" aria-label="並べ替え"><option value="latest">更新が新しい順</option><option value="asc">価格が安い順</option><option value="desc">価格が高い順</option><option value="drop">値下がり幅順</option><option value="name">商品名順</option></select><svg class="i"><use href="#drop"/></svg></div></div>
           </div>
@@ -113,11 +113,11 @@
     </main>
     <!-- 商品ページ。js/product.js の renderProduct() が内容を挿入します。 -->
     <main class="box detail" id="detail" hidden></main>
-    <footer class="box foot"><div>試作UIに本番データを流し込んだ試験版（パイロット）です。正式なサービス仕様は未定です。<br><span class="tiny">比較リストの選択だけをこのブラウザ内に保存します。商品データは保存しません。</span></div><button data-act="about">試験版と価格の見方</button></footer>
+    <footer class="box foot"><div>小売りで買える価格だけを比べる場所です。価格は確認日時点のもので、購入前にリンク先で最新の価格をご確認ください。<br><span class="tiny">比較リストの選択だけをこのブラウザ内に保存します。商品データは保存しません。</span></div><button data-act="about">価格の見方</button></footer>
     <div id="tray" class="tray" hidden></div>
     <dialog aria-labelledby="modalTitle" id="modal"></dialog>
     <div role="status" class="toast" hidden id="toast"></div>
-    <noscript>この試作を操作するにはブラウザの JavaScript を有効にしてください。</noscript>
+    <noscript>このサイトを操作するにはブラウザの JavaScript を有効にしてください。</noscript>
     
     <!-- ローカルで直接開けるよう、通常のスクリプトを依存順に読み込みます。 -->
     <script src="js/catalog.js"></script>
