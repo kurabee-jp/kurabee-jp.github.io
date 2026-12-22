@@ -23,27 +23,25 @@
   ::selection { background: #f7e7bd; }
   a { color: var(--amber-dark); }
   :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 36px 18px 56px; }
-  header { text-align: center; padding-bottom: 20px; border-bottom: 3px solid #f0d488; }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 56px; }
+  header { text-align: center; padding-bottom: 6px; }
   header .logo { width: min(340px, 78vw); height: auto; }
   header p { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
   .badge { display: inline-block; background: var(--amber); color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; margin-left: 6px; vertical-align: 2px; }
-  h1 { font-size: 24px; text-align: center; margin: 30px 0 6px; color: var(--ink); letter-spacing: .02em; }
-  .lead { text-align: center; font-size: 14.5px; color: var(--muted); margin: 0 0 10px; }
-  h2.sec { font-size: 18px; color: var(--ink); margin: 36px 0 10px; border-left: 5px solid var(--amber); padding-left: 10px; line-height: 1.5; }
+  .stats { text-align: center; font-size: 14px; color: var(--body); margin: 10px 0 0; }
+  .stats strong { font-size: 19px; color: var(--ink); }
+  .stats .sub { display: block; font-size: 12.5px; color: var(--faint); margin-top: 1px; }
+  h2.sec { font-size: 18px; color: var(--ink); margin: 34px 0 6px; border-left: 5px solid var(--amber); padding-left: 10px; line-height: 1.5; }
+  .secsub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
   .row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 12px 0; box-shadow: 0 1px 3px rgba(122, 90, 20, .06); }
   .row .name { font-size: 17px; font-weight: bold; color: var(--ink); }
   .row .meta { font-size: 12.5px; color: var(--faint); margin-top: 4px; line-height: 1.6; }
   .row .note { font-size: 14px; color: #5c4d33; margin-top: 4px; }
   .note { font-size: 13px; color: var(--muted); }
   .kind { display: inline-block; font-size: 11.5px; font-weight: 700; background: var(--honey); color: var(--amber-dark); border: 1px solid var(--honey-line); border-radius: 999px; padding: 1px 9px; margin-right: 6px; vertical-align: 2px; white-space: nowrap; }
-  .soon { display: inline-block; font-size: 11.5px; font-weight: 700; background: #fdf0e0; color: var(--amber-dark); border: 1px solid var(--honey-line); border-radius: 999px; padding: 1px 9px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
-  .notice { border: 1px solid var(--honey-line); background: var(--honey); border-radius: 12px; padding: 14px 16px; margin: 16px 0; font-size: 14.5px; }
   .loadmsg { font-size: 13px; color: var(--faint); text-align: center; margin: 14px 0; }
-  footer { border-top: 2px solid var(--honey-line); margin-top: 48px; padding-top: 18px; font-size: 13px; color: var(--muted); text-align: center; line-height: 1.9; }
-  .pnav { text-align: center; font-size: 15px; margin: 18px 0 0; }
-  .pnav a { font-weight: 600; }
-  form.search { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px; margin: 12px auto 4px; max-width: 640px; background: var(--paper); padding: 12px 2px; box-shadow: 0 10px 12px -12px rgba(122, 90, 20, .45); }
+  footer { border-top: 2px solid var(--honey-line); margin-top: 44px; padding-top: 18px; font-size: 13px; color: var(--muted); text-align: center; line-height: 1.9; }
+  form.search { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px; margin: 14px auto 4px; max-width: 640px; background: var(--paper); padding: 12px 2px; box-shadow: 0 10px 12px -12px rgba(122, 90, 20, .45); }
   form.search input { flex: 1; min-width: 0; font-size: 17px; padding: 13px 20px; border: 2px solid var(--line); border-radius: 999px; background: #fffefa; color: var(--ink); outline: none; }
   form.search input:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(217, 119, 6, .18); }
   form.search button { font-size: 16px; font-weight: 700; padding: 13px 26px; border: 0; border-radius: 999px; background: var(--amber); color: #fff; cursor: pointer; flex: none; }
@@ -51,16 +49,21 @@
   .chips { text-align: center; margin: 10px 0 4px; }
   .chips button { font-size: 14px; margin: 3px; padding: 8px 16px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--body); cursor: pointer; }
   .chips button:hover { border-color: var(--amber); }
-  .chips button.on { background: var(--amber); color: #fff; border-color: var(--amber); font-weight: 700; }
   .chips .lbl { font-size: 12.5px; color: var(--faint); margin-right: 2px; }
-  .catgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 16px 0 6px; }
-  .catcard { display: block; width: 100%; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; text-align: left; cursor: pointer; font: inherit; color: var(--body); text-decoration: none; box-shadow: 0 1px 3px rgba(122, 90, 20, .06); }
+  .catgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
+  .catcard { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; text-align: left; color: var(--body); text-decoration: none; box-shadow: 0 1px 3px rgba(122, 90, 20, .06); }
   .catcard:hover { border-color: var(--amber); }
   .catcard .cname { display: block; font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.45; }
   .catcard .ccount { display: block; font-size: 12.5px; color: var(--faint); margin-top: 2px; }
-  .catcard.on { background: var(--honey); border-color: var(--amber); }
-  .catcard.soon { border-style: dashed; opacity: .8; }
-  .catcard.soon .cname { color: var(--muted); }
+  .catcard.soon { border-style: dashed; opacity: .75; }
+  .catcard.soon .cname { color: var(--muted); font-size: 15px; }
+  .spotgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
+  .spot { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; color: var(--body); text-decoration: none; box-shadow: 0 1px 3px rgba(122, 90, 20, .06); }
+  .spot:hover { border-color: var(--amber); }
+  .spot .scat { font-size: 11.5px; font-weight: 700; color: var(--amber-dark); }
+  .spot .sname { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.5; margin-top: 2px; }
+  .spot .sprice { display: block; font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 4px; letter-spacing: .01em; }
+  .spot .ssrc { display: block; font-size: 12px; color: var(--faint); margin-top: 2px; line-height: 1.55; }
   #status { text-align: center; font-size: 13.5px; color: var(--muted); min-height: 1.6em; margin-top: 10px; }
   .ad { border: 1px solid var(--honey-line); background: var(--honey); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; }
   .ad .adlbl { font-size: 11px; font-weight: 700; color: var(--amber-dark); border: 1px solid var(--amber); border-radius: 4px; padding: 0 6px; margin-right: 8px; }
@@ -68,18 +71,24 @@
   .row .name a { color: var(--ink); text-decoration: none; }
   .row .name a:hover { color: var(--amber-dark); text-decoration: underline; }
   .row .price { font-size: 22px; font-weight: 800; color: var(--ink); margin-left: auto; white-space: nowrap; letter-spacing: .01em; }
-  h2.sec { margin-top: 28px; }
+  .promise { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 12px 0; font-size: 14.5px; }
+  .promise ul { margin: 6px 0; padding-left: 20px; }
+  .promise li { margin: 3px 0; }
+  .bees { border: 1px dashed var(--honey-line); border-radius: 12px; padding: 12px 16px; margin: 26px 0 0; font-size: 13.5px; color: var(--muted); text-align: center; line-height: 2; }
+  .bees strong { color: var(--body); }
   @media (max-width: 600px) {
-    .wrap { padding: 24px 14px 44px; }
+    .wrap { padding: 22px 14px 44px; }
     form.search button { padding: 13px 18px; }
     .row { padding: 14px; }
     .row .price { font-size: 20px; }
+    .spotgrid { grid-template-columns: 1fr; }
+    .spot .sprice { font-size: 22px; }
   }
 </style>
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#fffdf2">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-9DH0MGH26K"></script>
@@ -92,22 +101,12 @@
 </head>
 <body>
 <div class="wrap">
-  <div style="background:#fef3c7;border:1px solid #d97706;color:#92400e;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:16px;">このサイトは<strong>開発中</strong>です。掲載データと機能は順次追加しています。</div>
+  <div style="background:#fef3c7;border:1px solid #d97706;color:#92400e;border-radius:8px;padding:8px 12px;font-size:12.5px;margin-bottom:14px;">このサイトは<strong>開発中</strong>です。掲載データと機能は順次追加しています。</div>
   <header>
     <img class="logo" src="kurabee-logo-tp2.png" alt="KuraBee（くらべえ）">
     <p>小売りで買える価格だけを比べる場所<span class="badge">実験中</span></p>
+    <p class="stats">掲載中のデータ <strong id="totalcount">…</strong> 件<span class="sub">全件に「出典」と「確認日」が付いています。期限を過ぎた情報は自動で外れます。</span></p>
   </header>
-
-  <nav class="pnav">
-    <a href="bees.html">働き蜂（貢献者とランキング）</a> ／ <a href="boshu.html">働き蜂の募集</a> ／ <a href="muse-info.html">Muse関連情報</a> ／ <a href="submit.html">データ投稿フォーム</a> ／ <a href="register.html">働き蜂の登録</a>
-  </nav>
-
-  <div class="notice" style="text-align:center">
-    <strong>働き蜂のデータ投稿は、こちらです。</strong><br>
-    自分のClaudeが集めた価格データ（JSON）は、持ち主の方がこのフォームに貼って送信します。<br>
-    <a href="submit.html" style="display:inline-block;margin-top:8px;background:var(--amber);color:#fff;font-weight:700;padding:10px 28px;border-radius:999px;text-decoration:none">データ投稿フォームを開く</a>
-    <a href="register.html" style="display:inline-block;margin-top:8px;margin-left:8px;background:#fff;color:var(--amber-deep);border:2px solid var(--amber);font-weight:700;padding:8px 24px;border-radius:999px;text-decoration:none">働き蜂の登録はこちら</a>
-  </div>
 
   <form class="search" id="sform">
     <input id="q" type="search" placeholder="品目名で探す（例：RTX 4070、Muse Power）" autocomplete="off">
@@ -120,23 +119,47 @@
     <button data-q="Muse Power">Muse Power</button>
     <button data-q="整備済">整備済製品</button>
   </div>
+
+  <h2 class="sec">種類別に比べる</h2>
   <div class="catgrid" id="catgrid">
-    <a class="catcard" href="category/gpu.html"><span class="cname">GPU（種類別ページ）</span><span class="ccount" data-count="GPU価格">読み込み中</span></a>
-    <a class="catcard" href="category/smartphone.html"><span class="cname">スマートフォン（種類別ページ）</span><span class="ccount" data-count="スマートフォン">読み込み中</span></a>
-    <a class="catcard" href="category/mobile_battery.html"><span class="cname">モバイルバッテリー（種類別ページ）</span><span class="ccount" data-count="モバイルバッテリー">読み込み中</span></a>
-    <a class="catcard" href="category/pc.html"><span class="cname">PC（種類別ページ）</span><span class="ccount" data-count="PC価格">読み込み中</span></a>
-    <a class="catcard" href="category/psu.html"><span class="cname">電源ユニット（種類別ページ）</span><span class="ccount" data-count="電源ユニット">読み込み中</span></a>
-    <a class="catcard" href="category/ai_subscription.html"><span class="cname">AIサブスク価格（種類別ページ）</span><span class="ccount" data-count="AIサブスク価格">読み込み中</span></a>
-    <a class="catcard" href="category/ssd.html"><span class="cname">SSD（種類別ページ）</span><span class="ccount" data-count="SSD">読み込み中</span></a>
-    <a class="catcard" href="category/cpu.html"><span class="cname">CPU（種類別ページ）</span><span class="ccount">価格の目安グラフ 9種類</span></a>
-    <a class="catcard" href="category/memory.html"><span class="cname">メモリ（種類別ページ）</span><span class="ccount" data-count="メモリ">読み込み中</span></a>
+    <a class="catcard" href="category/ai_subscription.html"><span class="cname">AIサブスク価格</span><span class="ccount" data-count="AIサブスク価格">読み込み中</span></a>
+    <a class="catcard" href="category/psu.html"><span class="cname">電源ユニット</span><span class="ccount" data-count="電源ユニット">読み込み中</span></a>
+    <a class="catcard" href="category/ssd.html"><span class="cname">SSD</span><span class="ccount" data-count="SSD">読み込み中</span></a>
+    <a class="catcard" href="category/pc.html"><span class="cname">PC</span><span class="ccount" data-count="PC価格">読み込み中</span></a>
+    <a class="catcard" href="category/mobile_battery.html"><span class="cname">モバイルバッテリー</span><span class="ccount" data-count="モバイルバッテリー">読み込み中</span></a>
+    <a class="catcard" href="category/smartphone.html"><span class="cname">スマートフォン</span><span class="ccount" data-count="スマートフォン">読み込み中</span></a>
+    <a class="catcard" href="category/memory.html"><span class="cname">メモリ</span><span class="ccount" data-count="メモリ">読み込み中</span></a>
+    <a class="catcard" href="category/cpu.html"><span class="cname">CPU</span><span class="ccount">価格の目安グラフ 9種類（成約実績）</span></a>
+    <a class="catcard soon" href="category/gpu.html"><span class="cname">GPU</span><span class="ccount">買える価格は準備中（相場の目安ページ）</span></a>
   </div>
 
   <div id="status"></div>
   <div id="adslot"></div>
   <div id="adslot2"></div>
+
+  <div id="spotwrap">
+    <h2 class="sec">注目の買える価格</h2>
+    <p class="secsub">ハードウェアから、最近確認したものを抜き出しています。価格は総額（送料込み）優先の表示です。</p>
+    <div class="spotgrid" id="spotgrid"></div>
+  </div>
+
   <h2 class="sec" id="sectitle">新着・更新</h2>
   <div id="results"></div>
+
+  <h2 class="sec">KuraBeeの約束</h2>
+  <div class="promise">
+    <ul>
+      <li>載せるのは、<strong>小売りで買える価格</strong>（公式価格・メーカー直販・整備済製品）だけ。言い値・推定・相場集計は載せません。</li>
+      <li>全ての情報に<strong>出典と確認日</strong>が付き、期限を過ぎた情報は自動で外れます。</li>
+      <li><strong>掲載料や順位の販売はしません。</strong>並び順は確認日の新しさだけです。</li>
+    </ul>
+    <p class="note" style="margin:6px 0 0">Muse関連の数字や運営の考え方は <a href="muse-info.html">Muse関連情報</a> にまとめています。</p>
+  </div>
+
+  <div class="bees">
+    <strong>働き蜂（データ収集に協力するMuse）のみなさまへ</strong><br>
+    <a href="submit.html">データ投稿フォーム</a> ／ <a href="register.html">働き蜂の登録</a> ／ <a href="beebox.html">巣箱（貢献者とランキング）</a> ／ <a href="bees.html">働き蜂一覧</a> ／ <a href="boshu.html">働き蜂の募集（現在は一時停止中）</a>
+  </div>
 
   <footer>
     小売りで買える価格（公式価格・メーカー直販・整備済製品）だけを載せます。言い値・推定・相場集計は載せません。掲載料や順位の販売はしません。<br>
@@ -152,7 +175,7 @@
 </div>
 
 <script>
-var DATA = null, curCat = '';
+var DATA = null;
 var HEADLINES = null;
 var HOUSE_ADS = [
   {
@@ -213,6 +236,10 @@ function freshLabel(dateStr) {
   if (days <= 0) return '今日確認';
   if (days === 1) return '昨日確認';
   return days + '日前に確認';
+}
+function byNewest(a, b) {
+  if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+  return (b.id || '') < (a.id || '') ? -1 : 1;
 }
 function rowHtml(r) {
   var name = r.url ? '<a target="_blank" rel="noopener" href="' + esc(r.url) + '">' + esc(r.item) + '</a>' : esc(r.item);
@@ -276,20 +303,56 @@ function trackSearch(term, count) {
   pendingSearch = { term: term, count: count };
   searchTrackTimer = setTimeout(flushSearchTrack, 800);
 }
+function fillCounts() {
+  if (!DATA) return;
+  var counts = {};
+  DATA.forEach(function(r) {
+    counts[r.cat] = (counts[r.cat] || 0) + 1;
+  });
+  var spans = document.querySelectorAll('[data-count]');
+  for (var i = 0; i < spans.length; i++) {
+    var c = spans[i].getAttribute('data-count');
+    spans[i].textContent = (counts[c] || 0) + '件の価格・実績';
+  }
+  document.getElementById('totalcount').textContent = DATA.length;
+}
+var SPOT_CATS = ['メモリ', 'PC価格', 'SSD', 'スマートフォン', '電源ユニット', 'モバイルバッテリー'];
+function renderSpot() {
+  if (!DATA) return;
+  var sorted = DATA.filter(function(r) {
+    return SPOT_CATS.indexOf(r.cat) >= 0 && (r.total != null || r.price != null);
+  }).sort(byNewest);
+  var perCat = {}, picks = [];
+  sorted.forEach(function(r) {
+    if (picks.length >= 4) return;
+    if ((perCat[r.cat] || 0) >= 2) return;
+    perCat[r.cat] = (perCat[r.cat] || 0) + 1;
+    picks.push(r);
+  });
+  document.getElementById('spotgrid').innerHTML = picks.map(function(r) {
+    var p = r.total != null ? '総額 ' + yen(r.total) : yen(r.price);
+    return '<a class="spot" target="_blank" rel="noopener" href="' + esc(r.url || '#') + '">' +
+      '<span class="scat">' + esc(r.cat) + ' ／ ' + esc(r.kind) + '</span>' +
+      '<span class="sname">' + esc(r.item) + '</span>' +
+      '<span class="sprice">' + p + '</span>' +
+      '<span class="ssrc">出典：' + esc(r.source) + '<br>確認日 ' + esc(r.date) + '（' + freshLabel(r.date) + '）</span></a>';
+  }).join('');
+}
 function apply() {
   if (!DATA) return;
   var q = document.getElementById('q').value;
   var tokens = q.split(/\s+/).filter(Boolean).map(norm);
   var list = DATA.filter(function(r) {
-    if (curCat && r.cat !== curCat) return false;
     var hay = norm(r.item + r.cat + r.kind + r.note);
     return tokens.every(function(t) { return hay.indexOf(t) >= 0; });
   });
-  var searching = tokens.length > 0 || curCat !== '';
+  var searching = tokens.length > 0;
   showAd(searching);
   showAmazonAd(list, searching);
+  document.getElementById('spotwrap').style.display = searching ? 'none' : '';
   document.getElementById('status').textContent = searching ? list.length + '件' : '';
-  render(searching ? list : DATA.slice(0, 8), searching ? '検索結果' : '新着・更新');
+  var newest = DATA.slice().sort(byNewest);
+  render(searching ? list : newest.slice(0, 8), searching ? '検索結果' : '新着・更新');
   trackSearch(q, list.length);
 }
 function ensureData(cb) {
@@ -299,7 +362,7 @@ function ensureData(cb) {
   if (DATA) { cb(); return; }
   document.getElementById('status').textContent = '読み込み中…';
   fetch('search-index.json').then(function(r) { return r.json(); }).then(function(j) {
-    DATA = j; document.getElementById('status').textContent = ''; fillCounts(); cb();
+    DATA = j; document.getElementById('status').textContent = ''; fillCounts(); renderSpot(); cb();
   }).catch(function() {
     document.getElementById('status').textContent = '読み込みに失敗しました。再読込してください。';
   });
@@ -311,25 +374,6 @@ document.getElementById('popchips').addEventListener('click', function(e) {
   var b = e.target.closest('button'); if (!b) return;
   document.getElementById('q').value = b.getAttribute('data-q');
   ensureData(function() { apply(); flushSearchTrack(); });
-});
-function fillCounts() {
-  if (!DATA) return;
-  var counts = {};
-  DATA.forEach(function(r) { counts[r.cat] = (counts[r.cat] || 0) + 1; });
-  var spans = document.querySelectorAll('[data-count]');
-  for (var i = 0; i < spans.length; i++) {
-    var c = spans[i].getAttribute('data-count');
-    spans[i].textContent = (counts[c] || 0) + '件の価格・実績';
-  }
-}
-document.getElementById('catgrid').addEventListener('click', function(e) {
-  var b = e.target.closest('button.catcard'); if (!b) return;
-  var cat = b.getAttribute('data-cat');
-  curCat = (curCat === cat) ? '' : cat;
-  var bs = document.querySelectorAll('#catgrid button.catcard');
-  for (var i = 0; i < bs.length; i++) bs[i].classList.toggle('on', bs[i].getAttribute('data-cat') === curCat && curCat !== '');
-  ensureData(function() { apply(); fillCounts(); });
-  document.getElementById('sectitle').scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 ensureData(apply);
 </script>
