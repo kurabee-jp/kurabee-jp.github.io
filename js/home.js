@@ -104,7 +104,7 @@ function homePage(y = 0) {
   $('detail').hidden = true;
   $('detail').innerHTML = '';
   $('navhome').classList.add('active');
-  document.title = 'KuraBee｜商品比較の試験版';
+  document.title = 'KuraBee｜小売りで買える価格だけを比べる場所';
   categories();
   list();
   sync();
@@ -129,7 +129,7 @@ function navigate(p, record = true) {
   $('home').hidden = true;
   $('detail').hidden = false;
   $('navhome').classList.remove('active');
-  document.title = p.name + '｜KuraBee 試験版';
+  document.title = p.name + '｜KuraBee';
   renderProduct();
   window.scrollTo(0, 0);
 }
