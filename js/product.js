@@ -33,7 +33,7 @@ function summaryHTML(p) {
 
 function renderProduct() {
   const p = active;
-  document.title = p.name + '｜KuraBee 試験版';
+  document.title = p.name + '｜KuraBee';
   const alternatives = products.filter(x => x.cat === p.cat && x !== p);
   if (order === 'asc' || order === 'desc') alternatives.sort((a, b) => (order === 'asc' ? 1 : -1) * (sortPrice(a) - sortPrice(b)));
   // image（公式の商品画像URL）がある商品だけ、詳細ではカテゴリ絵の代わりに実物の画像を出す。
