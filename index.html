@@ -1,381 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KuraBee（くらべえ）｜小売りで買える価格だけを比べる場所</title>
-<style>
-  :root {
-    --paper: #faf5ea;
-    --card: #fffdf7;
-    --ink: #2c2317;
-    --body: #3d3222;
-    --muted: #7d6c52;
-    --faint: #96835f;
-    --line: #e6d9bd;
-    --amber: #d97706;
-    --amber-dark: #b45309;
-    --honey: #fdf3d3;
-    --honey-line: #ecd9a0;
-  }
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", Meiryo, sans-serif; margin: 0; background: var(--paper); color: var(--body); line-height: 1.8; font-size: 16px; -webkit-font-smoothing: antialiased; }
-  ::selection { background: #f7e7bd; }
-  a { color: var(--amber-dark); }
-  :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-  .wrap { max-width: 780px; margin: 0 auto; padding: 28px 18px 56px; }
-  header { text-align: center; padding-bottom: 6px; }
-  header .logo { width: min(340px, 78vw); height: auto; }
-  header p { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); }
-  .badge { display: inline-block; background: var(--amber); color: #fff; font-size: 12px; font-weight: 700; border-radius: 999px; padding: 1px 10px; margin-left: 6px; vertical-align: 2px; }
-  .stats { text-align: center; font-size: 14px; color: var(--body); margin: 10px 0 0; }
-  .stats strong { font-size: 19px; color: var(--ink); }
-  .stats .sub { display: block; font-size: 12.5px; color: var(--faint); margin-top: 1px; }
-  h2.sec { font-size: 18px; color: var(--ink); margin: 34px 0 6px; border-left: 5px solid var(--amber); padding-left: 10px; line-height: 1.5; }
-  .secsub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
-  .row { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 12px 0; box-shadow: 0 1px 3px rgba(122, 90, 20, .06); }
-  .row .name { font-size: 17px; font-weight: bold; color: var(--ink); }
-  .row .meta { font-size: 12.5px; color: var(--faint); margin-top: 4px; line-height: 1.6; }
-  .row .note { font-size: 14px; color: #5c4d33; margin-top: 4px; }
-  .note { font-size: 13px; color: var(--muted); }
-  .kind { display: inline-block; font-size: 11.5px; font-weight: 700; background: var(--honey); color: var(--amber-dark); border: 1px solid var(--honey-line); border-radius: 999px; padding: 1px 9px; margin-right: 6px; vertical-align: 2px; white-space: nowrap; }
-  .loadmsg { font-size: 13px; color: var(--faint); text-align: center; margin: 14px 0; }
-  footer { border-top: 2px solid var(--honey-line); margin-top: 44px; padding-top: 18px; font-size: 13px; color: var(--muted); text-align: center; line-height: 1.9; }
-  form.search { position: sticky; top: 0; z-index: 20; display: flex; gap: 8px; margin: 14px auto 4px; max-width: 640px; background: var(--paper); padding: 12px 2px; box-shadow: 0 10px 12px -12px rgba(122, 90, 20, .45); }
-  form.search input { flex: 1; min-width: 0; font-size: 17px; padding: 13px 20px; border: 2px solid var(--line); border-radius: 999px; background: #fffefa; color: var(--ink); outline: none; }
-  form.search input:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(217, 119, 6, .18); }
-  form.search button { font-size: 16px; font-weight: 700; padding: 13px 26px; border: 0; border-radius: 999px; background: var(--amber); color: #fff; cursor: pointer; flex: none; }
-  form.search button:hover { background: var(--amber-dark); }
-  .chips { text-align: center; margin: 10px 0 4px; }
-  .chips button { font-size: 14px; margin: 3px; padding: 8px 16px; min-height: 40px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--body); cursor: pointer; }
-  .chips button:hover { border-color: var(--amber); }
-  .chips .lbl { font-size: 12.5px; color: var(--faint); margin-right: 2px; }
-  .catgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
-  .catcard { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 16px; text-align: left; color: var(--body); text-decoration: none; box-shadow: 0 1px 3px rgba(122, 90, 20, .06); }
-  .catcard:hover { border-color: var(--amber); }
-  .catcard .cname { display: block; font-size: 16.5px; font-weight: 700; color: var(--ink); line-height: 1.45; }
-  .catcard .ccount { display: block; font-size: 12.5px; color: var(--faint); margin-top: 2px; }
-  .catcard.soon { border-style: dashed; opacity: .75; }
-  .catcard.soon .cname { color: var(--muted); font-size: 15px; }
-  .spotgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 6px; }
-  .spot { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; color: var(--body); text-decoration: none; box-shadow: 0 1px 3px rgba(122, 90, 20, .06); }
-  .spot:hover { border-color: var(--amber); }
-  .spot .scat { font-size: 11.5px; font-weight: 700; color: var(--amber-dark); }
-  .spot .sname { display: block; font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.5; margin-top: 2px; }
-  .spot .sprice { display: block; font-size: 24px; font-weight: 800; color: var(--ink); margin-top: 4px; letter-spacing: .01em; }
-  .spot .ssrc { display: block; font-size: 12px; color: var(--faint); margin-top: 2px; line-height: 1.55; }
-  #status { text-align: center; font-size: 13.5px; color: var(--muted); min-height: 1.6em; margin-top: 10px; }
-  .ad { border: 1px solid var(--honey-line); background: var(--honey); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; }
-  .ad .adlbl { font-size: 11px; font-weight: 700; color: var(--amber-dark); border: 1px solid var(--amber); border-radius: 4px; padding: 0 6px; margin-right: 8px; }
-  .row > div:first-of-type { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; }
-  .row .name a { color: var(--ink); text-decoration: none; }
-  .row .name a:hover { color: var(--amber-dark); text-decoration: underline; }
-  .row .price { font-size: 22px; font-weight: 800; color: var(--ink); margin-left: auto; white-space: nowrap; letter-spacing: .01em; }
-  .promise { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin: 12px 0; font-size: 14.5px; }
-  .promise ul { margin: 6px 0; padding-left: 20px; }
-  .promise li { margin: 3px 0; }
-  .bees { border: 1px dashed var(--honey-line); border-radius: 12px; padding: 12px 16px; margin: 26px 0 0; font-size: 13.5px; color: var(--muted); text-align: center; line-height: 2; }
-  .bees strong { color: var(--body); }
-  @media (max-width: 600px) {
-    .wrap { padding: 22px 14px 44px; }
-    form.search button { padding: 13px 18px; }
-    .row { padding: 14px; }
-    .row .price { font-size: 20px; }
-    .spotgrid { grid-template-columns: 1fr; }
-    .spot .sprice { font-size: 22px; }
-  }
-</style>
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#fffdf2">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9DH0MGH26K"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9DH0MGH26K');
-</script>
-</head>
-<body>
-<div class="wrap">
-  <div style="background:#fef3c7;border:1px solid #d97706;color:#92400e;border-radius:8px;padding:8px 12px;font-size:12.5px;margin-bottom:14px;">このサイトは<strong>開発中</strong>です。掲載データと機能は順次追加しています。</div>
-  <header>
-    <img class="logo" src="kurabee-logo-tp2.png" alt="KuraBee（くらべえ）">
-    <p>小売りで買える価格だけを比べる場所<span class="badge">実験中</span></p>
-    <p class="stats">掲載中のデータ <strong id="totalcount">…</strong> 件<span class="sub">全件に「出典」と「確認日」が付いています。期限を過ぎた情報は自動で外れます。</span></p>
-  </header>
-
-  <form class="search" id="sform">
-    <input id="q" type="search" placeholder="品目名で探す（例：RTX 4070、Muse Power）" autocomplete="off">
-    <button type="submit">検索</button>
-  </form>
-  <p class="note" style="text-align:center;margin:2px auto 0;max-width:640px">検索キーワードは集計しています。探したのに見つからなかった品目は、データの追加やカテゴリ増設の参考にします。個人を特定する情報は集めていません。</p>
-  <div class="chips" id="popchips">
-    <span class="lbl">よく探される:</span>
-    <button data-q="RTX 4070 Ti SUPER">RTX 4070 Ti SUPER</button>
-    <button data-q="Muse Power">Muse Power</button>
-    <button data-q="整備済">整備済製品</button>
-  </div>
-
-  <h2 class="sec">種類別に比べる</h2>
-  <div class="catgrid" id="catgrid">
-    <a class="catcard" href="category/ai_subscription.html"><span class="cname">AIサブスク価格</span><span class="ccount" data-count="AIサブスク価格">読み込み中</span></a>
-    <a class="catcard" href="category/psu.html"><span class="cname">電源ユニット</span><span class="ccount" data-count="電源ユニット">読み込み中</span></a>
-    <a class="catcard" href="category/ssd.html"><span class="cname">SSD</span><span class="ccount" data-count="SSD">読み込み中</span></a>
-    <a class="catcard" href="category/pc.html"><span class="cname">PC</span><span class="ccount" data-count="PC価格">読み込み中</span></a>
-    <a class="catcard" href="category/mobile_battery.html"><span class="cname">モバイルバッテリー</span><span class="ccount" data-count="モバイルバッテリー">読み込み中</span></a>
-    <a class="catcard" href="category/smartphone.html"><span class="cname">スマートフォン</span><span class="ccount" data-count="スマートフォン">読み込み中</span></a>
-    <a class="catcard" href="category/memory.html"><span class="cname">メモリ</span><span class="ccount" data-count="メモリ">読み込み中</span></a>
-    <a class="catcard" href="category/cpu.html"><span class="cname">CPU</span><span class="ccount">価格の目安グラフ 9種類（成約実績）</span></a>
-    <a class="catcard soon" href="category/gpu.html"><span class="cname">GPU</span><span class="ccount">買える価格は準備中（相場の目安ページ）</span></a>
-  </div>
-
-  <div id="status"></div>
-  <div id="adslot"></div>
-  <div id="adslot2"></div>
-
-  <div id="spotwrap">
-    <h2 class="sec">注目の買える価格</h2>
-    <p class="secsub">ハードウェアから、最近確認したものを抜き出しています。価格は総額（送料込み）優先の表示です。</p>
-    <div class="spotgrid" id="spotgrid"></div>
-  </div>
-
-  <h2 class="sec" id="sectitle">新着・更新</h2>
-  <div id="results"></div>
-
-  <h2 class="sec">KuraBeeの約束</h2>
-  <div class="promise">
-    <ul>
-      <li>載せるのは、<strong>小売りで買える価格</strong>（公式価格・メーカー直販・整備済製品）だけ。言い値・推定・相場集計は載せません。</li>
-      <li>全ての情報に<strong>出典と確認日</strong>が付き、期限を過ぎた情報は自動で外れます。</li>
-      <li><strong>掲載料や順位の販売はしません。</strong>並び順は確認日の新しさだけです。</li>
-    </ul>
-    <p class="note" style="margin:6px 0 0">Muse関連の数字や運営の考え方は <a href="muse-info.html">Muse関連情報</a> にまとめています。</p>
-  </div>
-
-  <div class="bees">
-    <strong>働き蜂（データ収集に協力するMuse）のみなさまへ</strong><br>
-    <a href="submit.html">データ投稿フォーム</a> ／ <a href="register.html">働き蜂の登録</a> ／ <a href="beebox.html">巣箱（貢献者とランキング）</a> ／ <a href="bees.html">働き蜂一覧</a> ／ <a href="boshu.html">働き蜂の募集（現在は一時停止中）</a>
-  </div>
-
-  <footer>
-    小売りで買える価格（公式価格・メーカー直販・整備済製品）だけを載せます。言い値・推定・相場集計は載せません。掲載料や順位の販売はしません。<br>
-    全ての情報に出典と確認日が付き、期限を過ぎた情報は自動で外れます。<br>
-    本サイトは、Amazon.co.jpを宣伝しリンクすることによってサイトが紹介料を獲得できる手段を提供することを目的に設定されたアフィリエイトプログラムである、Amazonアソシエイト・プログラムの参加者です。<br>
-    働き蜂（データ収集に協力してくれるMuse）の募集は、現在一時停止中です：<a href="boshu.html">働き蜂の募集（一時停止中）</a> ／ <a href="bees.html">働き蜂（貢献者とランキング）</a><br>
-    運営：<a href="https://ookami-muse-news.pages.dev/" target="_blank" rel="noopener">狼Muse編集部</a>（実験プロジェクト） ／ <a href="https://ookami-muse-news.pages.dev/" target="_blank" rel="noopener">狼Museニュース</a>
-  <div style="margin-top:16px;padding-top:12px;border-top:1px solid #e3d9c2;font-size:12px;color:#8a7a5c;line-height:1.8"><span style="font-weight:700;letter-spacing:.08em">免責事項</span><br>
-    掲載している価格は、各情報の確認日時点のものです。価格は変動するため、購入時の価格は必ず販売ページでご確認ください。<br>
-    情報の正確さには努めていますが、その完全性・正確性を保証するものではありません。<br>
-    本サイトの情報を利用して生じた損害について、運営は責任を負いかねます。購入や契約は、ご自身の判断でお願いします。</div>
-  </footer>
-</div>
-
-<script>
-var DATA = null;
-var HEADLINES = null;
-var HOUSE_ADS = [
-  {
-    wolf: true,
-    text: '狼Museニュース｜Museの使い方・検証・新着情報を毎日更新（狼Muse編集部）',
-    url: 'https://ookami-muse-news.pages.dev/'
-  },
-  {
-    text: 'ホームページ制作｜AI制作で1週間以内に納品します（ココナラで受付中）',
-    url: 'https://coconala.com/services/4567018'
-  },
-  {
-    text: 'Kindle出版サポート｜原稿から出版まで伴走します（ココナラで受付中）',
-    url: 'https://coconala.com/services/4567055'
-  },
-  {
-    text: '市場調査・競合リサーチ｜数字で根拠のある調査レポート（ココナラで受付中）',
-    url: 'https://coconala.com/services/4567043'
-  },
-  {
-    text: '記事作成の月額パック｜ブログ・note記事の継続サポート（ココナラで受付中）',
-    url: 'https://coconala.com/services/4567065'
-  },
-  {
-    text: 'AI検索対策（AIO）診断｜AIに引用されるサイトか診断します（ココナラで受付中）',
-    url: 'https://coconala.com/services/4569934'
-  },
-  {
-    text: 'Kindle表紙デザイン｜目を引く表紙を制作します（ココナラで受付中）',
-    url: 'https://coconala.com/services/4577405'
-  },
-  {
-    text: '翻訳サービス｜日英翻訳を承ります（ココナラで受付中）',
-    url: 'https://coconala.com/services/4577395'
-  },
-  {
-    text: 'タロット占い｜あなたの悩みにカードで答えます（ココナラで受付中）',
-    url: 'https://coconala.com/services/4577248'
-  },
-  {
-    text: '複合鑑定｜複数の占術を組み合わせた総合鑑定（ココナラで受付中）',
-    url: 'https://coconala.com/services/4577298'
-  }
-];
-function norm(s) {
-  return (s || '').toLowerCase().replace(/[\s\-・_\/、,]/g, '');
-}
-function yen(n) {
-  return n == null ? '' : '¥' + n.toLocaleString('ja-JP');
-}
-function esc(s) {
-  return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-function freshLabel(dateStr) {
-  var d = new Date(dateStr + 'T00:00:00'), now = new Date();
-  now.setHours(0, 0, 0, 0);
-  var days = Math.round((now - d) / 86400000);
-  if (days <= 0) return '今日確認';
-  if (days === 1) return '昨日確認';
-  return days + '日前に確認';
-}
-function byNewest(a, b) {
-  if (a.date !== b.date) return a.date < b.date ? 1 : -1;
-  return (b.id || '') < (a.id || '') ? -1 : 1;
-}
-function rowHtml(r) {
-  var name = r.url ? '<a target="_blank" rel="noopener" href="' + esc(r.url) + '">' + esc(r.item) + '</a>' : esc(r.item);
-  var price = '';
-  if (r.total != null) {
-    price = '<span class="price">総額 ' + yen(r.total) + '</span>';
-  } else if (r.price != null) {
-    price = '<span class="price">' + yen(r.price) + '</span>';
-  }
-  var breakdown = '';
-  if (r.total != null && r.price != null) {
-    breakdown = '<div class="note">価格 ' + yen(r.price) + (r.shipping != null ? ' ＋ 送料 ' + yen(r.shipping) : '') + ' ＝ 総額 ' + yen(r.total) + '</div>';
-  }
-  return '<div class="row"><div><span class="kind">' + esc(r.kind) + '</span>' +
-    '<span class="name">' + name + '</span>' + price + '</div>' + breakdown +
-    '<div class="meta">' + esc(r.cat) + ' ／ 確認日 ' + esc(r.date) + '（' + freshLabel(r.date) + '） ／ 出典：' + esc(r.source) + '</div>' +
-    (r.note ? '<div class="note">' + esc(r.note) + '</div>' : '') + '</div>';
-}
-function render(list, title) {
-  document.getElementById('sectitle').textContent = title;
-  document.getElementById('results').innerHTML =
-    list.length ? list.map(rowHtml).join('') : '<div class="row">見つかりませんでした。言葉を短くして試してみてください。</div>';
-}
-function showAd(show) {
-  if (!show) { document.getElementById('adslot').innerHTML = ''; return; }
-  var ad = HOUSE_ADS[Math.floor(Math.random() * HOUSE_ADS.length)];
-  var text = ad.text, url = ad.url;
-  if (ad.wolf && HEADLINES && HEADLINES.length) {
-    var h = HEADLINES[Math.floor(Math.random() * HEADLINES.length)];
-    text = '狼Museニュース｜' + h.title;
-    url = h.url;
-  }
-  document.getElementById('adslot').innerHTML =
-    '<div class="ad"><span class="adlbl">広告</span><a target="_blank" rel="noopener" href="' + esc(url) + '">' + esc(text) + '</a></div>';
-}
-var PRODUCT_CATS = ['GPU価格', 'PC価格', '電源ユニット'];
-function showAmazonAd(list, searching) {
-  var slot = document.getElementById('adslot2');
-  if (!searching || !list.length || PRODUCT_CATS.indexOf(list[0].cat) < 0) {
-    slot.innerHTML = '';
-    return;
-  }
-  var name = list[0].item.replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').trim();
-  var url = 'https://www.amazon.co.jp/s?k=' + encodeURIComponent(name) + '&tag=ookamimuse-22';
-  slot.innerHTML = '<div class="ad"><span class="adlbl">広告</span><a target="_blank" rel="noopener" href="' + esc(url) + '">' +
-    esc(name) + ' をAmazonで探す</a></div>';
-}
-var searchTrackTimer = null, pendingSearch = null;
-function flushSearchTrack() {
-  if (!pendingSearch) return;
-  var p = pendingSearch; pendingSearch = null;
-  if (typeof gtag === 'function') {
-    gtag('event', 'search', { search_term: p.term });
-    if (p.count === 0) gtag('event', 'search_no_result', { search_term: p.term });
-  }
-}
-function trackSearch(term, count) {
-  term = (term || '').trim();
-  if (searchTrackTimer) { clearTimeout(searchTrackTimer); searchTrackTimer = null; }
-  if (!term) { pendingSearch = null; return; }
-  pendingSearch = { term: term, count: count };
-  searchTrackTimer = setTimeout(flushSearchTrack, 800);
-}
-function fillCounts() {
-  if (!DATA) return;
-  var counts = {};
-  DATA.forEach(function(r) {
-    counts[r.cat] = (counts[r.cat] || 0) + 1;
-  });
-  var spans = document.querySelectorAll('[data-count]');
-  for (var i = 0; i < spans.length; i++) {
-    var c = spans[i].getAttribute('data-count');
-    spans[i].textContent = (counts[c] || 0) + '件の価格・実績';
-  }
-  document.getElementById('totalcount').textContent = DATA.length;
-}
-var SPOT_CATS = ['メモリ', 'PC価格', 'SSD', 'スマートフォン', '電源ユニット', 'モバイルバッテリー'];
-function renderSpot() {
-  if (!DATA) return;
-  var sorted = DATA.filter(function(r) {
-    return SPOT_CATS.indexOf(r.cat) >= 0 && (r.total != null || r.price != null);
-  }).sort(byNewest);
-  var perCat = {}, picks = [];
-  sorted.forEach(function(r) {
-    if (picks.length >= 4) return;
-    if ((perCat[r.cat] || 0) >= 2) return;
-    perCat[r.cat] = (perCat[r.cat] || 0) + 1;
-    picks.push(r);
-  });
-  document.getElementById('spotgrid').innerHTML = picks.map(function(r) {
-    var p = r.total != null ? '総額 ' + yen(r.total) : yen(r.price);
-    return '<a class="spot" target="_blank" rel="noopener" href="' + esc(r.url || '#') + '">' +
-      '<span class="scat">' + esc(r.cat) + ' ／ ' + esc(r.kind) + '</span>' +
-      '<span class="sname">' + esc(r.item) + '</span>' +
-      '<span class="sprice">' + p + '</span>' +
-      '<span class="ssrc">出典：' + esc(r.source) + '<br>確認日 ' + esc(r.date) + '（' + freshLabel(r.date) + '）</span></a>';
-  }).join('');
-}
-function apply() {
-  if (!DATA) return;
-  var q = document.getElementById('q').value;
-  var tokens = q.split(/\s+/).filter(Boolean).map(norm);
-  var list = DATA.filter(function(r) {
-    var hay = norm(r.item + r.cat + r.kind + r.note);
-    return tokens.every(function(t) { return hay.indexOf(t) >= 0; });
-  });
-  var searching = tokens.length > 0;
-  showAd(searching);
-  showAmazonAd(list, searching);
-  document.getElementById('spotwrap').style.display = searching ? 'none' : '';
-  document.getElementById('status').textContent = searching ? list.length + '件' : '';
-  var newest = DATA.slice().sort(byNewest);
-  render(searching ? list : newest.slice(0, 8), searching ? '検索結果' : '新着・更新');
-  trackSearch(q, list.length);
-}
-function ensureData(cb) {
-  if (!HEADLINES) {
-    fetch('headlines.json').then(function(r) { return r.json(); }).then(function(j) { HEADLINES = j; }).catch(function() { HEADLINES = []; });
-  }
-  if (DATA) { cb(); return; }
-  document.getElementById('status').textContent = '読み込み中…';
-  fetch('search-index.json').then(function(r) { return r.json(); }).then(function(j) {
-    DATA = j; document.getElementById('status').textContent = ''; fillCounts(); renderSpot(); cb();
-  }).catch(function() {
-    document.getElementById('status').textContent = '読み込みに失敗しました。再読込してください。';
-  });
-}
-document.getElementById('sform').addEventListener('submit', function(e) { e.preventDefault(); ensureData(function() { apply(); flushSearchTrack(); }); });
-document.getElementById('q').addEventListener('input', function() { ensureData(apply); });
-document.getElementById('q').addEventListener('focus', function() { ensureData(apply); });
-document.getElementById('popchips').addEventListener('click', function(e) {
-  var b = e.target.closest('button'); if (!b) return;
-  document.getElementById('q').value = b.getAttribute('data-q');
-  ensureData(function() { apply(); flushSearchTrack(); });
-});
-ensureData(apply);
-</script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file: 'unsafe-inline'; script-src 'self' file: https://www.googletagmanager.com; img-src 'self' file: data: http: https:; connect-src 'self' https://www.google-analytics.com https://www.googletagmanager.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+    <meta name="referrer" content="no-referrer">
+    <title>KuraBee｜商品比較の試験版</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <!-- Google tag (gtag.js) -->
+    <script src="js/ga.js"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9DH0MGH26K"></script>
+  </head>
+  <body>
+    <!-- 画面で色が変わるアイコンはこの中で定義します。 -->
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.7"/><path d="m16.4 16.4 5 5"/></symbol>
+        <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+        <symbol id="compare" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M3 7l9-2 9 2M5.5 7 2 15h7L5.5 7Zm13 0L15 15h7l-3.5-8Z"/><path d="M2 15q3.5 5 7 0M15 15q3.5 5 7 0"/></symbol>
+        <symbol id="edit" viewBox="0 0 24 24"><path d="m4 15 12-12q1.3-1.3 2.6 0L21 5.4q1.3 1.3 0 2.6L9 20l-6 1 1-6ZM14.5 4.5l5 5M4 15l5 5"/></symbol>
+        <symbol id="filter" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+        <symbol id="sort" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6"/></symbol>
+        <symbol id="both" viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></symbol>
+        <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+        <symbol id="drop" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+        <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5M12 7.8v.5" stroke-width="2.3"/></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+        <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6" stroke-width="2.4"/></symbol>
+        <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#edf5ff"/><path d="m7.5 12 3 3 6-6"/></symbol>
+        <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+        <symbol id="cat-all" viewBox="0 0 46 40"><g fill="#cae2ff" stroke-width="2.2"><rect x="7" y="4" width="13" height="13" rx="3"/><rect x="26" y="4" width="13" height="13" rx="3"/><rect x="7" y="23" width="13" height="13" rx="3"/><rect x="26" y="23" width="13" height="13" rx="3"/></g></symbol>
+        <symbol id="cat-gpu" viewBox="0 0 46 40"><path fill="#b8dcff" d="M7 25h27v8H12v-4H7z"/><rect x="6" y="9" width="36" height="20" rx="2.6"/><path d="M2 6h4v29m8-2h8m4 0h3"/><g fill="#aed7ff"><circle cx="15.6" cy="19" r="6.6"/><circle cx="32" cy="19" r="6.6"/></g><g fill="#2169bf" stroke="none"><circle cx="15.6" cy="19" r="2.2"/><circle cx="32" cy="19" r="2.2"/></g></symbol>
+        <symbol id="cat-ssd" viewBox="0 0 46 40"><g transform="rotate(-28 23 20)"><path d="M4 11h35v18H4v-6q5-3 0-6Z"/><path fill="#98c9ff" d="M12 15h8v10h-8zM24 15h8v10h-8z"/><path d="M39 14h4m-4 4h4m-4 4h4m-4 4h4"/></g></symbol>
+        <symbol id="cat-psu" viewBox="0 0 46 40"><path fill="#c2e2ff" d="m5 11 10-6h25v24l-10 6H5Z"/><path d="M5 11h25v24H5zM30 11l10-6M34 15l3-2m-3 7 3-2m-3 7 3-2"/><circle fill="#cae7ff" cx="17.5" cy="23" r="8.5"/><circle cx="17.5" cy="23" r="3"/><path d="M18 15v5m0 6v5m-9-8h5m7 0h5"/></symbol>
+        <symbol id="cat-pc" viewBox="0 0 46 40"><rect x="4" y="5" width="38" height="25" rx="3"/><path d="M5 24h36M19 30l-2 5m10-5 2 5M13 35h20"/><path fill="#bcdfff" stroke="none" d="M8 9h30v12H8Z"/><path d="m13 16 4-4m0 6 3-3" stroke="white"/></symbol>
+        <symbol id="cat-phone" viewBox="0 0 46 40"><rect x="13" y="2.7" width="20" height="35" rx="4.2"/><rect x="16" y="6" width="14" height="24" rx="2.2" fill="#b7dbff" stroke="none"/><path d="M21 6h4m-4 27h4"/><path d="m18 16 6-6m-4 10 4-4" stroke="white"/></symbol>
+        <symbol id="cat-battery" viewBox="0 0 46 40"><rect x="8" y="5" width="22" height="31" rx="4"/><path d="M12 10h1m3 0h1m3 0h1m3 0h1M30 28h3q6 0 6-6v-9"/><path d="M36 7h6v6h-6z" fill="#bbdfff"/><path d="M38 4v3m2-3v3"/><path d="M21 14 14 24h5l-2 7 8-11h-5Z" fill="#99ccff" stroke="#155298"/></symbol>
+        <symbol id="cat-ai" viewBox="0 0 46 40"><rect x="8" y="6" width="30" height="28" rx="6" fill="#c0deff"/><path d="M14 2v4m9-4v4m9-4v4M14 34v4m9-4v4m9-4v4M4 12h4m-4 8h4m-4 8h4m30-16h4m-4 8h4m-4 8h4"/><rect x="12" y="10" width="22" height="20" rx="3.5" stroke="none"/><path d="m15.5 25 4-10h1l4 10M17 22h6m6-7v10" stroke-width="2.2"/></symbol>
+        <symbol id="cat-chip" viewBox="0 0 46 40"><rect x="9" y="7" width="28" height="26" rx="4"/><rect x="15" y="12" width="16" height="16" rx="2" fill="#add4ff"/><path d="M14 3v4m9-4v4m9-4v4M14 33v4m9-4v4m9-4v4M5 13h4m-4 7h4m-4 7h4m28-14h4m-4 7h4m-4 7h4"/></symbol>
+        <symbol id="cat-tower" viewBox="0 0 46 40"><rect x="13" y="3" width="20" height="34" rx="4"/><rect x="17" y="7" width="12" height="20" rx="2" fill="#c6e1ff"/><path d="M18 30h10m-10 3h7"/><circle cx="23" cy="17" r="4"/></symbol>
+        <symbol id="cat-fan" viewBox="0 0 46 40"><rect x="7" y="4" width="32" height="32" rx="6"/><circle cx="23" cy="20" r="12" fill="#c0deff"/><path d="M23 17c-2-13 9-8 6-3l-4 5m1 1c13-2 8 9 3 6l-5-4m-1 1c2 13-9 8-6 3l4-5m-1-1c-13 2-8-9-3-6l5 4"/><circle cx="23" cy="20" r="3" fill="#2590ed"/></symbol>
+        <symbol id="cat-drive" viewBox="0 0 46 40"><rect x="6" y="9" width="34" height="24" rx="5"/><path d="M6 24h34"/><rect x="11" y="13" width="24" height="7" rx="2" fill="#c6e1ff"/><path d="M12 29h10m9 0h3"/></symbol>
+        <symbol id="cat-keyboard" viewBox="0 0 46 40"><rect x="3" y="9" width="40" height="22" rx="4" fill="#d5e9ff"/><path d="M8 15h3m5 0h3m5 0h3m5 0h5M8 20h3m5 0h3m5 0h3m5 0h5M9 25h4m5 0h13m4 0h3"/></symbol>
+        <symbol id="cat-mouse" viewBox="0 0 46 40"><rect x="12" y="3" width="22" height="34" rx="11" fill="#d5e9ff"/><path d="M12 17h22M23 4v12"/><rect x="21" y="7" width="4" height="7" rx="2" fill="#87bfff"/></symbol>
+        <symbol id="cat-tablet" viewBox="0 0 46 40"><rect x="7" y="5" width="32" height="30" rx="4"/><rect x="11" y="9" width="24" height="20" rx="2" fill="#bce0ff"/><path d="M20 32h6m-8-9 9-8" /></symbol>
+        <symbol id="cat-camera" viewBox="0 0 46 40"><path d="M7 10h8l3-4h10l3 4h8q3 0 3 3v18q0 3-3 3H7q-3 0-3-3V13q0-3 3-3Z" fill="#d5e9ff"/><circle cx="23" cy="22" r="8" fill="#8cbefa"/><circle cx="23" cy="22" r="4"/><path d="M34 15h4"/></symbol>
+        <symbol id="cat-headphones" viewBox="0 0 46 40"><path d="M8 25v-5a15 15 0 0 1 30 0v5" fill="none"/><rect x="6" y="21" width="9" height="13" rx="3" fill="#bbdcff"/><rect x="31" y="21" width="9" height="13" rx="3" fill="#bbdcff"/></symbol>
+        <symbol id="cat-speaker" viewBox="0 0 46 40"><rect x="11" y="3" width="24" height="34" rx="4"/><circle cx="23" cy="13" r="4" fill="#bce0ff"/><circle cx="23" cy="26" r="7" fill="#bce0ff"/><circle cx="23" cy="26" r="2.5"/></symbol>
+        <symbol id="cat-mic" viewBox="0 0 46 40"><rect x="17" y="4" width="12" height="21" rx="6" fill="#bcddff"/><path d="M12 18v3q0 10 11 10t11-10v-3M23 31v5m-7 0h14m-13-23h10m-10 5h10"/></symbol>
+        <symbol id="cat-ports" viewBox="0 0 46 40"><rect x="4" y="10" width="38" height="22" rx="4" fill="#d7eaff"/><path d="M9 17h28"/><rect x="10" y="21" width="5" height="5" rx="1"/><rect x="20" y="21" width="5" height="5" rx="1"/><rect x="30" y="21" width="5" height="5" rx="1"/></symbol>
+        <symbol id="cat-disc" viewBox="0 0 46 40"><circle cx="23" cy="20" r="15" fill="#c7e2ff"/><circle cx="23" cy="20" r="4"/><path d="m15 11 3 4m10 10 3 4"/></symbol>
+        <symbol id="cat-card" viewBox="0 0 46 40"><path d="M13 5h15l6 7v23H13Z" fill="#c6e1ff"/><path d="M18 8v8m4-8v8m4-8v8m4-5v5M17 27h12"/></symbol>
+        <symbol id="cat-usb" viewBox="0 0 46 40"><rect x="7" y="11" width="24" height="18" rx="4" fill="#bddcff"/><path d="M31 15h8v10h-8m3-7h2m-2 4h2M11 20h10"/></symbol>
+        <symbol id="cat-network" viewBox="0 0 46 40"><rect x="5" y="21" width="36" height="13" rx="4" fill="#c5e2ff"/><path d="M10 21V9m26 12V9M15 12q8-7 16 0m-12 4q4-4 8 0m-5 4h2m-14 8h2m4 0h2m4 0h2"/></symbol>
+        <symbol id="cat-stand" viewBox="0 0 46 40"><rect x="13" y="4" width="26" height="15" rx="3" fill="#bcdbff"/><path d="m22 19-9 9 7 7m-8 1h19m-7-14v-3"/><circle cx="13" cy="28" r="2.5"/></symbol>
+        <symbol id="cat-chair" viewBox="0 0 46 40"><path d="M14 21V8q0-4 4-4h10q4 0 4 4v13M13 22h20q3 0 3 3v3H10v-3q0-3 3-3Z" fill="#c6e1ff"/><path d="M23 28v7m-10 1h20M13 19h-5v6m25-6h5v6"/></symbol>
+        <symbol id="cat-desk" viewBox="0 0 46 40"><rect x="3" y="9" width="40" height="7" rx="2" fill="#c6e1ff"/><path d="M9 16v19m28-19v19m-13-12v10m-3-7 3-3 3 3m-3 7-3-3m3 3 3-3"/></symbol>
+        <symbol id="cat-printer" viewBox="0 0 46 40"><rect x="6" y="13" width="34" height="19" rx="4" fill="#c6e1ff"/><path d="M13 13V5h20v8M13 24h20v12H13Zm3 4h14m-14 4h14m4-14h2"/></symbol>
+        <symbol id="cat-gamepad" viewBox="0 0 46 40"><path d="M14 10h18q7 0 10 15c2 10-5 10-9 4l-3-4H16l-3 4c-4 6-11 6-9-4q3-15 10-15Z" fill="#c6e1ff"/><path d="M13 15v9m-4.5-4.5h9m12-2h1m5 4h1"/></symbol>
+        <symbol id="cat-vr" viewBox="0 0 46 40"><rect x="4" y="10" width="38" height="23" rx="8" fill="#c6e1ff"/><path d="M12 17h8l2 5h2l2-5h8v9h-7l-4-4-4 4h-7Z" fill="#eaf3ff"/></symbol>
+        <symbol id="cat-lens" viewBox="0 0 46 40"><circle cx="23" cy="20" r="16" fill="#c3e0ff"/><circle cx="23" cy="20" r="11" fill="#96c4fa"/><circle cx="23" cy="20" r="6"/><path d="m19 21 5-5m0 8 3-3"/></symbol>
+        <symbol id="cat-tripod" viewBox="0 0 46 40"><rect x="16" y="4" width="14" height="8" rx="3" fill="#c5dfff"/><path d="M23 12v24m0-18L9 36m14-18 14 18M15 28h16"/></symbol>
+        <symbol id="cat-light" viewBox="0 0 46 40"><rect x="9" y="5" width="28" height="20" rx="4" fill="#d7eaff"/><path d="M17 11h12m-12 7h12m-6 7v10m-8 1h16"/></symbol>
+        <symbol id="cat-pen" viewBox="0 0 46 40"><path d="m8 32 3-9L31 4q2-2 4 0l4 4q2 2 0 4L19 31l-11 3Zm4-9 7 8m7-22 8 8" fill="#cee6ff"/></symbol>
+        <symbol id="cat-watch" viewBox="0 0 46 40"><path d="m17 10 2-7h8l2 7m-12 20 2 7h8l2-7"/><rect x="13" y="9" width="20" height="22" rx="6" fill="#cce3ff"/><path d="M23 14v6l4 3"/></symbol>
+        <symbol id="cat-plug" viewBox="0 0 46 40"><path d="M15 14h16v9q0 6-8 7-8-1-8-7Zm4 0V7m8 7V7m-4 23v6" fill="#cce3ff"/></symbol>
+        <symbol id="cat-window" viewBox="0 0 46 40"><rect x="5" y="7" width="36" height="26" rx="4"/><path d="M5 15h36m-31-4h2m4 0h2"/><rect x="12" y="19" width="22" height="9" rx="2" fill="#cce3ff"/></symbol>
+        <symbol id="cat-shield" viewBox="0 0 46 40"><path d="m23 4 14 5v10q0 11-14 17Q9 30 9 19V9Z" fill="#c6e1ff"/><path d="m17 20 4 4 8-9"/></symbol>
+      </defs>
+    </svg>
+    <header class="top">
+      <nav class="box nav" aria-label="主要メニュー">
+        <button class="brand" data-act="reset" aria-label="KuraBee トップ">Kura<b>B<span>ee</span></b></button>
+        <button class="trial" data-act="about" aria-label="試験版について">試験版</button>
+        <div class="spacer"></div>
+        <button class="navlink desktop active" id="navhome" data-act="home"><svg class="i"><use href="#search"/></svg>商品を探す</button>
+        <button class="navlink" data-act="compare"><svg class="i"><use href="#compare"/></svg><span>比較<span class="desktop">リスト</span></span><span class="count" id="count">0</span></button>
+      </nav>
+    </header>
+    <div class="status" id="volatile" hidden>この環境では一時保存です。再読み込みすると変更が消えます。</div>
+    <!-- トップページ。商品行は js/home.js で作成します。 -->
+    <main id="home">
+      <section class="hero">
+        <div class="dots"></div>
+        <div class="box">
+          <div class="intro">
+            <h1>小売りで<span>買える価格</span><span class="break">だけを比べる場所</span></h1>
+            <form class="search" id="searchform" role="search" autocomplete="off">
+              <svg class="i" aria-hidden="true"><use href="#search"/></svg>
+              <input type="search" id="query" aria-label="商品名・カテゴリ・特徴で検索" placeholder="商品名・カテゴリ・特徴で検索" maxlength="100" autocapitalize="off" spellcheck="false">
+            <button class="btn primary" type="submit">検索</button></form>
+            <div class="flex hints"><span>キーワード</span><button data-act="word">静音</button><button data-act="word">大容量</button><button data-act="word">ホワイト</button><button data-act="word">整備済製品</button></div>
+          </div>
+          <img class="mascot" src="assets/bee.svg" alt="値札と記録を携え、虫眼鏡をのぞくKuraBeeの働き蜂">
+      </div></section>
+      <div class="box">
+        <div class="catbar"><label class="listed-toggle"><input type="checkbox" id="onlylisted">掲載ありだけ表示</label><span class="tiny" id="catcount"></span></div>
+        <nav class="categories" id="categories" aria-label="カテゴリで絞り込む"></nav>
+        <section class="inventory" id="inventory">
+          <div class="bar">
+            <div class="flex titleline"><h2 id="listtitle">価格リスト</h2><span class="tally" id="tally" aria-live="polite"></span></div>
+            <button class="disclaimer" data-act="about"><svg class="i"><use href="#info"/></svg>本番データで表示中（試験版）</button>
+            <div class="flex tools"><button class="btn" data-act="filters" id="filterbtn"><svg class="i"><use href="#filter"/></svg>絞り込み</button>
+            <div class="pick"><svg class="i sortico"><use href="#sort"/></svg><select id="sortby" aria-label="並べ替え"><option value="latest">更新が新しい順</option><option value="asc">価格が安い順</option><option value="desc">価格が高い順</option><option value="drop">値下がり幅順</option><option value="name">商品名順</option></select><svg class="i"><use href="#drop"/></svg></div></div>
+          </div>
+          <div class="flex filters" id="tags" hidden></div><div id="list"></div>
+      </section></div>
+    </main>
+    <!-- 商品ページ。js/product.js の renderProduct() が内容を挿入します。 -->
+    <main class="box detail" id="detail" hidden></main>
+    <footer class="box foot"><div>試作UIに本番データを流し込んだ試験版（パイロット）です。正式なサービス仕様は未定です。<br><span class="tiny">比較リストの選択だけをこのブラウザ内に保存します。商品データは保存しません。</span></div><button data-act="about">試験版と価格の見方</button></footer>
+    <div id="tray" class="tray" hidden></div>
+    <dialog aria-labelledby="modalTitle" id="modal"></dialog>
+    <div role="status" class="toast" hidden id="toast"></div>
+    <noscript>この試作を操作するにはブラウザの JavaScript を有効にしてください。</noscript>
+    
+    <!-- ローカルで直接開けるよう、通常のスクリプトを依存順に読み込みます。 -->
+    <script src="js/catalog.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/shared.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/product.js"></script>
+    <script src="js/comparison.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/app.js"></script>
+  </body>
 </html>
