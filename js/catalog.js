@@ -75,6 +75,10 @@ const legacyCatMap = {
   'モバイルバッテリー': 'battery',
   'AIサブスク価格': 'ai',
   'PC価格': 'desktoppc',
-  'メモリ': 'memory'
+  'メモリ': 'memory',
+  // 2026-12-23 第1便（トート収集・ハク検品）で追加: モニター10件、外付けSSD5件。
+  // 外付けSSDは内蔵SSD（ssd）とは別カテゴリ externalssd に分け、無印で混ぜない。
+  'モニター': 'monitor',
+  '外付けSSD': 'externalssd'
 };
 
