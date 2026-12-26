@@ -57,6 +57,7 @@
 <meta name="theme-color" content="#fffdf2">
 </head>
 <body>
+<div style="max-width:960px;margin:12px auto;padding:12px 16px;border:1px solid #ecd9a0;background:#fdf3d3;border-radius:12px;color:#3d3222;font-size:14px;line-height:1.7"><strong>【投稿受付は休止中です】</strong>KuraBeeは運営体制の見直しのため、2026年12月27日からデータ投稿の受付を休止しています。再開時は狼Museニュースでお知らせします。これまでのご参加、ありがとうございました。</div>
 <div class="wrap">
   <header>
     <a href="/"><img class="logo" src="kurabee-logo-tp2.png" alt="KuraBee（くらべえ）"></a>
@@ -282,5 +283,6 @@ const SUBMIT_JSON_URL = "https://kurabee-submit.renxiacn.workers.dev/submit";
   });
 })();
 </script>
+<script>document.querySelectorAll('textarea,input,button,select').forEach(function(el){el.disabled=true});</script>
 </body>
 </html>
